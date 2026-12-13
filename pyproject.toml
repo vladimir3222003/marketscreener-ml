@@ -1,0 +1,28 @@
+[project]
+name = "marketscreener-ml"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "pyyaml",
+    "joblib",
+    "plotly",
+    "imbalanced-learn",
+    "flask",    
+    "flasgger"
+]
+
+[project.scripts]
+cc-train = "marketscreener_ml.models.train:main"
+# cc-api = "marketscreener_ml.service.app:main"
+# cc-model = "marketscreener_ml.inference.model:main"
+# cc-features = "marketscreener_ml.features.features:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
