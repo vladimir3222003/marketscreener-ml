@@ -1,0 +1,52 @@
+{
+  "file_name": "LUMIA.csv",
+  "size_bytes": 102259,
+  "sha256": "a9597df5c35766c112b1e1839344827398d080a626eddc03d59e0baf020647db",
+  "row_count": 1440,
+  "column_count": 9,
+  "schema": [
+    {
+      "name": "timestamp",
+      "dtype": "int64"
+    },
+    {
+      "name": "symbol",
+      "dtype": "string"
+    },
+    {
+      "name": "rd_value",
+      "dtype": "float64"
+    },
+    {
+      "name": "open",
+      "dtype": "float64"
+    },
+    {
+      "name": "high",
+      "dtype": "float64"
+    },
+    {
+      "name": "low",
+      "dtype": "float64"
+    },
+    {
+      "name": "close",
+      "dtype": "float64"
+    },
+    {
+      "name": "volume",
+      "dtype": "float64"
+    },
+    {
+      "name": "signal_barrier",
+      "dtype": "int64"
+    }
+  ],
+  "time_range": {
+    "start": "2026-10-25T00:00:00Z",
+    "end": "2026-10-25T23:59:00Z",
+    "unit": "Unix milliseconds",
+    "timezone": "UTC"
+  },
+  "unique_symbols": 1
+}
