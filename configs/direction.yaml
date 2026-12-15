@@ -1,0 +1,30 @@
+label_schema_version: "1.0.0"
+task: "direction-state"
+timeframe: "1m"
+
+# 1m = 60_000 ms
+bar_duration_ms: 60000
+
+# "bar_open": свеча [t, t + 60s), диапазон 00:00..23:59 -> доступность в ts[t + H] + 60s
+# "bar_close": свеча закрывается в t -> доступность в ts[t + H]
+timestamp_semantics: "bar_open"
+
+# Горизонт разметки (зафиксирован командой: 10 минут)
+horizon_bars: 10
+
+# Режим расчёта зоны шума (deadband):
+#   "causal_volatility" — адаптивный порог по прошлой 1m-волатильности (без утечки будущего)
+#   "fixed"             — единый фиксированный относительный порог
+deadband_mode: "causal_volatility"
+fixed_deadband: 0.0015
+
+# Параметры адаптивного каузального deadband (строго по прошлым непрерывным барам)
+volatility_window_bars: 60
+volatility_min_periods: 20
+volatility_multiplier: 0.75
+min_deadband: 0.0005
+
+# Проверка устойчивости движения на окне [t+1 .. t+H] (отсечение "пилы" и ложных выбросов)
+min_directional_ratio: 0.70
+max_adverse_to_return_ratio: 0.50
+min_efficiency_ratio: 0.35
