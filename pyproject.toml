@@ -11,14 +11,15 @@ dependencies = [
     "plotly",
     "imbalanced-learn",
     "flask",    
-    "flasgger"
+    "flasgger",
+    "pyarrow"
 ]
 
 [project.scripts]
 cc-train = "marketscreener_ml.models.train:main"
 # cc-api = "marketscreener_ml.service.app:main"
 # cc-model = "marketscreener_ml.inference.model:main"
-# cc-features = "marketscreener_ml.features.features:main"
+cc-features = "features.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
