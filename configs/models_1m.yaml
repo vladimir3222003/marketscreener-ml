@@ -1,0 +1,33 @@
+# T-08 / T-09: бейзлайны и табличная модель direction-state 1m.
+# Все пороги и гиперпараметры подбираются только на val.
+# test оценивается один раз, только с флагом --evaluate-test.
+
+timeframe: 1m
+model_version: direction-1m-v1
+seed: 42
+
+# Train сильно автокоррелирован: берём каждую k-ю строку, чтобы уложиться в лимит.
+max_train_rows: 2000000
+# BUY/SELL серия короче этого числа баров считается «дребезгом».
+short_run_bars: 3
+# Штраф за переключения чаще, чем в метках:
+# objective = macro_f1 - switch_penalty * max(0, switches_pred / switches_true - 1)
+switch_penalty: 0.05
+
+rule:
+  horizon: 10
+  volatility_window: 30
+  thresholds: [0.5, 0.75, 1.0, 1.5, 2.0, 2.5]
+  confirm_bars: [1, 2, 3, 5]
+
+ml:
+  class_weight: balanced
+  candidates:
+    - {learning_rate: 0.05, max_iter: 200, max_leaf_nodes: 31, min_samples_leaf: 200, l2_regularization: 1.0}
+    - {learning_rate: 0.05, max_iter: 400, max_leaf_nodes: 63, min_samples_leaf: 500, l2_regularization: 1.0}
+
+smoothing:
+  enter_thresholds: [0.4, 0.5, 0.6]
+  exit_gaps: [0.0, 0.1, 0.2]
+  confirm_bars: [1, 2, 3, 5]
+  min_confidence: [0.0, 0.45]
