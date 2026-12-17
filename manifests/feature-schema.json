@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "timeframe": "1m",
+  "lookbackSteps": 64,
+  "featureColumns": [
+    "rd_value",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "features": [
+    "ret_1",
+    "ret_5",
+    "ret_10",
+    "ret_30",
+    "ret_63",
+    "body",
+    "spread",
+    "volatility_10",
+    "volatility_30",
+    "position_64",
+    "log_volume",
+    "volume_change_5"
+  ],
+  "order": "oldest first, closed bars only",
+  "normalization": "StandardScaler on READY train only; scaler_1m.joblib",
+  "warmup": "63 rows after start or gap per symbol; all features NaN",
+  "rd_value": "finite input only, excluded from derived features pending provenance",
+  "formulas": {
+    "ret_k": "close[t]/close[t-k]-1",
+    "body": "close/open-1",
+    "spread": "(high-low)/open",
+    "volatility_k": "std of last k ret_1, ddof=0",
+    "position_64": "(close-min(low,64))/(max(high,64)-min(low,64)), flat=0.5",
+    "log_volume": "log1p(volume)",
+    "volume_change_5": "log_volume[t]-log_volume[t-5]"
+  }
+}
