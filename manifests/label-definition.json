@@ -1,0 +1,102 @@
+{
+  "label_schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-15T16:12:58.100088+00:00",
+  "task": "direction-state",
+  "timeframe": "1m",
+  "source_reference": "data/processed/canonical",
+  "classes": {
+    "-1": "SELL_HOLD",
+    "0": "NEUTRAL",
+    "1": "BUY_HOLD"
+  },
+  "forbidden_columns": [
+    "signal_barrier",
+    "custom_label"
+  ],
+  "parameters": {
+    "label_schema_version": "1.0.0",
+    "task": "direction-state",
+    "timeframe": "1m",
+    "bar_duration_ms": 60000,
+    "timestamp_semantics": "bar_open",
+    "horizon_bars": 10,
+    "deadband_mode": "causal_volatility",
+    "fixed_deadband": 0.0015,
+    "volatility_window_bars": 60,
+    "volatility_min_periods": 20,
+    "volatility_multiplier": 0.75,
+    "min_deadband": 0.0005,
+    "min_directional_ratio": 0.7,
+    "max_adverse_to_return_ratio": 0.5,
+    "min_efficiency_ratio": 0.35
+  },
+  "temporal_contract": {
+    "timestamp_semantics": "bar_open",
+    "label_available_timestamp_formula": "timestamp[t + horizon_bars] + bar_duration_ms",
+    "min_required_purge_bars": 11,
+    "uses_future_bars_for_target_only": true,
+    "uses_future_bars_for_deadband": false
+  },
+  "edge_case_policy": {
+    "gap_in_horizon": "exclude (is_valid_label=False); бары через разрыв (включая выпавший день) не склеиваются",
+    "insufficient_future_bars": "exclude (последние horizon_bars баров каждого инструмента)",
+    "invalid_price_in_horizon": "exclude (NaN, <=0 или high < low внутри окна [t, t+H])",
+    "warmup_volatility_window": "exclude (недостаточно прошлых непрерывных баров для causal_volatility)",
+    "duplicate_timestamp": "дедупликация с keep='first' до расчёта окна; счётчик фиксируется в input_quality",
+    "failed_stability": "присваивается класс 0 (NEUTRAL), причина фиксируется в state_reason"
+  },
+  "output_columns_contract": {
+    "primary_key": [
+      "symbol",
+      "timestamp"
+    ],
+    "modeling_target": "label",
+    "diagnostic_only_never_use_as_feature": [
+      "diag_forward_return",
+      "state_reason",
+      "label_available_timestamp"
+    ]
+  },
+  "summary_stats": {
+    "input_quality": {
+      "total_input_rows": 8184077,
+      "dropped_forbidden_columns_count": 0,
+      "dropped_null_key_rows": 0,
+      "dropped_duplicate_key_rows": 0,
+      "unique_timeline_rows": 8184077
+    },
+    "unique_symbols": 243,
+    "total_timeline_rows": 8184077,
+    "valid_labeled_rows": 8158675,
+    "excluded_rows": 25402,
+    "valid_coverage_ratio": 0.996896,
+    "all_three_classes_present": true,
+    "class_counts": {
+      "SELL_HOLD": 1080694,
+      "NEUTRAL": 6068448,
+      "BUY_HOLD": 1009533
+    },
+    "class_shares": {
+      "SELL_HOLD": 0.132459,
+      "NEUTRAL": 0.743803,
+      "BUY_HOLD": 0.123737
+    },
+    "state_reason_counts": {
+      "within_deadband": 5088440,
+      "sustained_down": 1080694,
+      "sustained_up": 1009533,
+      "failed_stability": 980008
+    },
+    "excluded_by_reason": {
+      "gap_in_horizon": 18309,
+      "warmup_volatility_window": 4663,
+      "insufficient_future_bars": 2430
+    },
+    "mean_state_duration_bars": {
+      "SELL_HOLD": 3.05,
+      "NEUTRAL": 8.82,
+      "BUY_HOLD": 3.03
+    },
+    "contiguous_switch_rate": 0.168461
+  }
+}
