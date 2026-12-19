@@ -236,14 +236,50 @@ def run(dataset: Path, config_path: Path, feature_schema: Path | None,
         y_fit = data.loc[train_idx, "label"].to_numpy(dtype=int)
         X_val = data.loc[masks["val"], feature_names]
 
+       # 3a. Линейный ML baseline: LogisticRegression
+        logreg_search, best_logreg = [], None
+        for params in ml_cfg.get("logreg_candidates", [{"C": 1.0, "max_iter": 300}]):
+            lr_model = DirectionModel(
+                feature_names, params, ml_cfg.get("class_weight", "balanced"), seed, estimator_type="logreg"
+            )
+            t0 = time.time()
+            lr_model.fit(X_train, y_fit)
+            res = objective(val_frame, lr_model.predict_raw(X_val), switch_penalty)
+            logreg_search.append({"estimator": "logreg", "params": params, **res, "fit_seconds": round(time.time() - t0, 2)})
+            log(f"logreg candidate {params} val_macro_f1={res['macro_f1']:.4f}")
+            if best_logreg is None or res["macro_f1"] > best_logreg[1]:
+                best_logreg = (lr_model, res["macro_f1"])
+        lr_model = best_logreg[0]
+
+        lr_val_proba = lr_model.predict_proba(X_val)
+        best_lr_smooth = None
+        for params in smoothing_grid(cfg["smoothing"]):
+            out, _ = smooth_probabilities(lr_val_proba, val_frame["symbol"].to_numpy(),
+                                          val_frame["timestamp"].to_numpy(dtype="int64"), params)
+            res = objective(val_frame, out, switch_penalty)
+            if best_lr_smooth is None or res["score"] > best_lr_smooth[1]:
+                best_lr_smooth = (params, res["score"])
+        lr_model.smoothing = best_lr_smooth[0]
+        for s in eval_splits:
+            frame_s = part(s)
+            proba = lr_val_proba if s == "val" else lr_model.predict_proba(data.loc[masks[s], feature_names])
+            predictions[s]["logreg_raw"] = lr_model.predict_raw(data.loc[masks[s], feature_names])
+            smoothed, _ = smooth_probabilities(proba, frame_s["symbol"].to_numpy(),
+                                               frame_s["timestamp"].to_numpy(dtype="int64"),
+                                               lr_model.smoothing)
+            predictions[s]["logreg_smoothed"] = smoothed
+
+        # 3b. Основной нелинейный кандидат: HistGradientBoosting
         ml_search, best = [], None
         for params in ml_cfg["candidates"]:
-            model = DirectionModel(feature_names, params, ml_cfg.get("class_weight", "balanced"), seed)
+            model = DirectionModel(
+                feature_names, params, ml_cfg.get("class_weight", "balanced"), seed, estimator_type="hgb"
+            )
             t0 = time.time()
             model.fit(X_train, y_fit)
             res = objective(val_frame, model.predict_raw(X_val), switch_penalty)
-            ml_search.append({"params": params, **res, "fit_seconds": round(time.time() - t0, 2)})
-            log(f"ml candidate {params} val_macro_f1={res['macro_f1']:.4f}")
+            ml_search.append({"estimator": "hgb", "params": params, **res, "fit_seconds": round(time.time() - t0, 2)})
+            log(f"hgb candidate {params} val_macro_f1={res['macro_f1']:.4f}")
             if best is None or res["macro_f1"] > best[1]:
                 best = (model, res["macro_f1"])
         model = best[0]
@@ -353,7 +389,9 @@ def run(dataset: Path, config_path: Path, feature_schema: Path | None,
 
     model_report = {
         "model_version": version, "timeframe": tf, "created_at": created,
-        "ml_search_val": ml_search, "smoothing_search_val": smooth_search,
+        "ml_search_val": ml_search,
+        "logreg_search_val": logreg_search,
+        "smoothing_search_val": smooth_search,
         "headline": {s: _headline(metrics[s]) for s in eval_splits},
         "metrics": metrics,
     }

@@ -219,6 +219,38 @@ def _cross_file_duplicates(symbol: str, timestamps: np.ndarray, seen: dict[str, 
     seen[symbol] = np.union1d(previous, current)
     return int(duplicates)
 
+# Функция для накопления скачков RD в разные временные категории (полночь, каждые 4 часа, обычные минуты)
+# По замечаниям заказчика от 16.12.2026
+def _accumulate_rd_jumps(
+    timestamps: np.ndarray,
+    rd_values: np.ndarray,
+    rd_jumps: dict[str, list[float]],
+) -> None:
+    if len(timestamps) < 2:
+        return
+    step_is_1m = np.diff(timestamps) == MINUTE_MS
+    finite_pair = np.isfinite(rd_values[:-1]) & np.isfinite(rd_values[1:])
+    valid = step_is_1m & finite_pair
+    if not valid.any():
+        return
+
+    abs_diff = np.abs(np.diff(rd_values))[valid]
+    target_ts = timestamps[1:][valid]
+    # Минута от начала суток UTC: (ts // 60000) % 1440
+    minute_of_day = (target_ts // MINUTE_MS) % 1440
+
+    midnight_mask = minute_of_day == 0
+    four_hour_mask = (minute_of_day % 240 == 0) & ~midnight_mask
+    regular_mask = minute_of_day % 240 != 0
+
+    for key, mask in (
+        ("midnight_utc", midnight_mask),
+        ("four_hour_boundary_utc", four_hour_mask),
+        ("regular_minutes", regular_mask),
+    ):
+        if mask.any():
+            rd_jumps[key]["sum"] += float(abs_diff[mask].sum())
+            rd_jumps[key]["count"] += int(mask.sum())
 
 def _read_parquet(
     output: dict[str, Any], base_dir: Path, expected_schema: list[tuple[str, str]],
@@ -315,6 +347,7 @@ def _analyze_frame(
 
     analysis = frame.loc[valid_keys, ["symbol"]].copy()
     analysis["timestamp"] = timestamp_numbers.loc[valid_keys].astype("int64")
+    analysis["rd_value"] = arrays["rd_value"][valid_keys.to_numpy()]  # <-- добавили rd_value
     analysis["finite"] = finite_rows[valid_keys.to_numpy()]
     original_keys = analysis[["symbol", "timestamp"]].reset_index(drop=True)
     diagnostic = analysis.sort_values(["symbol", "timestamp"], kind="mergesort").reset_index(drop=True)
@@ -335,10 +368,12 @@ def _analyze_frame(
     for symbol, group in diagnostic.groupby("symbol", sort=True):
         symbol_name = str(symbol)
         timestamps = group["timestamp"].to_numpy(dtype=np.int64)
+        rd_vals = group["rd_value"].to_numpy(dtype="float64")  # <-- извлекли массив rd_value
         finite = group["finite"].to_numpy(dtype=bool)
         results["cross_file_duplicate_rows"] += _cross_file_duplicates(
-            symbol_name, timestamps, seen_timestamps
+            symbol_name, timestamps, seen_timestamps            
         )
+        _accumulate_rd_jumps(timestamps, rd_vals, results["rd_jumps"])  # <-- накопили статистику скачков
         state = symbol_states.setdefault(symbol_name, SymbolState())
         _update_symbol(state, timestamps, finite)
 
@@ -576,7 +611,32 @@ def _to_markdown(manifest: dict[str, Any]) -> str:
     lines.extend(_markdown_section("### Нулевые и отрицательные цены и объёмы", ["Поле", "Нули", "Отрицательные"], sign_rows))
     lines.extend([
         "Эти значения не классифицированы автоматически как ошибки.", "",
-        "### RD", "", "Экстремальные RD не являются автоматически ошибками. Момент доступности RD не оценивается.", "",
+    ])
+
+    rd_diag = manifest.get("rd_boundary_diagnostics", {})
+    rd_rows = [
+        [
+            label,
+            rd_diag.get(key, {}).get("transition_count", 0),
+            _format_number(rd_diag.get(key, {}).get("mean_abs_delta")),
+        ]
+        for label, key in (
+            ("Полночь (00:00 UTC)", "midnight_utc"),
+            ("4-часовые границы (04:00, 08:00, 12:00, 16:00, 20:00 UTC)", "four_hour_boundary_utc"),
+            ("Обычные минуты внутри интервала", "regular_minutes"),
+        )
+    ]
+    ratio_str = _format_number(rd_diag.get("midnight_to_regular_ratio"))
+    lines.extend(_markdown_section(
+        "### RD и скачки на границах интервалов",
+        ["Сегмент времени (UTC)", "Переходов 1m", "Средний |ΔRD|"],
+        rd_rows,
+    ))
+    lines.extend([
+        f"- Отношение среднего `|ΔRD|` в полночь к обычным минутам: **{ratio_str}**.",
+        "- Экстремальные RD на границах 4h/12h/24h не являются автоматически ошибками записи.",
+        "- Момент доступности RD и риск пересчёта проверяются отдельно.",
+        "",
     ])
     lines.extend(_markdown_section("## Логические проверки OHLC", ["Проверка", "Нарушений"], [[name, count] for name, count in manifest["ohlc_checks"].items()]))
 
@@ -656,6 +716,11 @@ def run_data_validation(
         "within_file_duplicate_rows": 0, "cross_file_duplicate_rows": 0,
         "timestamp_utc_mismatch_count": 0, "invalid_timestamp_count": 0, "null_symbol_count": 0,
         "unsorted_files": [], "duplicate_examples": [],
+        "rd_jumps": {  # <-- добавили структуру для накопления
+            "midnight_utc": {"sum": 0.0, "count": 0},
+            "four_hour_boundary_utc": {"sum": 0.0, "count": 0},
+            "regular_minutes": {"sum": 0.0, "count": 0},
+        },
     }
     file_records = []
 
@@ -676,6 +741,20 @@ def run_data_validation(
     structural_failed = any(not check["passed"] for check in checks.values())
     status = "failed" if structural_failed else ("passed_with_warnings" if issues else "passed")
     total_windows = sum(state.window_count for state in symbol_states.values())
+
+    rd_diagnostics: dict[str, Any] = {}
+    for bucket, acc in results["rd_jumps"].items():
+        cnt = int(acc["count"])
+        rd_diagnostics[bucket] = {
+            "transition_count": cnt,
+            "mean_abs_delta": float(acc["sum"] / cnt) if cnt > 0 else None,
+        }
+    reg_mean = rd_diagnostics["regular_minutes"]["mean_abs_delta"]
+    mid_mean = rd_diagnostics["midnight_utc"]["mean_abs_delta"]
+    rd_diagnostics["midnight_to_regular_ratio"] = (
+        float(mid_mean / reg_mean) if (reg_mean and mid_mean is not None) else None
+    )
+
     manifest = {
         "status": status, "run_at_utc": datetime.now(timezone.utc).isoformat(),
         "canonical_manifest": {"path": _display_path(canonical_manifest_path), "sha256": canonical_manifest_sha256},
@@ -696,6 +775,7 @@ def run_data_validation(
             "by_symbol": {symbol: stats["potential_window_count"] for symbol, stats in temporal["symbols"].items()},
             "interpretation": "technical_input_window_completeness_estimate",
         },
+        "rd_boundary_diagnostics": rd_diagnostics,
         "issues": issues, "limitations": list(LIMITATIONS),
     }
     _write_outputs(manifest, validation_manifest_path, report_path)

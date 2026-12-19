@@ -1,0 +1,57 @@
+version: "1.0.0"
+
+timeframes:
+  5m:
+    bar_duration_ms: 300000
+    expected_1m_bars: 5
+    min_completeness_ratio: 0.80
+    lookback_steps: 64
+    horizon_bars: 6          # 30 минут
+    volatility_window_bars: 48
+    volatility_min_periods: 16
+    purge_bars: 7
+    embargo_bars: 3
+
+  15m:
+    bar_duration_ms: 900000
+    expected_1m_bars: 15
+    min_completeness_ratio: 0.80
+    lookback_steps: 64
+    horizon_bars: 4          # 1 час
+    volatility_window_bars: 32
+    volatility_min_periods: 12
+    purge_bars: 5
+    embargo_bars: 2
+
+  1h:
+    bar_duration_ms: 3600000
+    expected_1m_bars: 60
+    min_completeness_ratio: 0.80
+    lookback_steps: 32
+    horizon_bars: 4          # 4 часа
+    volatility_window_bars: 24
+    volatility_min_periods: 10
+    purge_bars: 5
+    embargo_bars: 2
+
+  4h:
+    bar_duration_ms: 14400000
+    expected_1m_bars: 240
+    min_completeness_ratio: 0.75
+    lookback_steps: 16
+    horizon_bars: 3          # 12 часов
+    volatility_window_bars: 12
+    volatility_min_periods: 6
+    purge_bars: 4
+    embargo_bars: 1
+
+  1D:
+    bar_duration_ms: 86400000
+    expected_1m_bars: 1440
+    min_completeness_ratio: 0.70
+    lookback_steps: 5
+    horizon_bars: 2          # 2 дня (ограничено 26 днями истории)
+    volatility_window_bars: 5
+    volatility_min_periods: 3
+    purge_bars: 3
+    embargo_bars: 1

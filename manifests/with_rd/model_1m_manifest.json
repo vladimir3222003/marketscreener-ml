@@ -1,0 +1,296 @@
+{
+  "model_version": "direction-1m-v1",
+  "timeframe": "1m",
+  "task": "direction-state",
+  "format_version": "direction-model/1",
+  "created_at": "2026-12-18T11:53:42.304479+00:00",
+  "git_commit": "88eb03bfad5777c95d9c0aa1188977278f2095c9",
+  "artifact": {
+    "path": "artifacts/with_rd/model_1m_v1.joblib",
+    "sha256": "091ad94dc12921632bd62d8a61b9be03e54b4674d088e4c51a078e481d796b22"
+  },
+  "estimator": "sklearn.HistGradientBoostingClassifier",
+  "params": {
+    "learning_rate": 0.05,
+    "max_iter": 400,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 500,
+    "l2_regularization": 1.0
+  },
+  "class_weight": "balanced",
+  "seed": 42,
+  "output_mapping": {
+    "-1": "SELL_HOLD",
+    "0": "NEUTRAL",
+    "1": "BUY_HOLD"
+  },
+  "proba_columns": [
+    "SELL_HOLD",
+    "NEUTRAL",
+    "BUY_HOLD"
+  ],
+  "smoothing": {
+    "enter_threshold": 0.6,
+    "exit_threshold": 0.4,
+    "confirm_bars": 1,
+    "min_confidence": 0.0
+  },
+  "feature_names": [
+    "ret_1",
+    "ret_5",
+    "ret_10",
+    "ret_30",
+    "ret_63",
+    "body",
+    "spread",
+    "volatility_10",
+    "volatility_30",
+    "position_64",
+    "log_volume",
+    "volume_change_5",
+    "rd_value",
+    "rd_diff_1",
+    "rd_diff_5",
+    "rd_mean_10"
+  ],
+  "feature_schema": {
+    "path": "manifests\\feature-schema-rd.json",
+    "sha256": "58936d669c26aabe816df54af55a2ab30e72f310a163b68b9cc6f6b486e2d42c",
+    "version": "1.1.0"
+  },
+  "label_definition": {
+    "path": "manifests\\label-definition.json",
+    "sha256": "509f703f69273ff1c5ce4cfd217cc3fbddfa872ac97e0123ca204ae9d14beb70",
+    "version": null
+  },
+  "dataset": {
+    "files": [
+      {
+        "path": "data/processed/direction_1m_dataset.parquet",
+        "sha256": "8695c7ba4b3256990a932bf80fd8a758154dc03704d3027453149422aada1ccf"
+      }
+    ],
+    "rows": {
+      "train": 5552973,
+      "val": 1297139,
+      "test": 1326573
+    },
+    "labelled_rows": {
+      "train": 5538466,
+      "val": 1293474,
+      "test": 1319343
+    },
+    "excluded_rows_outside_splits": 7392,
+    "class_distribution": {
+      "train": {
+        "SELL_HOLD": 734028,
+        "NEUTRAL": 4128596,
+        "BUY_HOLD": 675842
+      },
+      "val": {
+        "SELL_HOLD": 171615,
+        "NEUTRAL": 953587,
+        "BUY_HOLD": 168272
+      },
+      "test": {
+        "SELL_HOLD": 173468,
+        "NEUTRAL": 981013,
+        "BUY_HOLD": 164862
+      }
+    },
+    "period_utc": {
+      "train": [
+        "2026-10-01T00:00:00+00:00",
+        "2026-10-20T04:36:00+00:00"
+      ],
+      "val": [
+        "2026-10-20T04:53:00+00:00",
+        "2026-10-24T02:11:00+00:00"
+      ],
+      "test": [
+        "2026-10-24T02:28:00+00:00",
+        "2026-10-27T23:59:00+00:00"
+      ]
+    },
+    "symbols": 243
+  },
+  "train_rows_used": 1846156,
+  "selection": {
+    "metric": "val macro_f1 (raw) -> smoothing by objective",
+    "switch_penalty": 0.05
+  },
+  "val_summary": {
+    "majority": {
+      "macro_f1": 0.2829,
+      "switches_per_1000": 0.0,
+      "switch_ratio_vs_labels": 0.0,
+      "mean_run_BUY": null,
+      "mean_run_SELL": null,
+      "short_run_share": null,
+      "false_entry_rate": null,
+      "lag_median": null,
+      "detected_share": 0.0
+    },
+    "stratified_random": {
+      "macro_f1": 0.3333,
+      "switches_per_1000": 411.75,
+      "switch_ratio_vs_labels": 2.3837422681335205,
+      "mean_run_BUY": 1.1392138021717613,
+      "mean_run_SELL": 1.1502092584257586,
+      "short_run_share": 0.9839385669330808,
+      "false_entry_rate": 0.8682885906040269,
+      "lag_median": 1.0,
+      "detected_share": 0.3007747227707732
+    },
+    "rule_momentum": {
+      "macro_f1": 0.3278,
+      "switches_per_1000": 151.27,
+      "switch_ratio_vs_labels": 0.875761997260838,
+      "mean_run_BUY": 3.673044315588956,
+      "mean_run_SELL": 3.541402161151022,
+      "short_run_share": 0.5589153455346759,
+      "false_entry_rate": 0.8796902736120463,
+      "lag_median": 0.0,
+      "detected_share": 0.15253192268856502
+    },
+    "rule_momentum_smoothed": {
+      "macro_f1": 0.3313,
+      "switches_per_1000": 36.75,
+      "switch_ratio_vs_labels": 0.21276395764145623,
+      "mean_run_BUY": 11.278607375629074,
+      "mean_run_SELL": 10.72776408870519,
+      "short_run_share": 0.0005262731762610315,
+      "false_entry_rate": 0.8807788843008664,
+      "lag_median": 0.0,
+      "detected_share": 0.11939845055445845
+    },
+    "logreg_raw": {
+      "macro_f1": 0.3483,
+      "switches_per_1000": 440.55,
+      "switch_ratio_vs_labels": 2.550473087286171,
+      "mean_run_BUY": 2.3230853370314666,
+      "mean_run_SELL": 2.485111447075408,
+      "short_run_share": 0.6810118429461576,
+      "false_entry_rate": 0.8367575691004953,
+      "lag_median": 0.0,
+      "detected_share": 0.7776179285324946
+    },
+    "logreg_smoothed": {
+      "macro_f1": 0.4446,
+      "switches_per_1000": 102.08,
+      "switch_ratio_vs_labels": 0.5909652412879433,
+      "mean_run_BUY": 3.908132177173658,
+      "mean_run_SELL": 3.903224940254021,
+      "short_run_share": 0.36668674783193467,
+      "false_entry_rate": 0.6908527957185088,
+      "lag_median": 0.0,
+      "detected_share": 0.29510950666154356
+    },
+    "ml_raw": {
+      "macro_f1": 0.3614,
+      "switches_per_1000": 474.13,
+      "switch_ratio_vs_labels": 2.744850644061121,
+      "mean_run_BUY": 2.2498818969755985,
+      "mean_run_SELL": 2.2306551543954813,
+      "short_run_share": 0.7071776802133249,
+      "false_entry_rate": 0.8279222607746008,
+      "lag_median": 0.0,
+      "detected_share": 0.7599431691254658
+    },
+    "ml_smoothed": {
+      "macro_f1": 0.4744,
+      "switches_per_1000": 166.64,
+      "switch_ratio_vs_labels": 0.9647310518919016,
+      "mean_run_BUY": 2.8292850928074245,
+      "mean_run_SELL": 2.8865149486836232,
+      "short_run_share": 0.5252578849388001,
+      "false_entry_rate": 0.6761486784240015,
+      "lag_median": 0.0,
+      "detected_share": 0.4121131970941194
+    }
+  },
+  "test_evaluated": false,
+  "environment": {
+    "python": "3.10.0",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6"
+  },
+  "config": {
+    "timeframe": "1m",
+    "model_version": "direction-1m-v1",
+    "seed": 42,
+    "max_train_rows": 2000000,
+    "short_run_bars": 3,
+    "switch_penalty": 0.05,
+    "rule": {
+      "horizon": 10,
+      "volatility_window": 30,
+      "thresholds": [
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0,
+        2.5
+      ],
+      "confirm_bars": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    "ml": {
+      "class_weight": "balanced",
+      "logreg_candidates": [
+        {
+          "C": 0.1,
+          "max_iter": 300
+        },
+        {
+          "C": 1.0,
+          "max_iter": 300
+        }
+      ],
+      "candidates": [
+        {
+          "learning_rate": 0.05,
+          "max_iter": 200,
+          "max_leaf_nodes": 31,
+          "min_samples_leaf": 200,
+          "l2_regularization": 1.0
+        },
+        {
+          "learning_rate": 0.05,
+          "max_iter": 400,
+          "max_leaf_nodes": 63,
+          "min_samples_leaf": 500,
+          "l2_regularization": 1.0
+        }
+      ]
+    },
+    "smoothing": {
+      "enter_thresholds": [
+        0.4,
+        0.5,
+        0.6
+      ],
+      "exit_gaps": [
+        0.0,
+        0.1,
+        0.2
+      ],
+      "confirm_bars": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "min_confidence": [
+        0.0,
+        0.45
+      ]
+    }
+  }
+}

@@ -28,3 +28,9 @@ min_deadband: 0.0005
 min_directional_ratio: 0.70
 max_adverse_to_return_ratio: 0.50
 min_efficiency_ratio: 0.35
+
+# Режим использования rd_value в признаках для сопоставимого прогона (с RD и без него):
+# Уточнение заказчика от 16.12.2026
+#   false - 12 OHLCV-признаков (baseline без RD, v1.0.0)
+#   true  - 16 признаков (12 OHLCV + 4 причинных признака по rd_value, v1.1.0)
+include_rd: false

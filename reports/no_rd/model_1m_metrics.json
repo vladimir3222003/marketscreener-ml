@@ -1,0 +1,2907 @@
+{
+  "model_version": "direction-1m-v1",
+  "timeframe": "1m",
+  "created_at": "2026-12-18T12:06:18.531721+00:00",
+  "ml_search_val": [
+    {
+      "estimator": "hgb",
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 200,
+        "l2_regularization": 1.0
+      },
+      "macro_f1": 0.2834309527223191,
+      "switch_ratio": 1.9496209035653862,
+      "score": 0.2359499075440498,
+      "fit_seconds": 34.67
+    },
+    {
+      "estimator": "hgb",
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 400,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 500,
+        "l2_regularization": 1.0
+      },
+      "macro_f1": 0.288274176240576,
+      "switch_ratio": 2.215494168091449,
+      "score": 0.22749946783600355,
+      "fit_seconds": 108.14
+    }
+  ],
+  "logreg_search_val": [
+    {
+      "estimator": "logreg",
+      "params": {
+        "C": 0.1,
+        "max_iter": 300
+      },
+      "macro_f1": 0.2947566046969062,
+      "switch_ratio": 1.6974658276118266,
+      "score": 0.25988331331631487,
+      "fit_seconds": 7.54
+    },
+    {
+      "estimator": "logreg",
+      "params": {
+        "C": 1.0,
+        "max_iter": 300
+      },
+      "macro_f1": 0.2947560178269752,
+      "switch_ratio": 1.6974165943086301,
+      "score": 0.2598851881115437,
+      "fit_seconds": 8.33
+    }
+  ],
+  "smoothing_search_val": [
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.4,
+      "confirm_bars": 1,
+      "min_confidence": 0.0,
+      "macro_f1": 0.33729374333583567,
+      "switch_ratio": 0.8998728885626561,
+      "score": 0.33729374333583567
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.4,
+      "confirm_bars": 1,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2968513769087729,
+      "switch_ratio": 0.1833940544072758,
+      "score": 0.2968513769087729
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.4,
+      "confirm_bars": 2,
+      "min_confidence": 0.0,
+      "macro_f1": 0.32380541040272365,
+      "switch_ratio": 0.2319783731526322,
+      "score": 0.32380541040272365
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.4,
+      "confirm_bars": 2,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28922322084560265,
+      "switch_ratio": 0.03273119511605632,
+      "score": 0.28922322084560265
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.4,
+      "confirm_bars": 3,
+      "min_confidence": 0.0,
+      "macro_f1": 0.315027391783632,
+      "switch_ratio": 0.10227994951348544,
+      "score": 0.315027391783632
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.4,
+      "confirm_bars": 3,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28639425067961405,
+      "switch_ratio": 0.011632486818902008,
+      "score": 0.28639425067961405
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.4,
+      "confirm_bars": 5,
+      "min_confidence": 0.0,
+      "macro_f1": 0.3031870740594757,
+      "switch_ratio": 0.031061738562208518,
+      "score": 0.3031870740594757
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.4,
+      "confirm_bars": 5,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2840448320761797,
+      "switch_ratio": 0.0021125562826170632,
+      "score": 0.2840448320761797
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.3,
+      "confirm_bars": 1,
+      "min_confidence": 0.0,
+      "macro_f1": 0.34982373696390806,
+      "switch_ratio": 0.580585965823136,
+      "score": 0.34982373696390806
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.3,
+      "confirm_bars": 1,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2968726459787492,
+      "switch_ratio": 0.18321502421383365,
+      "score": 0.2968726459787492
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.3,
+      "confirm_bars": 2,
+      "min_confidence": 0.0,
+      "macro_f1": 0.3451619564960838,
+      "switch_ratio": 0.17301477894246864,
+      "score": 0.3451619564960838
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.3,
+      "confirm_bars": 2,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2892558855726211,
+      "switch_ratio": 0.03272224360638422,
+      "score": 0.2892558855726211
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.3,
+      "confirm_bars": 3,
+      "min_confidence": 0.0,
+      "macro_f1": 0.33890949480869353,
+      "switch_ratio": 0.08507514792369733,
+      "score": 0.33890949480869353
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.3,
+      "confirm_bars": 3,
+      "min_confidence": 0.45,
+      "macro_f1": 0.286417424376021,
+      "switch_ratio": 0.011632486818902008,
+      "score": 0.286417424376021
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.3,
+      "confirm_bars": 5,
+      "min_confidence": 0.0,
+      "macro_f1": 0.3264049352424741,
+      "switch_ratio": 0.028550840099182725,
+      "score": 0.3264049352424741
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.3,
+      "confirm_bars": 5,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2840626026435758,
+      "switch_ratio": 0.0021125562826170632,
+      "score": 0.2840626026435758
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.2,
+      "confirm_bars": 1,
+      "min_confidence": 0.0,
+      "macro_f1": 0.3491753350572748,
+      "switch_ratio": 0.576781574212491,
+      "score": 0.3491753350572748
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.2,
+      "confirm_bars": 1,
+      "min_confidence": 0.45,
+      "macro_f1": 0.29688298247968786,
+      "switch_ratio": 0.1830986545880963,
+      "score": 0.29688298247968786
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.2,
+      "confirm_bars": 2,
+      "min_confidence": 0.0,
+      "macro_f1": 0.3448684456830255,
+      "switch_ratio": 0.1720659189172254,
+      "score": 0.3448684456830255
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.2,
+      "confirm_bars": 2,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2893196519426425,
+      "switch_ratio": 0.03272224360638422,
+      "score": 0.2893196519426425
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.2,
+      "confirm_bars": 3,
+      "min_confidence": 0.0,
+      "macro_f1": 0.33881407701389904,
+      "switch_ratio": 0.08477974810451783,
+      "score": 0.33881407701389904
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.2,
+      "confirm_bars": 3,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2864742273794238,
+      "switch_ratio": 0.011632486818902008,
+      "score": 0.2864742273794238
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.2,
+      "confirm_bars": 5,
+      "min_confidence": 0.0,
+      "macro_f1": 0.32709950597798454,
+      "switch_ratio": 0.028318100847707965,
+      "score": 0.32709950597798454
+    },
+    {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.2,
+      "confirm_bars": 5,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2840859024059355,
+      "switch_ratio": 0.0021125562826170632,
+      "score": 0.2840859024059355
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.5,
+      "confirm_bars": 1,
+      "min_confidence": 0.0,
+      "macro_f1": 0.2856944831448259,
+      "switch_ratio": 0.031858422923025966,
+      "score": 0.2856944831448259
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.5,
+      "confirm_bars": 1,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2856944831448259,
+      "switch_ratio": 0.031858422923025966,
+      "score": 0.2856944831448259
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.5,
+      "confirm_bars": 2,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28382278715065934,
+      "switch_ratio": 0.004368336719987826,
+      "score": 0.28382278715065934
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.5,
+      "confirm_bars": 2,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28382278715065934,
+      "switch_ratio": 0.004368336719987826,
+      "score": 0.28382278715065934
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.5,
+      "confirm_bars": 3,
+      "min_confidence": 0.0,
+      "macro_f1": 0.2832734401931934,
+      "switch_ratio": 0.0011950265412261779,
+      "score": 0.2832734401931934
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.5,
+      "confirm_bars": 3,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2832734401931934,
+      "switch_ratio": 0.0011950265412261779,
+      "score": 0.2832734401931934
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.5,
+      "confirm_bars": 5,
+      "min_confidence": 0.0,
+      "macro_f1": 0.282923821528281,
+      "switch_ratio": 8.05635870489558e-05,
+      "score": 0.282923821528281
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.5,
+      "confirm_bars": 5,
+      "min_confidence": 0.45,
+      "macro_f1": 0.282923821528281,
+      "switch_ratio": 8.05635870489558e-05,
+      "score": 0.282923821528281
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.4,
+      "confirm_bars": 1,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28791574253086416,
+      "switch_ratio": 0.028998415582788036,
+      "score": 0.28791574253086416
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.4,
+      "confirm_bars": 1,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28633415970333415,
+      "switch_ratio": 0.030479890433521614,
+      "score": 0.28633415970333415
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.4,
+      "confirm_bars": 2,
+      "min_confidence": 0.0,
+      "macro_f1": 0.2845908682193447,
+      "switch_ratio": 0.00428777313293887,
+      "score": 0.2845908682193447
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.4,
+      "confirm_bars": 2,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2840289687264042,
+      "switch_ratio": 0.0043414821909715075,
+      "score": 0.2840289687264042
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.4,
+      "confirm_bars": 3,
+      "min_confidence": 0.0,
+      "macro_f1": 0.2835409111114209,
+      "switch_ratio": 0.0011860750315540716,
+      "score": 0.2835409111114209
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.4,
+      "confirm_bars": 3,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2833681551229325,
+      "switch_ratio": 0.0011860750315540716,
+      "score": 0.2833681551229325
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.4,
+      "confirm_bars": 5,
+      "min_confidence": 0.0,
+      "macro_f1": 0.2829638062493493,
+      "switch_ratio": 8.05635870489558e-05,
+      "score": 0.2829638062493493
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.4,
+      "confirm_bars": 5,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28293182792101107,
+      "switch_ratio": 8.05635870489558e-05,
+      "score": 0.28293182792101107
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.3,
+      "confirm_bars": 1,
+      "min_confidence": 0.0,
+      "macro_f1": 0.29403781404958496,
+      "switch_ratio": 0.026885859300170973,
+      "score": 0.29403781404958496
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.3,
+      "confirm_bars": 1,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28634156532701366,
+      "switch_ratio": 0.03044408439483319,
+      "score": 0.28634156532701366
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.3,
+      "confirm_bars": 2,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28669463802707845,
+      "switch_ratio": 0.004265394358758605,
+      "score": 0.28669463802707845
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.3,
+      "confirm_bars": 2,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28403630752692877,
+      "switch_ratio": 0.0043414821909715075,
+      "score": 0.28403630752692877
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.3,
+      "confirm_bars": 3,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28408159631714036,
+      "switch_ratio": 0.0011860750315540716,
+      "score": 0.28408159631714036
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.3,
+      "confirm_bars": 3,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28337398354331994,
+      "switch_ratio": 0.0011860750315540716,
+      "score": 0.28337398354331994
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.3,
+      "confirm_bars": 5,
+      "min_confidence": 0.0,
+      "macro_f1": 0.2829757659202544,
+      "switch_ratio": 7.608783221290271e-05,
+      "score": 0.2829757659202544
+    },
+    {
+      "enter_threshold": 0.5,
+      "exit_threshold": 0.3,
+      "confirm_bars": 5,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28293182792101107,
+      "switch_ratio": 8.05635870489558e-05,
+      "score": 0.28293182792101107
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.6,
+      "confirm_bars": 1,
+      "min_confidence": 0.0,
+      "macro_f1": 0.2829722828951185,
+      "switch_ratio": 0.0010383751219643193,
+      "score": 0.2829722828951185
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.6,
+      "confirm_bars": 1,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2829722828951185,
+      "switch_ratio": 0.0010383751219643193,
+      "score": 0.2829722828951185
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.6,
+      "confirm_bars": 2,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28292488567015,
+      "switch_ratio": 9.846660639316821e-05,
+      "score": 0.28292488567015
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.6,
+      "confirm_bars": 2,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28292488567015,
+      "switch_ratio": 9.846660639316821e-05,
+      "score": 0.28292488567015
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.6,
+      "confirm_bars": 3,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28291217298918964,
+      "switch_ratio": 3.58060386884248e-05,
+      "score": 0.28291217298918964
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.6,
+      "confirm_bars": 3,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28291217298918964,
+      "switch_ratio": 3.58060386884248e-05,
+      "score": 0.28291217298918964
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.6,
+      "confirm_bars": 5,
+      "min_confidence": 0.0,
+      "macro_f1": 0.2829129907458173,
+      "switch_ratio": 8.9515096721062e-06,
+      "score": 0.2829129907458173
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.6,
+      "confirm_bars": 5,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2829129907458173,
+      "switch_ratio": 8.9515096721062e-06,
+      "score": 0.2829129907458173
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.5,
+      "confirm_bars": 1,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28299249066686827,
+      "switch_ratio": 0.0010115205929480007,
+      "score": 0.28299249066686827
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.5,
+      "confirm_bars": 1,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28299249066686827,
+      "switch_ratio": 0.0010115205929480007,
+      "score": 0.28299249066686827
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.5,
+      "confirm_bars": 2,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28292488567015,
+      "switch_ratio": 9.846660639316821e-05,
+      "score": 0.28292488567015
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.5,
+      "confirm_bars": 2,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28292488567015,
+      "switch_ratio": 9.846660639316821e-05,
+      "score": 0.28292488567015
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.5,
+      "confirm_bars": 3,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28291217298918964,
+      "switch_ratio": 3.58060386884248e-05,
+      "score": 0.28291217298918964
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.5,
+      "confirm_bars": 3,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28291217298918964,
+      "switch_ratio": 3.58060386884248e-05,
+      "score": 0.28291217298918964
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.5,
+      "confirm_bars": 5,
+      "min_confidence": 0.0,
+      "macro_f1": 0.2829129907458173,
+      "switch_ratio": 8.9515096721062e-06,
+      "score": 0.2829129907458173
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.5,
+      "confirm_bars": 5,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2829129907458173,
+      "switch_ratio": 8.9515096721062e-06,
+      "score": 0.2829129907458173
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.4,
+      "confirm_bars": 1,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28304912801978677,
+      "switch_ratio": 0.0009936175736037882,
+      "score": 0.28304912801978677
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.4,
+      "confirm_bars": 1,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28300687462599633,
+      "switch_ratio": 0.0009936175736037882,
+      "score": 0.28300687462599633
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.4,
+      "confirm_bars": 2,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28294151924534966,
+      "switch_ratio": 9.846660639316821e-05,
+      "score": 0.28294151924534966
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.4,
+      "confirm_bars": 2,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2829359518690295,
+      "switch_ratio": 9.846660639316821e-05,
+      "score": 0.2829359518690295
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.4,
+      "confirm_bars": 3,
+      "min_confidence": 0.0,
+      "macro_f1": 0.2829113190784384,
+      "switch_ratio": 3.58060386884248e-05,
+      "score": 0.2829113190784384
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.4,
+      "confirm_bars": 3,
+      "min_confidence": 0.45,
+      "macro_f1": 0.2829120022073434,
+      "switch_ratio": 3.58060386884248e-05,
+      "score": 0.2829120022073434
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.4,
+      "confirm_bars": 5,
+      "min_confidence": 0.0,
+      "macro_f1": 0.28291196605920355,
+      "switch_ratio": 8.9515096721062e-06,
+      "score": 0.28291196605920355
+    },
+    {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.4,
+      "confirm_bars": 5,
+      "min_confidence": 0.45,
+      "macro_f1": 0.28291196605920355,
+      "switch_ratio": 8.9515096721062e-06,
+      "score": 0.28291196605920355
+    }
+  ],
+  "headline": {
+    "val": {
+      "majority": {
+        "macro_f1": 0.2829,
+        "switches_per_1000": 0.0,
+        "switch_ratio_vs_labels": 0.0,
+        "mean_run_BUY": null,
+        "mean_run_SELL": null,
+        "short_run_share": null,
+        "false_entry_rate": null,
+        "lag_median": null,
+        "detected_share": 0.0
+      },
+      "stratified_random": {
+        "macro_f1": 0.3333,
+        "switches_per_1000": 411.75,
+        "switch_ratio_vs_labels": 2.3837422681335205,
+        "mean_run_BUY": 1.1392138021717613,
+        "mean_run_SELL": 1.1502092584257586,
+        "short_run_share": 0.9839385669330808,
+        "false_entry_rate": 0.8682885906040269,
+        "lag_median": 1.0,
+        "detected_share": 0.3007747227707732
+      },
+      "rule_momentum": {
+        "macro_f1": 0.3278,
+        "switches_per_1000": 151.27,
+        "switch_ratio_vs_labels": 0.875761997260838,
+        "mean_run_BUY": 3.673044315588956,
+        "mean_run_SELL": 3.541402161151022,
+        "short_run_share": 0.5589153455346759,
+        "false_entry_rate": 0.8796902736120463,
+        "lag_median": 0.0,
+        "detected_share": 0.15253192268856502
+      },
+      "rule_momentum_smoothed": {
+        "macro_f1": 0.3313,
+        "switches_per_1000": 36.75,
+        "switch_ratio_vs_labels": 0.21276395764145623,
+        "mean_run_BUY": 11.278607375629074,
+        "mean_run_SELL": 10.72776408870519,
+        "short_run_share": 0.0005262731762610315,
+        "false_entry_rate": 0.8807788843008664,
+        "lag_median": 0.0,
+        "detected_share": 0.11939845055445845
+      },
+      "logreg_raw": {
+        "macro_f1": 0.2948,
+        "switches_per_1000": 293.21,
+        "switch_ratio_vs_labels": 1.6974658276118266,
+        "mean_run_BUY": 3.1513175176181862,
+        "mean_run_SELL": 4.05752296924119,
+        "short_run_share": 0.6878142650676136,
+        "false_entry_rate": 0.8582108479571009,
+        "lag_median": 0.0,
+        "detected_share": 0.5791566512675251
+      },
+      "logreg_smoothed": {
+        "macro_f1": 0.3237,
+        "switches_per_1000": 16.12,
+        "switch_ratio_vs_labels": 0.09330158531236293,
+        "mean_run_BUY": 11.227550327980095,
+        "mean_run_SELL": 12.081114360474064,
+        "short_run_share": 0.23209379007144165,
+        "false_entry_rate": 0.8315625572449167,
+        "lag_median": 0.0,
+        "detected_share": 0.0716551545424489
+      },
+      "ml_raw": {
+        "macro_f1": 0.2883,
+        "switches_per_1000": 382.69,
+        "switch_ratio_vs_labels": 2.215494168091449,
+        "mean_run_BUY": 2.534959340555503,
+        "mean_run_SELL": 2.7179336506126437,
+        "short_run_share": 0.7143868306674209,
+        "false_entry_rate": 0.8579850875671926,
+        "lag_median": 0.0,
+        "detected_share": 0.6307690932973523
+      },
+      "ml_smoothed": {
+        "macro_f1": 0.3498,
+        "switches_per_1000": 100.29,
+        "switch_ratio_vs_labels": 0.580585965823136,
+        "mean_run_BUY": 5.479647926523796,
+        "mean_run_SELL": 5.484499602553911,
+        "short_run_share": 0.37069512717181113,
+        "false_entry_rate": 0.840426317110255,
+        "lag_median": 0.0,
+        "detected_share": 0.23818927540634968
+      }
+    },
+    "test": {
+      "majority": {
+        "macro_f1": 0.2843,
+        "switches_per_1000": 0.0,
+        "switch_ratio_vs_labels": 0.0,
+        "mean_run_BUY": null,
+        "mean_run_SELL": null,
+        "short_run_share": null,
+        "false_entry_rate": null,
+        "lag_median": null,
+        "detected_share": 0.0
+      },
+      "stratified_random": {
+        "macro_f1": 0.3336,
+        "switches_per_1000": 411.63,
+        "switch_ratio_vs_labels": 2.427718248912611,
+        "mean_run_BUY": 1.139349720195509,
+        "mean_run_SELL": 1.1501356905727986,
+        "short_run_share": 0.9839241465462514,
+        "false_entry_rate": 0.8712805390018635,
+        "lag_median": 1.0,
+        "detected_share": 0.30088890475510494
+      },
+      "rule_momentum": {
+        "macro_f1": 0.3255,
+        "switches_per_1000": 149.26,
+        "switch_ratio_vs_labels": 0.880308983866858,
+        "mean_run_BUY": 3.6627348001948286,
+        "mean_run_SELL": 3.4773801879633415,
+        "short_run_share": 0.5623440890745736,
+        "false_entry_rate": 0.8866286734135113,
+        "lag_median": 0.0,
+        "detected_share": 0.1449289590175639
+      },
+      "rule_momentum_smoothed": {
+        "macro_f1": 0.3286,
+        "switches_per_1000": 36.18,
+        "switch_ratio_vs_labels": 0.213383042543395,
+        "mean_run_BUY": 11.040068549045209,
+        "mean_run_SELL": 10.618778820162188,
+        "short_run_share": 0.0008456829896907217,
+        "false_entry_rate": 0.8928398840206185,
+        "lag_median": 0.0,
+        "detected_share": 0.1126392260459803
+      },
+      "logreg_raw": {
+        "macro_f1": 0.3015,
+        "switches_per_1000": 290.38,
+        "switch_ratio_vs_labels": 1.7126298049628745,
+        "mean_run_BUY": 3.13578658495772,
+        "mean_run_SELL": 3.9377596233730268,
+        "short_run_share": 0.6927439773131797,
+        "false_entry_rate": 0.8630591209257119,
+        "lag_median": 0.0,
+        "detected_share": 0.5720227045551907
+      },
+      "logreg_smoothed": {
+        "macro_f1": 0.3269,
+        "switches_per_1000": 17.27,
+        "switch_ratio_vs_labels": 0.10187258885744811,
+        "mean_run_BUY": 9.774595267745953,
+        "mean_run_SELL": 11.158034714445689,
+        "short_run_share": 0.27252967731148636,
+        "false_entry_rate": 0.819762581508109,
+        "lag_median": 0.0,
+        "detected_share": 0.07403969727259746
+      },
+      "ml_raw": {
+        "macro_f1": 0.2977,
+        "switches_per_1000": 375.36,
+        "switch_ratio_vs_labels": 2.2138166570556232,
+        "mean_run_BUY": 2.570677521037809,
+        "mean_run_SELL": 2.691698882655226,
+        "short_run_share": 0.7182417203807118,
+        "false_entry_rate": 0.8618039305760921,
+        "lag_median": 0.0,
+        "detected_share": 0.6232596744252463
+      },
+      "ml_smoothed": {
+        "macro_f1": 0.3557,
+        "switches_per_1000": 98.36,
+        "switch_ratio_vs_labels": 0.5801181040764234,
+        "mean_run_BUY": 5.393160621761658,
+        "mean_run_SELL": 5.521616517037075,
+        "short_run_share": 0.3709412582654103,
+        "false_entry_rate": 0.8394254522862088,
+        "lag_median": 0.0,
+        "detected_share": 0.24153934028273596
+      }
+    }
+  },
+  "metrics": {
+    "val": {
+      "majority": {
+        "classification": {
+          "n": 1293474,
+          "macro_f1": 0.2829138446471487,
+          "accuracy": 0.7372293528899692,
+          "balanced_accuracy": 0.3333333333333333,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 171615.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7372293528899692,
+              "recall": 1.0,
+              "f1-score": 0.8487415339414461,
+              "support": 953587.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 168272.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                0,
+                171615,
+                0
+              ],
+              [
+                0,
+                953587,
+                0
+              ],
+              [
+                0,
+                168272,
+                0
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.0,
+            "NEUTRAL": 1.0,
+            "BUY_HOLD": 0.0,
+            "n": 1293474
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.1326775799127002,
+            "NEUTRAL": 0.7372293528899692,
+            "BUY_HOLD": 0.1300930671973306,
+            "n": 1293474
+          }
+        },
+        "stability": {
+          "n": 1293474,
+          "switches": 0,
+          "switches_per_1000_bars": 0.0,
+          "mean_run_length": {
+            "SELL_HOLD": null,
+            "NEUTRAL": 2230.1275862068965,
+            "BUY_HOLD": null
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": null,
+          "true_switches_per_1000_bars": 172.73327488608197,
+          "switch_ratio_vs_labels": 0.0,
+          "true_mean_run_length": {
+            "SELL_HOLD": 3.0024143179551777,
+            "NEUTRAL": 8.50695392301173,
+            "BUY_HOLD": 3.0733489187609586
+          },
+          "directional_entries": 0,
+          "false_entry_rate": null,
+          "lag": {
+            "events": 111911,
+            "detected_share": 0.0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-20T00:00:00+00:00",
+            "n": 259222,
+            "macro_f1": 0.28095322059017186,
+            "pred_directional_share": 0.0,
+            "true_directional_share": 0.27160117582612586
+          },
+          {
+            "period": "2026-10-21T00:00:00+00:00",
+            "n": 333221,
+            "macro_f1": 0.2828453511824338,
+            "pred_directional_share": 0.0,
+            "true_directional_share": 0.26308065818180726
+          },
+          {
+            "period": "2026-10-22T00:00:00+00:00",
+            "n": 334356,
+            "macro_f1": 0.28574878896833317,
+            "pred_directional_share": 0.0,
+            "true_directional_share": 0.24984148631997033
+          },
+          {
+            "period": "2026-10-23T00:00:00+00:00",
+            "n": 335563,
+            "macro_f1": 0.2821937082014283,
+            "pred_directional_share": 0.0,
+            "true_directional_share": 0.2660245617067436
+          },
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 31112,
+            "macro_f1": 0.2768652508926894,
+            "pred_directional_share": 0.0,
+            "true_directional_share": 0.2897274363589612
+          }
+        ]
+      },
+      "stratified_random": {
+        "classification": {
+          "n": 1293474,
+          "macro_f1": 0.33329215744913715,
+          "accuracy": 0.5831752319721927,
+          "balanced_accuracy": 0.3333390232734908,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.13218743246952733,
+              "recall": 0.13188241121114122,
+              "f1-score": 0.13203474567866663,
+              "support": 171615.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7372028866659133,
+              "recall": 0.7456959878857409,
+              "f1-score": 0.7414251157359136,
+              "support": 953587.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.13066171154602302,
+              "recall": 0.12243867072359038,
+              "f1-score": 0.12641661093283102,
+              "support": 168272.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                22633,
+                128041,
+                20941
+              ],
+              [
+                126363,
+                711086,
+                116138
+              ],
+              [
+                22223,
+                125446,
+                20603
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.13237142764369442,
+            "NEUTRAL": 0.7457227590195087,
+            "BUY_HOLD": 0.12190581333679687,
+            "n": 1293474
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.1326775799127002,
+            "NEUTRAL": 0.7372293528899692,
+            "BUY_HOLD": 0.1300930671973306,
+            "n": 1293474
+          }
+        },
+        "stability": {
+          "n": 1293474,
+          "switches": 532590,
+          "switches_per_1000_bars": 411.75160845908,
+          "mean_run_length": {
+            "SELL_HOLD": 1.1502092584257586,
+            "NEUTRAL": 3.9226549219595115,
+            "BUY_HOLD": 1.1392138021717613
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.9839385669330808,
+          "true_switches_per_1000_bars": 172.73327488608197,
+          "switch_ratio_vs_labels": 2.3837422681335205,
+          "true_mean_run_length": {
+            "SELL_HOLD": 3.0024143179551777,
+            "NEUTRAL": 8.50695392301173,
+            "BUY_HOLD": 3.0733489187609586
+          },
+          "directional_entries": 287272,
+          "false_entry_rate": 0.8682885906040269,
+          "lag": {
+            "events": 111911,
+            "detected_share": 0.3007747227707732,
+            "mean": 1.5086155674390969,
+            "median": 1.0,
+            "p90": 4.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-20T00:00:00+00:00",
+            "n": 259222,
+            "macro_f1": 0.33328939985705075,
+            "pred_directional_share": 0.2536165911843902,
+            "true_directional_share": 0.27160117582612586
+          },
+          {
+            "period": "2026-10-21T00:00:00+00:00",
+            "n": 333221,
+            "macro_f1": 0.33253736588563115,
+            "pred_directional_share": 0.25444074653158116,
+            "true_directional_share": 0.26308065818180726
+          },
+          {
+            "period": "2026-10-22T00:00:00+00:00",
+            "n": 334356,
+            "macro_f1": 0.3327845924488911,
+            "pred_directional_share": 0.25444735551328523,
+            "true_directional_share": 0.24984148631997033
+          },
+          {
+            "period": "2026-10-23T00:00:00+00:00",
+            "n": 335563,
+            "macro_f1": 0.3341368625137471,
+            "pred_directional_share": 0.2546168677714766,
+            "true_directional_share": 0.2660245617067436
+          },
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 31112,
+            "macro_f1": 0.3306029586220052,
+            "pred_directional_share": 0.2525392131653381,
+            "true_directional_share": 0.2897274363589612
+          }
+        ]
+      },
+      "rule_momentum": {
+        "classification": {
+          "n": 1293474,
+          "macro_f1": 0.3277628809957049,
+          "accuracy": 0.5719728421290262,
+          "balanced_accuracy": 0.32767693270904524,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.10650205946313476,
+              "recall": 0.11043906418436616,
+              "f1-score": 0.10843483783118882,
+              "support": 171615.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7415020477634169,
+              "recall": 0.7309757788224881,
+              "f1-score": 0.7362012888425817,
+              "support": 953587.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.13581056051064314,
+              "recall": 0.14161595512028144,
+              "f1-score": 0.13865251631334422,
+              "support": 168272.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                18953,
+                124893,
+                27769
+              ],
+              [
+                132672,
+                697049,
+                123866
+              ],
+              [
+                26334,
+                118108,
+                23830
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.13758220111111627,
+            "NEUTRAL": 0.7267637385830716,
+            "BUY_HOLD": 0.1356540603058121,
+            "n": 1293474
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.1326775799127002,
+            "NEUTRAL": 0.7372293528899692,
+            "BUY_HOLD": 0.1300930671973306,
+            "n": 1293474
+          }
+        },
+        "stability": {
+          "n": 1293474,
+          "switches": 195668,
+          "switches_per_1000_bars": 151.27323780764053,
+          "mean_run_length": {
+            "SELL_HOLD": 3.541402161151022,
+            "NEUTRAL": 9.570276708814367,
+            "BUY_HOLD": 3.673044315588956
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.5589153455346759,
+          "true_switches_per_1000_bars": 172.73327488608197,
+          "switch_ratio_vs_labels": 0.875761997260838,
+          "true_mean_run_length": {
+            "SELL_HOLD": 3.0024143179551777,
+            "NEUTRAL": 8.50695392301173,
+            "BUY_HOLD": 3.0733489187609586
+          },
+          "directional_entries": 98022,
+          "false_entry_rate": 0.8796902736120463,
+          "lag": {
+            "events": 111911,
+            "detected_share": 0.15253192268856502,
+            "mean": 2.479261862917399,
+            "median": 0.0,
+            "p90": 8.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-20T00:00:00+00:00",
+            "n": 259222,
+            "macro_f1": 0.3362355230350527,
+            "pred_directional_share": 0.2852882857164901,
+            "true_directional_share": 0.27160117582612586
+          },
+          {
+            "period": "2026-10-21T00:00:00+00:00",
+            "n": 333221,
+            "macro_f1": 0.3322997367806627,
+            "pred_directional_share": 0.2747365862295594,
+            "true_directional_share": 0.26308065818180726
+          },
+          {
+            "period": "2026-10-22T00:00:00+00:00",
+            "n": 334356,
+            "macro_f1": 0.3231443307347665,
+            "pred_directional_share": 0.25987271052411204,
+            "true_directional_share": 0.24984148631997033
+          },
+          {
+            "period": "2026-10-23T00:00:00+00:00",
+            "n": 335563,
+            "macro_f1": 0.3189314124099114,
+            "pred_directional_share": 0.27321248170984286,
+            "true_directional_share": 0.2660245617067436
+          },
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 31112,
+            "macro_f1": 0.3267887300514539,
+            "pred_directional_share": 0.30062355361275395,
+            "true_directional_share": 0.2897274363589612
+          }
+        ]
+      },
+      "rule_momentum_smoothed": {
+        "classification": {
+          "n": 1293474,
+          "macro_f1": 0.3313338598892903,
+          "accuracy": 0.6121012096107072,
+          "balanced_accuracy": 0.3329233059634049,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.11314701480372835,
+              "recall": 0.08898406316464179,
+              "f1-score": 0.0996213072564836,
+              "support": 171615.0
+            },
+            "NEUTRAL": {
+              "precision": 0.740797612057154,
+              "recall": 0.7937891351287297,
+              "f1-score": 0.766378436225408,
+              "support": 953587.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.142778769347807,
+              "recall": 0.11599671959684321,
+              "f1-score": 0.1280018361859794,
+              "support": 168272.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                15271,
+                134861,
+                21483
+              ],
+              [
+                100934,
+                756947,
+                95706
+              ],
+              [
+                18761,
+                129992,
+                19519
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.10434380590564635,
+            "NEUTRAL": 0.789965627449798,
+            "BUY_HOLD": 0.10569056664455567,
+            "n": 1293474
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.1326775799127002,
+            "NEUTRAL": 0.7372293528899692,
+            "BUY_HOLD": 0.1300930671973306,
+            "n": 1293474
+          }
+        },
+        "stability": {
+          "n": 1293474,
+          "switches": 47537,
+          "switches_per_1000_bars": 36.75141518113236,
+          "mean_run_length": {
+            "SELL_HOLD": 10.72776408870519,
+            "NEUTRAL": 43.6386931454196,
+            "BUY_HOLD": 11.278607375629074
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.0005262731762610315,
+          "true_switches_per_1000_bars": 172.73327488608197,
+          "switch_ratio_vs_labels": 0.21276395764145623,
+          "true_mean_run_length": {
+            "SELL_HOLD": 3.0024143179551777,
+            "NEUTRAL": 8.50695392301173,
+            "BUY_HOLD": 3.0733489187609586
+          },
+          "directional_entries": 24702,
+          "false_entry_rate": 0.8807788843008664,
+          "lag": {
+            "events": 111911,
+            "detected_share": 0.11939845055445845,
+            "mean": 1.0427331237838646,
+            "median": 0.0,
+            "p90": 2.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-20T00:00:00+00:00",
+            "n": 259222,
+            "macro_f1": 0.3451371244585424,
+            "pred_directional_share": 0.21915963922815193,
+            "true_directional_share": 0.27160117582612586
+          },
+          {
+            "period": "2026-10-21T00:00:00+00:00",
+            "n": 333221,
+            "macro_f1": 0.33544690184018444,
+            "pred_directional_share": 0.21341692150254635,
+            "true_directional_share": 0.26308065818180726
+          },
+          {
+            "period": "2026-10-22T00:00:00+00:00",
+            "n": 334356,
+            "macro_f1": 0.32343959352865,
+            "pred_directional_share": 0.19537857852109727,
+            "true_directional_share": 0.24984148631997033
+          },
+          {
+            "period": "2026-10-23T00:00:00+00:00",
+            "n": 335563,
+            "macro_f1": 0.32026212577417396,
+            "pred_directional_share": 0.21173371319245565,
+            "true_directional_share": 0.2660245617067436
+          },
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 31112,
+            "macro_f1": 0.3321172369982014,
+            "pred_directional_share": 0.2369503728464901,
+            "true_directional_share": 0.2897274363589612
+          }
+        ]
+      },
+      "logreg_raw": {
+        "classification": {
+          "n": 1293474,
+          "macro_f1": 0.2947566046969062,
+          "accuracy": 0.34113093885149604,
+          "balanced_accuracy": 0.36712013982934005,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.15724039037753618,
+              "recall": 0.42810360399731956,
+              "f1-score": 0.23000211315556737,
+              "support": 171615.0
+            },
+            "NEUTRAL": {
+              "precision": 0.760475755703925,
+              "recall": 0.32405433379439946,
+              "f1-score": 0.4544557440456494,
+              "support": 953587.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.1399434615173938,
+              "recall": 0.34920248169630125,
+              "f1-score": 0.1998119568895017,
+              "support": 168272.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                73469,
+                49177,
+                48969
+              ],
+              [
+                332412,
+                309014,
+                312161
+              ],
+              [
+                61359,
+                48152,
+                58761
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.36122875295521983,
+            "NEUTRAL": 0.314148564254094,
+            "BUY_HOLD": 0.3246226827906862,
+            "n": 1293474
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.1326775799127002,
+            "NEUTRAL": 0.7372293528899692,
+            "BUY_HOLD": 0.1300930671973306,
+            "n": 1293474
+          }
+        },
+        "stability": {
+          "n": 1293474,
+          "switches": 379258,
+          "switches_per_1000_bars": 293.2088314106043,
+          "mean_run_length": {
+            "SELL_HOLD": 4.05752296924119,
+            "NEUTRAL": 3.0914478739510503,
+            "BUY_HOLD": 3.1513175176181862
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.6878142650676136,
+          "true_switches_per_1000_bars": 172.73327488608197,
+          "switch_ratio_vs_labels": 1.6974658276118266,
+          "true_mean_run_length": {
+            "SELL_HOLD": 3.0024143179551777,
+            "NEUTRAL": 8.50695392301173,
+            "BUY_HOLD": 3.0733489187609586
+          },
+          "directional_entries": 248397,
+          "false_entry_rate": 0.8582108479571009,
+          "lag": {
+            "events": 111911,
+            "detected_share": 0.5791566512675251,
+            "mean": 0.12165581510167556,
+            "median": 0.0,
+            "p90": 0.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-20T00:00:00+00:00",
+            "n": 259222,
+            "macro_f1": 0.28688996343362044,
+            "pred_directional_share": 0.7050211787579758,
+            "true_directional_share": 0.27160117582612586
+          },
+          {
+            "period": "2026-10-21T00:00:00+00:00",
+            "n": 333221,
+            "macro_f1": 0.2899194634626843,
+            "pred_directional_share": 0.7000519174961962,
+            "true_directional_share": 0.26308065818180726
+          },
+          {
+            "period": "2026-10-22T00:00:00+00:00",
+            "n": 334356,
+            "macro_f1": 0.30378654843285285,
+            "pred_directional_share": 0.6554301403294692,
+            "true_directional_share": 0.24984148631997033
+          },
+          {
+            "period": "2026-10-23T00:00:00+00:00",
+            "n": 335563,
+            "macro_f1": 0.2972543652644764,
+            "pred_directional_share": 0.6825424733954578,
+            "true_directional_share": 0.2660245617067436
+          },
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 31112,
+            "macro_f1": 0.28328326469120035,
+            "pred_directional_share": 0.7366610953972743,
+            "true_directional_share": 0.2897274363589612
+          }
+        ]
+      },
+      "logreg_smoothed": {
+        "classification": {
+          "n": 1293474,
+          "macro_f1": 0.32367060184678026,
+          "accuracy": 0.6802440559299994,
+          "balanced_accuracy": 0.33787855550812346,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.16103757118650547,
+              "recall": 0.07365323543979256,
+              "f1-score": 0.10107714329124451,
+              "support": 171615.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7388355046484049,
+              "recall": 0.9029055555497296,
+              "f1-score": 0.812672227012369,
+              "support": 953587.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.1256925277514757,
+              "recall": 0.03707687553484834,
+              "f1-score": 0.057262435236727256,
+              "support": 168272.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                12640,
+                153889,
+                5086
+              ],
+              [
+                54276,
+                860999,
+                38312
+              ],
+              [
+                11575,
+                150458,
+                6239
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.0606823175417519,
+            "NEUTRAL": 0.9009427325172366,
+            "BUY_HOLD": 0.03837494994101157,
+            "n": 1293474
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.1326775799127002,
+            "NEUTRAL": 0.7372293528899692,
+            "BUY_HOLD": 0.1300930671973306,
+            "n": 1293474
+          }
+        },
+        "stability": {
+          "n": 1293474,
+          "switches": 20846,
+          "switches_per_1000_bars": 16.116288383067616,
+          "mean_run_length": {
+            "SELL_HOLD": 12.081114360474064,
+            "NEUTRAL": 110.90083745717548,
+            "BUY_HOLD": 11.227550327980095
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.23209379007144165,
+          "true_switches_per_1000_bars": 172.73327488608197,
+          "switch_ratio_vs_labels": 0.09330158531236293,
+          "true_mean_run_length": {
+            "SELL_HOLD": 3.0024143179551777,
+            "NEUTRAL": 8.50695392301173,
+            "BUY_HOLD": 3.0733489187609586
+          },
+          "directional_entries": 10918,
+          "false_entry_rate": 0.8315625572449167,
+          "lag": {
+            "events": 111911,
+            "detected_share": 0.0716551545424489,
+            "mean": 0.012345679012345678,
+            "median": 0.0,
+            "p90": 0.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-20T00:00:00+00:00",
+            "n": 259222,
+            "macro_f1": 0.31477519631766127,
+            "pred_directional_share": 0.11719298516329632,
+            "true_directional_share": 0.27160117582612586
+          },
+          {
+            "period": "2026-10-21T00:00:00+00:00",
+            "n": 333221,
+            "macro_f1": 0.3223919566801679,
+            "pred_directional_share": 0.09526410400304902,
+            "true_directional_share": 0.26308065818180726
+          },
+          {
+            "period": "2026-10-22T00:00:00+00:00",
+            "n": 334356,
+            "macro_f1": 0.32542774261379853,
+            "pred_directional_share": 0.08544186436014307,
+            "true_directional_share": 0.24984148631997033
+          },
+          {
+            "period": "2026-10-23T00:00:00+00:00",
+            "n": 335563,
+            "macro_f1": 0.329478194499909,
+            "pred_directional_share": 0.0995282554989674,
+            "true_directional_share": 0.2660245617067436
+          },
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 31112,
+            "macro_f1": 0.33042209788834564,
+            "pred_directional_share": 0.12982129082026228,
+            "true_directional_share": 0.2897274363589612
+          }
+        ]
+      },
+      "ml_raw": {
+        "classification": {
+          "n": 1293474,
+          "macro_f1": 0.288274176240576,
+          "accuracy": 0.3267518326614992,
+          "balanced_accuracy": 0.36809351770198967,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.15374620306409248,
+              "recall": 0.4185123678000175,
+              "f1-score": 0.22487976855446734,
+              "support": 171615.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7720865664305256,
+              "recall": 0.29978596604190283,
+              "f1-score": 0.4318810496084892,
+              "support": 953587.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.1424148471041218,
+              "recall": 0.3859822192640487,
+              "f1-score": 0.20806171055877143,
+              "support": 168272.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                71823,
+                41943,
+                57849
+              ],
+              [
+                334452,
+                285872,
+                333263
+              ],
+              [
+                60878,
+                42444,
+                64950
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.3611614922294534,
+            "NEUTRAL": 0.2862515984086267,
+            "BUY_HOLD": 0.35258690936191994,
+            "n": 1293474
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.1326775799127002,
+            "NEUTRAL": 0.7372293528899692,
+            "BUY_HOLD": 0.1300930671973306,
+            "n": 1293474
+          }
+        },
+        "stability": {
+          "n": 1293474,
+          "switches": 494999,
+          "switches_per_1000_bars": 382.6895631454517,
+          "mean_run_length": {
+            "SELL_HOLD": 2.7179336506126437,
+            "NEUTRAL": 2.5749624457549793,
+            "BUY_HOLD": 2.534959340555503
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.7143868306674209,
+          "true_switches_per_1000_bars": 172.73327488608197,
+          "switch_ratio_vs_labels": 2.215494168091449,
+          "true_mean_run_length": {
+            "SELL_HOLD": 3.0024143179551777,
+            "NEUTRAL": 8.50695392301173,
+            "BUY_HOLD": 3.0733489187609586
+          },
+          "directional_entries": 351787,
+          "false_entry_rate": 0.8579850875671926,
+          "lag": {
+            "events": 111911,
+            "detected_share": 0.6307690932973523,
+            "mean": 0.3200594985125372,
+            "median": 0.0,
+            "p90": 1.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-20T00:00:00+00:00",
+            "n": 259222,
+            "macro_f1": 0.2893792632618113,
+            "pred_directional_share": 0.7257910208238498,
+            "true_directional_share": 0.27160117582612586
+          },
+          {
+            "period": "2026-10-21T00:00:00+00:00",
+            "n": 333221,
+            "macro_f1": 0.28538651440451396,
+            "pred_directional_share": 0.7186972009567224,
+            "true_directional_share": 0.26308065818180726
+          },
+          {
+            "period": "2026-10-22T00:00:00+00:00",
+            "n": 334356,
+            "macro_f1": 0.28506368124060905,
+            "pred_directional_share": 0.7086010120948929,
+            "true_directional_share": 0.24984148631997033
+          },
+          {
+            "period": "2026-10-23T00:00:00+00:00",
+            "n": 335563,
+            "macro_f1": 0.2946635065497486,
+            "pred_directional_share": 0.7044489410334274,
+            "true_directional_share": 0.2660245617067436
+          },
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 31112,
+            "macro_f1": 0.2741767553852191,
+            "pred_directional_share": 0.7160259706865518,
+            "true_directional_share": 0.2897274363589612
+          }
+        ]
+      },
+      "ml_smoothed": {
+        "classification": {
+          "n": 1293474,
+          "macro_f1": 0.34982373696390806,
+          "accuracy": 0.5736876040801748,
+          "balanced_accuracy": 0.3516297240560265,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.16086773575202207,
+              "recall": 0.20049529470034672,
+              "f1-score": 0.17850870935526128,
+              "support": 171615.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7425562073449398,
+              "recall": 0.718019436087111,
+              "f1-score": 0.730081720393418,
+              "support": 953587.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.14569511196327783,
+              "recall": 0.13637444138062185,
+              "f1-score": 0.14088078114304484,
+              "support": 168272.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                34408,
+                119740,
+                17467
+              ],
+              [
+                151801,
+                684694,
+                117092
+              ],
+              [
+                27681,
+                117643,
+                22948
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.16536088085264952,
+            "NEUTRAL": 0.7128686003738769,
+            "BUY_HOLD": 0.12177051877347361,
+            "n": 1293474
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.1326775799127002,
+            "NEUTRAL": 0.7372293528899692,
+            "BUY_HOLD": 0.1300930671973306,
+            "n": 1293474
+          }
+        },
+        "stability": {
+          "n": 1293474,
+          "switches": 129718,
+          "switches_per_1000_bars": 100.28651522952917,
+          "mean_run_length": {
+            "SELL_HOLD": 5.484499602553911,
+            "NEUTRAL": 14.740260570697785,
+            "BUY_HOLD": 5.479647926523796
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.37069512717181113,
+          "true_switches_per_1000_bars": 172.73327488608197,
+          "switch_ratio_vs_labels": 0.580585965823136,
+          "true_mean_run_length": {
+            "SELL_HOLD": 3.0024143179551777,
+            "NEUTRAL": 8.50695392301173,
+            "BUY_HOLD": 3.0733489187609586
+          },
+          "directional_entries": 67743,
+          "false_entry_rate": 0.840426317110255,
+          "lag": {
+            "events": 111911,
+            "detected_share": 0.23818927540634968,
+            "mean": 0.30942376950780315,
+            "median": 0.0,
+            "p90": 1.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-20T00:00:00+00:00",
+            "n": 259222,
+            "macro_f1": 0.3508293191327169,
+            "pred_directional_share": 0.30356605535024034,
+            "true_directional_share": 0.27160117582612586
+          },
+          {
+            "period": "2026-10-21T00:00:00+00:00",
+            "n": 333221,
+            "macro_f1": 0.3493830328264575,
+            "pred_directional_share": 0.2903118350884248,
+            "true_directional_share": 0.26308065818180726
+          },
+          {
+            "period": "2026-10-22T00:00:00+00:00",
+            "n": 334356,
+            "macro_f1": 0.349842238795679,
+            "pred_directional_share": 0.27817954515546306,
+            "true_directional_share": 0.24984148631997033
+          },
+          {
+            "period": "2026-10-23T00:00:00+00:00",
+            "n": 335563,
+            "macro_f1": 0.3504528107121701,
+            "pred_directional_share": 0.27843057786466324,
+            "true_directional_share": 0.2660245617067436
+          },
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 31112,
+            "macro_f1": 0.3339458003896681,
+            "pred_directional_share": 0.3061841090254564,
+            "true_directional_share": 0.2897274363589612
+          }
+        ],
+        "low_confidence_share": 0.0
+      }
+    },
+    "test": {
+      "majority": {
+        "classification": {
+          "n": 1319343,
+          "macro_f1": 0.2843075883327045,
+          "accuracy": 0.7435617576323973,
+          "balanced_accuracy": 0.3333333333333333,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 173468.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7435617576323973,
+              "recall": 1.0,
+              "f1-score": 0.8529227649981134,
+              "support": 981013.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 164862.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                0,
+                173468,
+                0
+              ],
+              [
+                0,
+                981013,
+                0
+              ],
+              [
+                0,
+                164862,
+                0
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.0,
+            "NEUTRAL": 1.0,
+            "BUY_HOLD": 0.0,
+            "n": 1319343
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.13148059299211803,
+            "NEUTRAL": 0.7435617576323973,
+            "BUY_HOLD": 0.12495764937548462,
+            "n": 1319343
+          }
+        },
+        "stability": {
+          "n": 1319343,
+          "switches": 0,
+          "switches_per_1000_bars": 0.0,
+          "mean_run_length": {
+            "SELL_HOLD": null,
+            "NEUTRAL": 1832.4208333333333,
+            "BUY_HOLD": null
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": null,
+          "true_switches_per_1000_bars": 169.55484661683883,
+          "switch_ratio_vs_labels": 0.0,
+          "true_mean_run_length": {
+            "SELL_HOLD": 2.968664966714014,
+            "NEUTRAL": 8.729970722504516,
+            "BUY_HOLD": 3.0749230625757717
+          },
+          "directional_entries": 0,
+          "false_entry_rate": null,
+          "lag": {
+            "events": 112048,
+            "detected_share": 0.0,
+            "mean": null,
+            "median": null,
+            "p90": null
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 299427,
+            "macro_f1": 0.2856617518410714,
+            "pred_directional_share": 0.0,
+            "true_directional_share": 0.25024129420526536
+          },
+          {
+            "period": "2026-10-25T00:00:00+00:00",
+            "n": 339840,
+            "macro_f1": 0.2837589272183472,
+            "pred_directional_share": 0.0,
+            "true_directional_share": 0.2589365583804143
+          },
+          {
+            "period": "2026-10-26T00:00:00+00:00",
+            "n": 341154,
+            "macro_f1": 0.28222317632356203,
+            "pred_directional_share": 0.0,
+            "true_directional_share": 0.2658916501052311
+          },
+          {
+            "period": "2026-10-27T00:00:00+00:00",
+            "n": 338922,
+            "macro_f1": 0.28573772794964736,
+            "pred_directional_share": 0.0,
+            "true_directional_share": 0.24989230560423933
+          }
+        ]
+      },
+      "stratified_random": {
+        "classification": {
+          "n": 1319343,
+          "macro_f1": 0.33360030616292824,
+          "accuracy": 0.5871596696234413,
+          "balanced_accuracy": 0.3336055693081543,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.13186032793269534,
+              "recall": 0.13272765005649456,
+              "f1-score": 0.13229256744915638,
+              "support": 173468.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7434230586283861,
+              "recall": 0.7456047983054251,
+              "f1-score": 0.7445123301126517,
+              "support": 981013.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.12554556645652254,
+              "recall": 0.12248425956254322,
+              "f1-score": 0.12399602092697665,
+              "support": 164862.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                23024,
+                129366,
+                21078
+              ],
+              [
+                129994,
+                731448,
+                119571
+              ],
+              [
+                21591,
+                123078,
+                20193
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.13234541737819505,
+            "NEUTRAL": 0.7457439043523936,
+            "BUY_HOLD": 0.12191067826941136,
+            "n": 1319343
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.13148059299211803,
+            "NEUTRAL": 0.7435617576323973,
+            "BUY_HOLD": 0.12495764937548462,
+            "n": 1319343
+          }
+        },
+        "stability": {
+          "n": 1319343,
+          "switches": 543083,
+          "switches_per_1000_bars": 411.6313953232783,
+          "mean_run_length": {
+            "SELL_HOLD": 1.1501356905727986,
+            "NEUTRAL": 3.9227484580391283,
+            "BUY_HOLD": 1.139349720195509
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.9839241465462514,
+          "true_switches_per_1000_bars": 169.55484661683883,
+          "switch_ratio_vs_labels": 2.427718248912611,
+          "true_mean_run_length": {
+            "SELL_HOLD": 2.968664966714014,
+            "NEUTRAL": 8.729970722504516,
+            "BUY_HOLD": 3.0749230625757717
+          },
+          "directional_entries": 292986,
+          "false_entry_rate": 0.8712805390018635,
+          "lag": {
+            "events": 112048,
+            "detected_share": 0.30088890475510494,
+            "mean": 1.4827668031085008,
+            "median": 1.0,
+            "p90": 4.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 299427,
+            "macro_f1": 0.33412070843480196,
+            "pred_directional_share": 0.2540919823529608,
+            "true_directional_share": 0.25024129420526536
+          },
+          {
+            "period": "2026-10-25T00:00:00+00:00",
+            "n": 339840,
+            "macro_f1": 0.33325983941717763,
+            "pred_directional_share": 0.2539577448210923,
+            "true_directional_share": 0.2589365583804143
+          },
+          {
+            "period": "2026-10-26T00:00:00+00:00",
+            "n": 341154,
+            "macro_f1": 0.332625766180083,
+            "pred_directional_share": 0.25383844246293463,
+            "true_directional_share": 0.2658916501052311
+          },
+          {
+            "period": "2026-10-27T00:00:00+00:00",
+            "n": 338922,
+            "macro_f1": 0.33424463432568724,
+            "pred_directional_share": 0.25512064722856587,
+            "true_directional_share": 0.24989230560423933
+          }
+        ]
+      },
+      "rule_momentum": {
+        "classification": {
+          "n": 1319343,
+          "macro_f1": 0.3255139086011614,
+          "accuracy": 0.580451027519,
+          "balanced_accuracy": 0.3253900251092507,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.10323255722862915,
+              "recall": 0.10635390965480665,
+              "f1-score": 0.10476999043105675,
+              "support": 173468.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7502190824990286,
+              "recall": 0.740016697026441,
+              "f1-score": 0.7450829662054155,
+              "support": 981013.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.12372367858092716,
+              "recall": 0.12979946864650435,
+              "f1-score": 0.12668876916701202,
+              "support": 164862.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                18449,
+                125433,
+                29586
+              ],
+              [
+                133074,
+                725966,
+                121973
+              ],
+              [
+                27190,
+                116273,
+                21399
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.13545605653723103,
+            "NEUTRAL": 0.733449906506496,
+            "BUY_HOLD": 0.13109403695627292,
+            "n": 1319343
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.13148059299211803,
+            "NEUTRAL": 0.7435617576323973,
+            "BUY_HOLD": 0.12495764937548462,
+            "n": 1319343
+          }
+        },
+        "stability": {
+          "n": 1319343,
+          "switches": 196926,
+          "switches_per_1000_bars": 149.26065473497036,
+          "mean_run_length": {
+            "SELL_HOLD": 3.4773801879633415,
+            "NEUTRAL": 9.77130624444624,
+            "BUY_HOLD": 3.6627348001948286
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.5623440890745736,
+          "true_switches_per_1000_bars": 169.55484661683883,
+          "switch_ratio_vs_labels": 0.880308983866858,
+          "true_mean_run_length": {
+            "SELL_HOLD": 2.968664966714014,
+            "NEUTRAL": 8.729970722504516,
+            "BUY_HOLD": 3.0749230625757717
+          },
+          "directional_entries": 98614,
+          "false_entry_rate": 0.8866286734135113,
+          "lag": {
+            "events": 112048,
+            "detected_share": 0.1449289590175639,
+            "mean": 2.4836504710881213,
+            "median": 0.0,
+            "p90": 8.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 299427,
+            "macro_f1": 0.32475707374973173,
+            "pred_directional_share": 0.25061534196982904,
+            "true_directional_share": 0.25024129420526536
+          },
+          {
+            "period": "2026-10-25T00:00:00+00:00",
+            "n": 339840,
+            "macro_f1": 0.3240021287874639,
+            "pred_directional_share": 0.2758121468926554,
+            "true_directional_share": 0.2589365583804143
+          },
+          {
+            "period": "2026-10-26T00:00:00+00:00",
+            "n": 341154,
+            "macro_f1": 0.3333471542700639,
+            "pred_directional_share": 0.274735163591809,
+            "true_directional_share": 0.2658916501052311
+          },
+          {
+            "period": "2026-10-27T00:00:00+00:00",
+            "n": 338922,
+            "macro_f1": 0.31763290164418934,
+            "pred_directional_share": 0.26310183464041875,
+            "true_directional_share": 0.24989230560423933
+          }
+        ]
+      },
+      "rule_momentum_smoothed": {
+        "classification": {
+          "n": 1319343,
+          "macro_f1": 0.3285601951527481,
+          "accuracy": 0.6200775689111929,
+          "balanced_accuracy": 0.33052682130818717,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.11313762044877698,
+              "recall": 0.08711116747757512,
+              "f1-score": 0.09843305724829089,
+              "support": 173468.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7481739560873684,
+              "recall": 0.8011647144329382,
+              "f1-score": 0.7737631355623508,
+              "support": 981013.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.12588978822485863,
+              "recall": 0.10330458201404812,
+              "f1-score": 0.11348439264760267,
+              "support": 164862.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                15111,
+                136771,
+                21586
+              ],
+              [
+                98392,
+                785953,
+                96668
+              ],
+              [
+                20060,
+                127771,
+                17031
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.10123447806976654,
+            "NEUTRAL": 0.796225848774731,
+            "BUY_HOLD": 0.1025396731555024,
+            "n": 1319343
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.13148059299211803,
+            "NEUTRAL": 0.7435617576323973,
+            "BUY_HOLD": 0.12495764937548462,
+            "n": 1319343
+          }
+        },
+        "stability": {
+          "n": 1319343,
+          "switches": 47734,
+          "switches_per_1000_bars": 36.18012904907973,
+          "mean_run_length": {
+            "SELL_HOLD": 10.618778820162188,
+            "NEUTRAL": 44.47104394208788,
+            "BUY_HOLD": 11.040068549045209
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.0008456829896907217,
+          "true_switches_per_1000_bars": 169.55484661683883,
+          "switch_ratio_vs_labels": 0.213383042543395,
+          "true_mean_run_length": {
+            "SELL_HOLD": 2.968664966714014,
+            "NEUTRAL": 8.729970722504516,
+            "BUY_HOLD": 3.0749230625757717
+          },
+          "directional_entries": 24832,
+          "false_entry_rate": 0.8928398840206185,
+          "lag": {
+            "events": 112048,
+            "detected_share": 0.1126392260459803,
+            "mean": 1.0347040646541479,
+            "median": 0.0,
+            "p90": 2.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 299427,
+            "macro_f1": 0.3245509652251826,
+            "pred_directional_share": 0.1907944173371139,
+            "true_directional_share": 0.25024129420526536
+          },
+          {
+            "period": "2026-10-25T00:00:00+00:00",
+            "n": 339840,
+            "macro_f1": 0.32624237355998437,
+            "pred_directional_share": 0.21387417608286252,
+            "true_directional_share": 0.2589365583804143
+          },
+          {
+            "period": "2026-10-26T00:00:00+00:00",
+            "n": 341154,
+            "macro_f1": 0.33917293367819346,
+            "pred_directional_share": 0.20945379506029535,
+            "true_directional_share": 0.2658916501052311
+          },
+          {
+            "period": "2026-10-27T00:00:00+00:00",
+            "n": 338922,
+            "macro_f1": 0.3207717866954616,
+            "pred_directional_share": 0.19939691138374022,
+            "true_directional_share": 0.24989230560423933
+          }
+        ]
+      },
+      "logreg_raw": {
+        "classification": {
+          "n": 1319343,
+          "macro_f1": 0.3014873207701259,
+          "accuracy": 0.3559809693157882,
+          "balanced_accuracy": 0.3714562816131373,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.16022073949047946,
+              "recall": 0.4202677150828971,
+              "f1-score": 0.23199635949363867,
+              "support": 173468.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7665862484921593,
+              "recall": 0.34592507948416584,
+              "f1-score": 0.47672576857889204,
+              "support": 981013.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.13613714036348457,
+              "recall": 0.348176050272349,
+              "f1-score": 0.19573983423784705,
+              "support": 164862.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                72903,
+                50787,
+                49778
+              ],
+              [
+                327194,
+                339357,
+                314462
+              ],
+              [
+                54919,
+                52542,
+                57401
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.3448807474629418,
+            "NEUTRAL": 0.3355351868316276,
+            "BUY_HOLD": 0.31958406570543063,
+            "n": 1319343
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.13148059299211803,
+            "NEUTRAL": 0.7435617576323973,
+            "BUY_HOLD": 0.12495764937548462,
+            "n": 1319343
+          }
+        },
+        "stability": {
+          "n": 1319343,
+          "switches": 383117,
+          "switches_per_1000_bars": 290.3846838919068,
+          "mean_run_length": {
+            "SELL_HOLD": 3.9377596233730268,
+            "NEUTRAL": 3.3079716642754664,
+            "BUY_HOLD": 3.13578658495772
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.6927439773131797,
+          "true_switches_per_1000_bars": 169.55484661683883,
+          "switch_ratio_vs_labels": 1.7126298049628745,
+          "true_mean_run_length": {
+            "SELL_HOLD": 2.968664966714014,
+            "NEUTRAL": 8.729970722504516,
+            "BUY_HOLD": 3.0749230625757717
+          },
+          "directional_entries": 250013,
+          "false_entry_rate": 0.8630591209257119,
+          "lag": {
+            "events": 112048,
+            "detected_share": 0.5720227045551907,
+            "mean": 0.11203856835273192,
+            "median": 0.0,
+            "p90": 0.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 299427,
+            "macro_f1": 0.31032368514703446,
+            "pred_directional_share": 0.6068424023217679,
+            "true_directional_share": 0.25024129420526536
+          },
+          {
+            "period": "2026-10-25T00:00:00+00:00",
+            "n": 339840,
+            "macro_f1": 0.29540838391261737,
+            "pred_directional_share": 0.6873646421845574,
+            "true_directional_share": 0.2589365583804143
+          },
+          {
+            "period": "2026-10-26T00:00:00+00:00",
+            "n": 341154,
+            "macro_f1": 0.2899803509065032,
+            "pred_directional_share": 0.6857401642659913,
+            "true_directional_share": 0.2658916501052311
+          },
+          {
+            "period": "2026-10-27T00:00:00+00:00",
+            "n": 338922,
+            "macro_f1": 0.30981385239015485,
+            "pred_directional_share": 0.6709950962168286,
+            "true_directional_share": 0.24989230560423933
+          }
+        ]
+      },
+      "logreg_smoothed": {
+        "classification": {
+          "n": 1319343,
+          "macro_f1": 0.3269425411136326,
+          "accuracy": 0.6878120397804058,
+          "balanced_accuracy": 0.33992153566144373,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.17138986112679236,
+              "recall": 0.07875804182904052,
+              "f1-score": 0.10792279041476256,
+              "support": 173468.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7445234357704925,
+              "recall": 0.905055284690417,
+              "f1-score": 0.8169781311578437,
+              "support": 981013.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.1258546736314605,
+              "recall": 0.03595128046487365,
+              "f1-score": 0.05592670176829153,
+              "support": 164862.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                13662,
+                155464,
+                4342
+              ],
+              [
+                56317,
+                887871,
+                36825
+              ],
+              [
+                9734,
+                149201,
+                5927
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.06041870840259129,
+            "NEUTRAL": 0.903886252475664,
+            "BUY_HOLD": 0.03569503912174469,
+            "n": 1319343
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.13148059299211803,
+            "NEUTRAL": 0.7435617576323973,
+            "BUY_HOLD": 0.12495764937548462,
+            "n": 1319343
+          }
+        },
+        "stability": {
+          "n": 1319343,
+          "switches": 22789,
+          "switches_per_1000_bars": 17.2729911781849,
+          "mean_run_length": {
+            "SELL_HOLD": 11.158034714445689,
+            "NEUTRAL": 103.27669524551831,
+            "BUY_HOLD": 9.774595267745953
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.27252967731148636,
+          "true_switches_per_1000_bars": 169.55484661683883,
+          "switch_ratio_vs_labels": 0.10187258885744811,
+          "true_mean_run_length": {
+            "SELL_HOLD": 2.968664966714014,
+            "NEUTRAL": 8.729970722504516,
+            "BUY_HOLD": 3.0749230625757717
+          },
+          "directional_entries": 11962,
+          "false_entry_rate": 0.819762581508109,
+          "lag": {
+            "events": 112048,
+            "detected_share": 0.07403969727259746,
+            "mean": 0.01325940212150434,
+            "median": 0.0,
+            "p90": 0.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 299427,
+            "macro_f1": 0.3249724677772258,
+            "pred_directional_share": 0.09247997007617884,
+            "true_directional_share": 0.25024129420526536
+          },
+          {
+            "period": "2026-10-25T00:00:00+00:00",
+            "n": 339840,
+            "macro_f1": 0.32713827445846394,
+            "pred_directional_share": 0.09622469397363465,
+            "true_directional_share": 0.2589365583804143
+          },
+          {
+            "period": "2026-10-26T00:00:00+00:00",
+            "n": 341154,
+            "macro_f1": 0.32220103920028065,
+            "pred_directional_share": 0.09753659637583027,
+            "true_directional_share": 0.2658916501052311
+          },
+          {
+            "period": "2026-10-27T00:00:00+00:00",
+            "n": 338922,
+            "macro_f1": 0.3331866132613685,
+            "pred_directional_share": 0.09778061028791285,
+            "true_directional_share": 0.24989230560423933
+          }
+        ]
+      },
+      "ml_raw": {
+        "classification": {
+          "n": 1319343,
+          "macro_f1": 0.2976894985721142,
+          "accuracy": 0.34333149150751546,
+          "balanced_accuracy": 0.3769423496385535,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.15753510133574458,
+              "recall": 0.414796965434547,
+              "f1-score": 0.22834674405799907,
+              "support": 173468.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7834667235093059,
+              "recall": 0.3222097974236835,
+              "f1-score": 0.45662659826965774,
+              "support": 981013.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.14140754147418766,
+              "recall": 0.39382028605742986,
+              "f1-score": 0.20809515338868564,
+              "support": 164862.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                71954,
+                43867,
+                57647
+              ],
+              [
+                328353,
+                316092,
+                336568
+              ],
+              [
+                56442,
+                43494,
+                64926
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.3461942800318037,
+            "NEUTRAL": 0.30579841633297783,
+            "BUY_HOLD": 0.3480073036352184,
+            "n": 1319343
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.13148059299211803,
+            "NEUTRAL": 0.7435617576323973,
+            "BUY_HOLD": 0.12495764937548462,
+            "n": 1319343
+          }
+        },
+        "stability": {
+          "n": 1319343,
+          "switches": 495233,
+          "switches_per_1000_bars": 375.36334372486914,
+          "mean_run_length": {
+            "SELL_HOLD": 2.691698882655226,
+            "NEUTRAL": 2.732347722439692,
+            "BUY_HOLD": 2.570677521037809
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.7182417203807118,
+          "true_switches_per_1000_bars": 169.55484661683883,
+          "switch_ratio_vs_labels": 2.2138166570556232,
+          "true_mean_run_length": {
+            "SELL_HOLD": 2.968664966714014,
+            "NEUTRAL": 8.729970722504516,
+            "BUY_HOLD": 3.0749230625757717
+          },
+          "directional_entries": 348295,
+          "false_entry_rate": 0.8618039305760921,
+          "lag": {
+            "events": 112048,
+            "detected_share": 0.6232596744252463,
+            "mean": 0.29432233120927903,
+            "median": 0.0,
+            "p90": 1.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 299427,
+            "macro_f1": 0.30010361587216744,
+            "pred_directional_share": 0.7065962655338363,
+            "true_directional_share": 0.25024129420526536
+          },
+          {
+            "period": "2026-10-25T00:00:00+00:00",
+            "n": 339840,
+            "macro_f1": 0.2971714572981929,
+            "pred_directional_share": 0.6991231167608286,
+            "true_directional_share": 0.2589365583804143
+          },
+          {
+            "period": "2026-10-26T00:00:00+00:00",
+            "n": 341154,
+            "macro_f1": 0.29115448447640224,
+            "pred_directional_share": 0.6909518868311672,
+            "true_directional_share": 0.2658916501052311
+          },
+          {
+            "period": "2026-10-27T00:00:00+00:00",
+            "n": 338922,
+            "macro_f1": 0.3011554412456669,
+            "pred_directional_share": 0.6815875039094541,
+            "true_directional_share": 0.24989230560423933
+          }
+        ]
+      },
+      "ml_smoothed": {
+        "classification": {
+          "n": 1319343,
+          "macro_f1": 0.3557040922414982,
+          "accuracy": 0.5854883832331699,
+          "balanced_accuracy": 0.3576032750127398,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.16729767215204108,
+              "recall": 0.2058247054211728,
+              "f1-score": 0.18457211980852142,
+              "support": 173468.0
+            },
+            "NEUTRAL": {
+              "precision": 0.7515042719744787,
+              "recall": 0.7275897465171206,
+              "f1-score": 0.7393536799101723,
+              "support": 981013.0
+            },
+            "BUY_HOLD": {
+              "precision": 0.14718955755386467,
+              "recall": 0.139395373099926,
+              "f1-score": 0.14318647700580073,
+              "support": 164862.0
+            }
+          },
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                35704,
+                120347,
+                17417
+              ],
+              [
+                151504,
+                713775,
+                115734
+              ],
+              [
+                26208,
+                115673,
+                22981
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0.16175929989396237,
+            "NEUTRAL": 0.7198999805206076,
+            "BUY_HOLD": 0.11834071958543002,
+            "n": 1319343
+          },
+          "true_distribution": {
+            "SELL_HOLD": 0.13148059299211803,
+            "NEUTRAL": 0.7435617576323973,
+            "BUY_HOLD": 0.12495764937548462,
+            "n": 1319343
+          }
+        },
+        "stability": {
+          "n": 1319343,
+          "switches": 129773,
+          "switches_per_1000_bars": 98.36183615632932,
+          "mean_run_length": {
+            "SELL_HOLD": 5.521616517037075,
+            "NEUTRAL": 15.102000254404375,
+            "BUY_HOLD": 5.393160621761658
+          },
+          "short_run_bars": 3,
+          "short_directional_run_share": 0.3709412582654103,
+          "true_switches_per_1000_bars": 169.55484661683883,
+          "switch_ratio_vs_labels": 0.5801181040764234,
+          "true_mean_run_length": {
+            "SELL_HOLD": 2.968664966714014,
+            "NEUTRAL": 8.729970722504516,
+            "BUY_HOLD": 3.0749230625757717
+          },
+          "directional_entries": 67601,
+          "false_entry_rate": 0.8394254522862088,
+          "lag": {
+            "events": 112048,
+            "detected_share": 0.24153934028273596,
+            "mean": 0.25295595625184747,
+            "median": 0.0,
+            "p90": 0.0
+          }
+        },
+        "per_period": [
+          {
+            "period": "2026-10-24T00:00:00+00:00",
+            "n": 299427,
+            "macro_f1": 0.35394514603996874,
+            "pred_directional_share": 0.24705854849429076,
+            "true_directional_share": 0.25024129420526536
+          },
+          {
+            "period": "2026-10-25T00:00:00+00:00",
+            "n": 339840,
+            "macro_f1": 0.35768982909048036,
+            "pred_directional_share": 0.2874735169491525,
+            "true_directional_share": 0.2589365583804143
+          },
+          {
+            "period": "2026-10-26T00:00:00+00:00",
+            "n": 341154,
+            "macro_f1": 0.3492150260856113,
+            "pred_directional_share": 0.3048945637454053,
+            "true_directional_share": 0.2658916501052311
+          },
+          {
+            "period": "2026-10-27T00:00:00+00:00",
+            "n": 338922,
+            "macro_f1": 0.36102221242714877,
+            "pred_directional_share": 0.276939826862818,
+            "true_directional_share": 0.24989230560423933
+          }
+        ],
+        "low_confidence_share": 0.0
+      }
+    }
+  }
+}

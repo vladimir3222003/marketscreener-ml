@@ -1,0 +1,91 @@
+{
+  "model_version": "direction-5m-v1",
+  "timeframe": "5m",
+  "bar_duration_ms": 300000,
+  "lookback_steps": 64,
+  "include_rd": true,
+  "feature_names": [
+    "ret_1",
+    "ret_5",
+    "ret_10",
+    "ret_30",
+    "ret_63",
+    "body",
+    "spread",
+    "volatility_10",
+    "volatility_30",
+    "position_64",
+    "log_volume",
+    "volume_change_5",
+    "rd_value",
+    "rd_diff_1",
+    "rd_diff_5",
+    "rd_mean_10"
+  ],
+  "smoothing": {
+    "enter_threshold": 0.5,
+    "exit_threshold": 0.4,
+    "confirm_bars": 1,
+    "min_confidence": 0.0
+  },
+  "artifact": {
+    "path": "artifacts/model_5m_v1.joblib",
+    "sha256": "418b1956e7c75df5524764203983c37e17fa7c39be8887f50320bf06d5617c1f"
+  },
+  "split_summary": {
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "purge_bars": 7,
+    "embargo_bars": 3,
+    "boundaries_utc": {
+      "train_end": "2026-10-20T04:10:00+00:00",
+      "val_start": "2026-10-20T05:00:00+00:00",
+      "val_end": "2026-10-24T01:45:00+00:00",
+      "test_start": "2026-10-24T02:35:00+00:00"
+    },
+    "counts": {
+      "train": 1109370,
+      "test": 265058,
+      "val": 257896,
+      "purge": 4620
+    }
+  },
+  "label_class_shares": {
+    "SELL_HOLD": 0.140447,
+    "NEUTRAL": 0.732201,
+    "BUY_HOLD": 0.127352
+  },
+  "test_headline": {
+    "majority": {
+      "macro_f1": 0.2835,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": null
+    },
+    "stratified_random": {
+      "macro_f1": 0.3355,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": 0.8669951438389232
+    },
+    "rule_momentum": {
+      "macro_f1": 0.3326,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": 0.8763552161445155
+    },
+    "logreg_raw": {
+      "macro_f1": 0.3452,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": 0.8045686828277672
+    },
+    "hgb_raw": {
+      "macro_f1": 0.3444,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": 0.7987522319530652
+    },
+    "hgb_smoothed": {
+      "macro_f1": 0.4398,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": 0.7336133511148779
+    }
+  }
+}

@@ -123,12 +123,11 @@ def _assert_time_ordered_splits(data: pd.DataFrame) -> None:
                     f"Purge too short: labels of {left} become available after {right} starts"
                 )
 
-
-def segment_ids(symbols: np.ndarray, timestamps: np.ndarray) -> np.ndarray:
-    """Номер непрерывного минутного отрезка: новый отрезок при смене symbol или gap."""
+def segment_ids(symbols: np.ndarray, timestamps: np.ndarray, step_ms: int = MINUTE_MS) -> np.ndarray:
+    """Номер непрерывного отрезка: новый отрезок при смене symbol или gap != step_ms."""
     new = np.ones(len(timestamps), dtype=bool)
     if len(timestamps) > 1:
         same_symbol = symbols[1:] == symbols[:-1]
-        consecutive = np.diff(timestamps) == MINUTE_MS
+        consecutive = np.diff(timestamps) == step_ms
         new[1:] = ~(same_symbol & consecutive)
     return np.cumsum(new)

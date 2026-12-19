@@ -1,6 +1,12 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "marketscreener-ml"
 version = "0.1.0"
+description = "Reproducible ML pipeline and inference service for MarketScreener (Direction State 1m)"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "pandas",
@@ -8,22 +14,15 @@ dependencies = [
     "scikit-learn",
     "pyyaml",
     "joblib",
-    "plotly",
-    "imbalanced-learn",
-    "flask",    
+    "flask",
     "flasgger",
     "pyarrow"
 ]
 
 [project.scripts]
-cc-train = "marketscreener_ml.models.train:main"
-# cc-api = "marketscreener_ml.service.app:main"
-# cc-model = "marketscreener_ml.inference.model:main"
-cc-features = "features.cli:main"
+ms-api = "service.api:main"
+ms-train = "models.train:main"
+ms-features = "features.check_day:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[build-system]
-requires = ["setuptools"]
-build-backend = "setuptools.build_meta"

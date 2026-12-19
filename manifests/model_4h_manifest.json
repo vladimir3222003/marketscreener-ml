@@ -1,0 +1,91 @@
+{
+  "model_version": "direction-4h-v1",
+  "timeframe": "4h",
+  "bar_duration_ms": 14400000,
+  "lookback_steps": 16,
+  "include_rd": true,
+  "feature_names": [
+    "ret_l0",
+    "ret_l1",
+    "ret_l2",
+    "ret_l3",
+    "ret_l4",
+    "body",
+    "spread",
+    "volatility_short",
+    "volatility_long",
+    "position_range",
+    "log_volume",
+    "volume_change_5",
+    "rd_value",
+    "rd_diff_1",
+    "rd_diff_5",
+    "rd_mean_10"
+  ],
+  "smoothing": {
+    "enter_threshold": 0.4,
+    "exit_threshold": 0.2,
+    "confirm_bars": 2,
+    "min_confidence": 0.45
+  },
+  "artifact": {
+    "path": "artifacts/model_4h_v1.joblib",
+    "sha256": "eb0e4f3ea3436f8807be47075757c12c814bc1e21ba52b5680a6d4f6569adbda"
+  },
+  "split_summary": {
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "purge_bars": 4,
+    "embargo_bars": 1,
+    "boundaries_utc": {
+      "train_end": "2026-10-19T12:00:00+00:00",
+      "val_start": "2026-10-20T08:00:00+00:00",
+      "val_end": "2026-10-23T08:00:00+00:00",
+      "test_start": "2026-10-24T04:00:00+00:00"
+    },
+    "counts": {
+      "train": 22191,
+      "test": 5440,
+      "val": 4161,
+      "purge": 2300
+    }
+  },
+  "label_class_shares": {
+    "SELL_HOLD": 0.16885,
+    "NEUTRAL": 0.713746,
+    "BUY_HOLD": 0.117404
+  },
+  "test_headline": {
+    "majority": {
+      "macro_f1": 0.2814,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": null
+    },
+    "stratified_random": {
+      "macro_f1": 0.3415,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": 0.8537151702786377
+    },
+    "rule_momentum": {
+      "macro_f1": 0.3014,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": 0.9191063174114021
+    },
+    "logreg_raw": {
+      "macro_f1": 0.289,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": 0.8473777253977608
+    },
+    "hgb_raw": {
+      "macro_f1": 0.3308,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": 0.8490893321769297
+    },
+    "hgb_smoothed": {
+      "macro_f1": 0.3243,
+      "switches_per_1000": 0.0,
+      "false_entry_rate": 0.8664169787765293
+    }
+  }
+}

@@ -1,150 +1,115 @@
-# RUNBOOK: Эксплуатация сервиса инференса `marketscreener-ml`
+# Контрольные проверки и чек-лист приёмки (Часть 1 и Часть 2: `1m` – `1D`)
 
-Документ описывает сборку, конфигурацию, запуск в режиме `dry-run` / `shadow`, проверку готовности, а также процедуру безопасного обновления и отката (rollback) версий моделей и схем.
-
----
-
-## 1. Системные требования и зависимости
-
-* **Python:** `>=3.10` (рекомендуется `3.10` или `3.11`, CPU-only стек).
-* **Контейнеризация:** Docker `>=24.0` (опционально, для запуска в изолированном контейнере).
-* **Фиксация зависимостей:** Все зависимости зафиксированы в `pyproject.toml` и `requirements.lock` (установка выполняется строго с фиксированными версиями).
+Этот документ содержит последовательный сценарий сквозной проверки воспроизводимости, отсутствия утечек, качества моделей на независимом `test` и работоспособности мультитаймфреймового inference-сервиса перед созданием Pull Request.
 
 ---
 
-## 2. Конфигурация через переменные окружения (`ENV`)
+## 1. Чек-лист приёмки (Definition of Done)
 
-Секреты, токены доступа и учётные данные **не хранятся** в репозитории, коде или образах контейнеров. Конфигурация передаётся через переменные окружения (шаблон см. в `.env.example`):
-
-| Переменная | Обязательность | Пример значения | Описание |
-| :--- | :--- | :--- | :--- |
-| `MS_ENV` | Да | `shadow` / `dry-run` | Режим работы. В рамках контура приёмки разрешён только `dry-run` или `shadow`. |
-| `MS_ACTIVE_MODEL_TAG` | Да | `v1.0.0` | Активный тег версий артефактов и схем для загрузки при старте. |
-| `MS_ARTIFACTS_DIR` | Да | `/app/artifacts` | Путь к директории с `.joblib` моделями и скейлерами. |
-| `MS_MANIFESTS_DIR` | Да | `/app/manifests` | Путь к директории с `feature-schema.json` и манифестами. |
-| `MS_STATE_DB_PATH` | Да | `/app/state/idempotency.sqlite` | Путь к локальному хранилищу состояния для защиты от дублей и восстановления после рестарта. |
-| `MS_ENABLED_TIMEFRAMES` | Да | `1m` (или `1m,5m,15m,1h,4h,1D`) | Список активных таймфреймов, для которых сервис загружает модели. |
-| `MS_API_HOST` / `MS_API_PORT` | Нет | `0.0.0.0` / `8080` | Хост и порт HTTP-сервиса (`cc-api`). |
-| `MS_LOG_LEVEL` | Нет | `INFO` | Уровень структурированного JSON-логирования (`DEBUG`, `INFO`, `WARNING`, `ERROR`). |
-| `MS_SOURCE_API_TOKEN` | Только для live-контура | `***` (передаётся из Vault/Secrets) | Токен доступа к защищённому интерфейсу MarketScreener. В логи не выводится. |
+- [ ] **Неизменность исходных данных:** 5 698 исходных CSV в `data/raw/` не перезаписаны; размеры и SHA-256 зафиксированы в `manifests/dataset-manifest.json`.
+- [ ] **Блокировка запрещённых полей:** `signal_barrier` и `custom_label` исключены из признаков, таргетов, весов и фильтрации на уровне `configs/data.yaml`, `src/config.py` и `src/models/contract.py`.
+- [ ] **Каузальность признаков и меток:** `rolling_std` для deadband и все признаки строятся строго по закрытым барам `<= t`; разрывы времени не заполняются искусственными свечами.
+- [ ] **Изоляция сплитов:** `train / val / test` разделены глобально по времени с защитным зазором `purge = 11` баров + `embargo = 5` баров (учтена доступность метки в `timestamp[t + H] + 60_000 ms`).
+- [ ] **Сопоставимый двойной прогон (`1m`):** получены независимые метрики на `test` без `rd_value` (`v1.0.0`, Macro F1 = `0.3557`) и с `rd_value` (`v1.1.0`, Macro F1 = `0.4746`), риск пересчёта RD задокументирован.
+- [ ] **Мультитаймфреймовая оценка (`5m, 15m, 1h, 4h, 1D`):** выполнены обучение и оценка на `test`, зафиксированы ограничения по `1D` (`26` дней истории недостаточно для ML-сплита).
+- [ ] **Inference-сервис и безопасность:** Docker-контейнер поднимается со статусом `READY`, Swagger UI (`/apidocs`) активен, отклоняются `WARMUP`, `STALE` (`> 15 мин`) и незакрытые бары (`422 REJECTED`), секреты (`.env`) и `state/` исключены из Git.
 
 ---
 
-## 3. Сборка и запуск
+## 2. Пошаговые контрольные прогоны (PowerShell)
 
-### Вариант А: Запуск через Docker (рекомендуемый)
+### Шаг 1. Завершение мультитаймфреймового прогона и проверка отчёта (`5m..1D`)
 
-1. Скопируйте шаблон переменных окружения и проверьте параметры:
+Убедитесь, что в `scripts/run_multitf.py` обработка `1D` обёрнута в `try ... except ValueError` и отчёт `reports/multitf_summary.json` сформирован по всем 5 старшим таймфреймам:
 
-   ```bash
-   cp .env.example .env
-   ```
-
-2. Соберите образ:
-
-   ```bash
-   docker build -t marketscreener-ml:v1.0.0 .
-   ```
-
-3. Запустите контейнер в режиме `dry-run` с монтированием директории состояния (для сохранения идемпотентности при рестартах):
-
-```bash
-   docker run -d \
-     --name marketscreener-ml-service \
-     --env-file .env \
-     -p 8080:8080 \
-     -v \$(pwd)/artifacts:/app/artifacts:ro \
-     -v \$(pwd)/manifests:/app/manifests:ro \
-     -v \$(pwd)/state:/app/state \
-     marketscreener-ml:v1.0.0
+```powershell
+python scripts/run_multitf.py --timeframes 5m 15m 1h 4h 1D
 ```
 
-### Вариант Б: Локальный запуск (Python venv)
+**Ожидаемый результат:**
 
-1. Создайте окружение и установите зафиксированные зависимости:
-
-```bash
-   python3.10 -m venv .venv
-   source .venv/bin/activate
-   pip install --no-deps -r requirements.lock
-   pip install --no-build-isolation --no-deps -e .
-```
-
-2. Загрузите переменные окружения и запустите сервис:
-
-```bash
-   set -a && source .env && set +a
-   cc-api
-```
+- Созданы артефакты `artifacts/model_5m_v1.joblib`, `model_15m_v1.joblib`, `model_1h_v1.joblib`, `model_4h_v1.joblib` и соответствующие `manifests/model_<tf>_manifest.json`.
+- Для `1D` в `reports/multitf_summary.json` зафиксирован статус `INSUFFICIENT_HISTORY_FOR_ML` с рекомендацией использовать rule-based baseline.
 
 ---
 
-## 4. Проверка состояния (Health & Readiness) и диагностика
+### Шаг 2. Проверка offline/online идентичности признаков (`1m`, с RD и без RD)
 
-1. **Liveness-проверка (`/health`):** подтверждает, что процесс жив и отвечает на HTTP-запросы:
-
-```bash
-   curl -s http://localhost:8080/health
-   # Ожидаемый ответ: {"status": "UP"}
+```powershell
+python -m src.features.check_day data/processed/canonical/2026-10-01.parquet
 ```
 
-2. **Readiness-проверка (`/ready`):** возвращает `200 OK` **только если** все модели для `MS_ENABLED_TIMEFRAMES` загружены, прошли проверку контрольных сумм и их `feature_schema_version` совпадает со схемами в `MS_MANIFESTS_DIR`:
+**Ожидаемый результат:**
 
-```bash
-   curl -i http://localhost:8080/ready
-```
-
-   *Если модель отсутствует или версии не совпадают, `/ready` вернёт `503 Service Unavailable` с диагностическим описанием, а инференс-эндпоинты будут возвращать `REJECTED` вместо искусственных сигналов.*
-
-3. **Просмотр структурированных логов:**
-
-```bash
-   docker logs -f marketscreener-ml-service
-```
-
-   *(Все логи пишутся в формате JSON в `stdout`; поля авторизации и токены маскируются на уровне форматтера).*
+- `[include_rd=False] features=12 ... max_abs_error <= 1e-12`
+- `[include_rd=True] features=16 ... max_abs_error <= 1e-12`
 
 ---
 
-## 5. Протокол обновления моделей (Rollout)
+### Шаг 3. Прогон модульных и интеграционных тестов
 
-Новые версии моделей и схем поставляются как неизменяемые версионированные файлы (например, `model_1m_v1.1.0.joblib` и `feature-schema_1m_v1.1.0.json`). Старые файлы **не перезаписываются**.
-
-1. Поместите новые артефакты и манифесты в соответствующие директории (`artifacts/` и `manifests/`).
-2. Прогоните сквозной интеграционный тест на целевом теге перед переключением:
-
-```bash
-   MS_ACTIVE_MODEL_TAG=v1.1.0 pytest tests/integration/test_e2e_pipeline.py
+```powershell
+python -B -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-3. Обновите значение `MS_ACTIVE_MODEL_TAG=v1.1.0` в конфигурации окружения (`.env` или оркестраторе).
-4. Перезапустите сервис:
+**Ожидаемый результат:**
 
-```bash
-   docker restart marketscreener-ml-service
-```
-
-5. Убедитесь, что `/ready` вернул `200 OK`, а в логах зафиксирован старт с новой версией `model_version: "v1.1.0"`.
+- Все тесты (`test_canonical_data.py`, `test_data_validation.py`, `test_service_api.py`) завершаются со статусом `OK` (0 ошибок).
 
 ---
 
-## 6. Протокол аварийного отката (Rollback)
+### Шаг 4. Пересборка Docker-контейнера и проверка эндпоинтов API
 
-Если после обновления в логах зафиксирован рост диагностических отказов (`SCHEMA_VERSION_MISMATCH`, `INCOMPLETE_WINDOW_SHAPE`), аномальная частота переключений или деградация метрик в `shadow`-режиме:
+```powershell
+# 1. Пересборка и запуск контейнера
+docker compose up -d --build
 
-1. Верните `MS_ACTIVE_MODEL_TAG` на предыдущий стабильный тег (например, `v1.0.0`) в конфигурации окружения.
-2. Перезапустите контейнер/процесс:
+# 2. Проверка статуса контейнера (ожидается healthy)
+docker compose ps
 
-```bash
-   docker restart marketscreener-ml-service
+# 3. Проверка готовности моделей (ожидаются 1m, 5m, 15m, 1h, 4h)
+Invoke-RestMethod -Uri "http://localhost:5000/ready" | ConvertTo-Json -Depth 4
 ```
 
-3. Проверьте эндпоинт `/ready` (`200 OK`) и контрольный прогон fixture-окна:
+**Проверка интерактивной документации Swagger:**
 
-```bash
-   curl -X POST http://localhost:8080/predict \
-     -H "Content-Type: application/json" \
-     -d @tests/fixtures/window_1m.json
+- Откройте в браузере: `http://localhost:5000/apidocs` - должны отображаться все 6 эндпоинтов (`/health`, `/ready`, `/state/reset`, `/predict`, `/predict/batch`, `/predict/pull`).
+
+---
+
+### Шаг 5. Контрольный тест пакетного и live-инференса
+
+```powershell
+# 1. Проверка контракта model-window-64x6-v1 на пустом батче
+Invoke-RestMethod -Method Post -Uri "http://localhost:5000/predict/batch" `
+  -ContentType "application/json" `
+  -Body '{"contractVersion":"model-window-64x6-v1","timeframe":"1m","lookbackSteps":64,"featureColumns":["rd_value","open","high","low","close","volume"],"generatedAt":"2026-12-18T12:39:07.742Z","items":[]}' | ConvertTo-Json -Depth 4
+
+# 2. Проверка живого pull-запроса по Basic Auth из .env
+Invoke-RestMethod -Method Post -Uri "http://localhost:5000/predict/pull" | ConvertTo-Json -Depth 6
 ```
 
-4. Зафиксируйте инцидент и причины отката в журнале экспериментов / `model-card.md`.
+**Ожидаемый результат:**
+
+- `/predict/batch` возвращает `"status": "OK"`, `"diagnostic_code": "EMPTY_ITEMS_BATCH"`, `"count": 0`.
+- `/predict/pull` авторизуется во внешнем API, возвращает `"status": "OK"` и сохраняет снимок ответа в `state/live_snapshots/`.
+
+---
+
+## 3. Финальная сверка файлов перед коммитом (PR)
+
+Перед выполнением `git add` и `git commit` проверьте статус репозитория:
+
+```powershell
+# Синхронизация корневых манифестов и отчётов аудита
+Copy-Item -Force data/manifests/canonical-data-manifest.json manifests/dataset-manifest.json
+Copy-Item -Force data/reports/data-validation-report.md reports/data-audit.md
+
+# Проверка списка файлов для коммита
+git status
+```
+
+**Убедитесь перед отправкой PR:**
+
+1. **Включены в коммит:** `README.md`, `pyproject.toml`, `requirements.txt`, `.gitignore`, `configs/*.yaml`, `src/`, `scripts/`, `tests/`, `docker/`, `docker-compose.yml`, `artifacts/model_*_v1.joblib`, `artifacts/no_rd/model_1m_v1.joblib`, `manifests/*.json`, `manifests/no_rd/*.json`, `reports/*.md`, `reports/*.json`.
+2. **Исключены из коммита (не отображаются в `git status`):** `.env`, `state/`, `data/raw/`, `data/processed/`, `data/labels/`, любые `*.csv`, `*.parquet`, `*.sqlite`.

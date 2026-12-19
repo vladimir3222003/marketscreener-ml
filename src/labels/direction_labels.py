@@ -10,6 +10,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import yaml
+
+from src.config import validate_ml_columns
 from numpy.lib.stride_tricks import sliding_window_view
 
 FORBIDDEN_COLUMNS = ("signal_barrier", "custom_label")
@@ -60,6 +62,7 @@ class DirectionLabelConfig:
     min_directional_ratio: float = 0.70
     max_adverse_to_return_ratio: float = 0.50
     min_efficiency_ratio: float = 0.35
+    include_rd: bool = False  # <-- добавлено поле include_rd для режима использования rd_value в признаках
 
     def validate(self) -> None:
         if self.horizon_bars < 1:
@@ -468,6 +471,7 @@ def generate_direction_labels(
     source_reference: str | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     cfg.validate()
+    validate_ml_columns(df.columns)  # <-- гарантирует блокировку signal_barrier / custom_label по data.yaml
     clean_df, quality_stats = _sanitize_input(df)
 
     if clean_df.empty:

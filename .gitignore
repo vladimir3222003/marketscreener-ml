@@ -1,66 +1,3 @@
-# Virtual environments
-.venv/
-venv/
-env/
-ENV/
-.virtualenv/
-
-# Python caches and test output
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-
-# Jupyter checkpoints
-.ipynb_checkpoints/
-
-# Local IDE settings
-.vscode/
-.idea/
-*.code-workspace
-
-# Secrets and credentials
-.env
-.env.*
-*.pem
-*.key
-*.p12
-*.pfx
-
-# MarketScreener source data and derived datasets
-data/raw/
-data/processed/
-data/manifests/
-manifests/dataset-manifest.json
-*.csv
-*.parquet
-
-# Local databases and ML artifacts
-*.db
-*.sqlite
-*.sqlite3
-mlruns/
-mlartifacts/
-artifacts/
-*.pkl
-*.pickle
-*.joblib
-*.onnx
-
-# Generated baseline predictions
-data/reports/baseline-real-data/*predictions*
-
-# Temporary and OS files
-*.tmp
-*.temp
-*.log
-*~
-.DS_Store
-Thumbs.db
-
 # ==========================================
 # 1. Безопасность и переменные окружения
 # ==========================================
@@ -69,6 +6,8 @@ Thumbs.db
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
 secrets/
 credentials/
 
@@ -79,6 +18,8 @@ credentials/
 data/raw/
 data/processed/
 data/interim/
+data/labels/
+data/manifests/
 *.csv
 *.parquet
 *.feather
@@ -89,20 +30,25 @@ data/interim/
 !tests/fixtures/*.csv
 !tests/fixtures/*.json
 
-# Локальная БД идемпотентности и runtime-состояние сервиса (задача T-26)
+# Локальная БД идемпотентности и живые снимки API
 state/
 *.sqlite
 *.sqlite3
 *.db
 
+# Сгенерированные временные предсказания бейзлайнов
+data/reports/baseline-real-data/*predictions*
+
 # ==========================================
-# 3. Тяжёлые артефакты моделей
+# 3. Артефакты моделей и манифесты (передаются в PR)
 # ==========================================
-# Раскомментируйте строки ниже, если не используете Git LFS для весов
-# artifacts/*.joblib
-# artifacts/*.pkl
-# artifacts/*.onnx
-!artifacts/.gitkeep
+*.pkl
+*.pickle
+*.onnx
+!artifacts/model_1m_v1.joblib
+!artifacts/no_rd/model_1m_v1.joblib
+!manifests/*.json
+!manifests/no_rd/*.json
 
 # ==========================================
 # 4. Python, виртуальные окружения и сборка
@@ -127,12 +73,11 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-
-# Виртуальные окружения
 .venv/
 venv/
 ENV/
 env/
+.virtualenv/
 
 # ==========================================
 # 5. Тестирование, линтеры и кэш
@@ -147,11 +92,12 @@ htmlcov/
 .hypothesis/
 
 # ==========================================
-# 6. Jupyter Notebooks и временные файлы экспериментов
+# 6. Jupyter Notebooks и временные файлы
 # ==========================================
 .ipynb_checkpoints/
 */.ipynb_checkpoints/*
 mlruns/
+mlartifacts/
 catboost_info/
 
 # ==========================================
@@ -159,10 +105,13 @@ catboost_info/
 # ==========================================
 logs/
 *.log
+*.tmp
+*.temp
+*~
 .vscode/
 .idea/
+*.code-workspace
 *.swp
 *.swo
 .DS_Store
 Thumbs.db
-

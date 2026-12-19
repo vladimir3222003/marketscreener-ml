@@ -1,0 +1,55 @@
+version: "1.0.0"
+
+paths:
+  raw_dir: "data/raw/marketscreener"
+  canonical_dir: "data/processed/canonical"
+  canonical_manifest: "data/manifests/canonical-data-manifest.json"
+  canonical_report: "data/reports/canonical-data-report.md"
+  validation_manifest: "data/manifests/data-validation-manifest.json"
+  validation_report: "data/reports/data-validation-report.md"
+
+schema:
+  timestamp_column: "timestamp"
+  timestamp_unit: "ms"
+  timezone: "UTC"
+  symbol_column: "symbol"
+  required_columns:
+    - "timestamp"
+    - "symbol"
+    - "rd_value"
+    - "open"
+    - "high"
+    - "low"
+    - "close"
+    - "volume"
+  feature_columns_1m:
+    - "rd_value"
+    - "open"
+    - "high"
+    - "low"
+    - "close"
+    - "volume"
+  forbidden_ml_columns:
+    - "signal_barrier"
+  unassigned_optional_columns:
+    - "custom_label"
+
+rules:
+  expected_interval_ms: 60000
+  lookback_steps: 64
+  max_staleness_ms: 900000  # 15 минут в v1 API
+  allow_zero_volume: true
+  fill_gaps: false
+  strip_symbol_numeric_prefixes: false
+  overwrite_artifacts: false
+
+known_dataset_caveats:
+  missing_dates:
+    - "2026-07-29"
+    - "2026-07-30"
+    - "2026-07-31"
+  partial_dates:
+    - "2026-10-28"
+    - "2026-12-13"
+  rd_boundary_hours_utc: [0, 4, 8, 12, 16, 20]
+  rd_recalculation_risk: "Исторические CSV до 2026-12-16 могут содержать пересчитанный RD; требуется сравнение моделей с RD и без RD."

@@ -104,7 +104,7 @@ def step(memory: SmootherState, proba: np.ndarray, timestamp: int,
 
 
 def smooth_probabilities(proba: np.ndarray, symbols: np.ndarray, timestamps: np.ndarray,
-                         params: SmoothingParams) -> tuple[np.ndarray, np.ndarray]:
+                         params: SmoothingParams, step_ms: int = MINUTE_MS) -> tuple[np.ndarray, np.ndarray]:
     """Offline-прогон step() по отсортированной (symbol, timestamp) истории.
 
     proba: (n, 3), столбцы в порядке (-1, 0, 1). Строки с NaN в proba
@@ -116,6 +116,8 @@ def smooth_probabilities(proba: np.ndarray, symbols: np.ndarray, timestamps: np.
     low = np.zeros(n, dtype=bool)
     segments = segment_ids(np.asarray(symbols), np.asarray(timestamps, dtype="int64"))
     valid = np.isfinite(proba).all(axis=1)
+
+    segments = segment_ids(np.asarray(symbols), np.asarray(timestamps, dtype="int64"), step_ms=step_ms)
 
     # Быстрая версия step() без создания объектов; эквивалентность с step()
     # проверяется тестом test_offline_matches_online_steps.

@@ -20,6 +20,10 @@ import numpy as np
 import pandas as pd
 import sklearn
 from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
 
 from src.models.contract import CLASS_NAMES, CLASSES, assert_no_forbidden
 from src.models.smoothing import SmoothingParams
@@ -40,18 +44,27 @@ class ArtifactError(RuntimeError):
 
 
 class DirectionModel:
-    def __init__(self, feature_names, params=None, class_weight="balanced", random_state=42,
-                 smoothing: SmoothingParams | None = None, metadata: dict | None = None):
+    def __init__(
+        self,
+        feature_names,
+        params=None,
+        class_weight="balanced",
+        random_state=42,
+        smoothing: SmoothingParams | None = None,
+        metadata: dict | None = None,
+        estimator_type: str = "hgb",
+    ):
         self.feature_names = list(feature_names)
         assert_no_forbidden(self.feature_names)
-        self.params = {**DEFAULT_PARAMS, **(params or {})}
+        self.estimator_type = estimator_type
+        defaults = {"C": 1.0, "max_iter": 300} if estimator_type == "logreg" else DEFAULT_PARAMS
+        self.params = {**defaults, **(params or {})}
         self.class_weight = class_weight
         self.random_state = random_state
         self.smoothing = smoothing or SmoothingParams.identity()
         self.metadata = dict(metadata or {})
-        self.estimator_: HistGradientBoostingClassifier | None = None
+        self.estimator_ = None
 
-    # -- обучение / предсказание -------------------------------------------
     def _matrix(self, X) -> np.ndarray:
         if isinstance(X, pd.DataFrame):
             missing = [c for c in self.feature_names if c not in X.columns]
@@ -69,30 +82,55 @@ class DirectionModel:
         y = np.asarray(y, dtype=int)
         if not np.isin(y, CLASSES).all():
             raise ValueError("Labels must be in (-1, 0, 1)")
-        self.estimator_ = HistGradientBoostingClassifier(
-            early_stopping=False,
-            class_weight=self.class_weight,
-            random_state=self.random_state,
-            **self.params,
-        )
-        self.estimator_.fit(self._matrix(X), y)
+        mat = self._matrix(X)
+        if self.estimator_type == "logreg":
+            # Линейная модель: обучаем imputer + StandardScaler строго на train
+            self.estimator_ = Pipeline([
+                ("imputer", SimpleImputer(strategy="median")),
+                ("scaler", StandardScaler()),
+                ("clf", LogisticRegression(
+                    class_weight=self.class_weight,
+                    random_state=self.random_state,
+                    **self.params,
+                )),
+            ])
+        elif self.estimator_type == "hgb":
+            self.estimator_ = HistGradientBoostingClassifier(
+                early_stopping=False,
+                class_weight=self.class_weight,
+                random_state=self.random_state,
+                **self.params,
+            )
+        else:
+            raise ValueError(f"Unknown estimator_type: {self.estimator_type!r}")
+        self.estimator_.fit(mat, y)
         return self
 
     def predict_proba(self, X) -> np.ndarray:
-        """(n, 3) в порядке классов (-1, 0, 1), даже если класс не встречался в train."""
+        """(n, 3) в порядке классов (-1, 0, 1)."""
         if self.estimator_ is None:
             raise ArtifactError("Model is not fitted")
-        raw = self.estimator_.predict_proba(self._matrix(X))
+        mat = self._matrix(X)
+        # Для logreg строки в warmup (все NaN) должны получать NaN-вероятности, а не предсказываться
+        if self.estimator_type == "logreg":
+            nan_rows = ~np.isfinite(mat).all(axis=1)
+            if nan_rows.all():
+                return np.full((len(mat), 3), np.nan)
+        raw = self.estimator_.predict_proba(mat)
         out = np.zeros((raw.shape[0], 3))
         for j, cls in enumerate(self.estimator_.classes_):
             out[:, CLASSES.index(int(cls))] = raw[:, j]
+        if self.estimator_type == "logreg":
+            out[nan_rows] = np.nan
         return out
 
     def predict_raw(self, X) -> np.ndarray:
-        """argmax без сглаживания (для сравнения с версией со сглаживанием)."""
-        return np.asarray(CLASSES, dtype=np.int8)[self.predict_proba(X).argmax(axis=1)]
+        proba = self.predict_proba(X)
+        pred = np.zeros(len(proba), dtype=np.int8)
+        valid = np.isfinite(proba).all(axis=1)
+        pred[valid] = np.asarray(CLASSES, dtype=np.int8)[proba[valid].argmax(axis=1)]
+        return pred
 
-    # -- артефакт ---------------------------------------------------------
     def save(self, path: str | Path) -> str:
         if self.estimator_ is None:
             raise ArtifactError("Cannot save an unfitted model")
@@ -100,6 +138,7 @@ class DirectionModel:
         path.parent.mkdir(parents=True, exist_ok=True)
         joblib.dump({
             "format_version": FORMAT_VERSION,
+            "estimator_type": self.estimator_type,
             "feature_names": self.feature_names,
             "classes": list(CLASSES),
             "class_names": {str(k): v for k, v in CLASS_NAMES.items()},
@@ -131,9 +170,15 @@ class DirectionModel:
             )
         if expected_feature_names is not None and list(expected_feature_names) != payload["feature_names"]:
             raise ArtifactError("Feature names/order differ from feature schema")
-        model = cls(payload["feature_names"], payload["params"], payload["class_weight"],
-                    payload["random_state"], SmoothingParams(**payload["smoothing"]),
-                    payload["metadata"])
+        model = cls(
+            payload["feature_names"],
+            payload["params"],
+            payload["class_weight"],
+            payload["random_state"],
+            SmoothingParams(**payload["smoothing"]),
+            payload["metadata"],
+            estimator_type=payload.get("estimator_type", "hgb"),
+        )
         model.estimator_ = payload["estimator"]
         return model
 

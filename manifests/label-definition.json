@@ -1,6 +1,6 @@
 {
   "label_schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-15T16:12:58.100088+00:00",
+  "generated_at_utc": "2026-12-18T11:31:25.324622+00:00",
   "task": "direction-state",
   "timeframe": "1m",
   "source_reference": "data/processed/canonical",
@@ -28,7 +28,8 @@
     "min_deadband": 0.0005,
     "min_directional_ratio": 0.7,
     "max_adverse_to_return_ratio": 0.5,
-    "min_efficiency_ratio": 0.35
+    "min_efficiency_ratio": 0.35,
+    "include_rd": false
   },
   "temporal_contract": {
     "timestamp_semantics": "bar_open",

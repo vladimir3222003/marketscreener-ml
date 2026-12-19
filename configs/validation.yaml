@@ -1,0 +1,16 @@
+version: "1.0.0"
+timeframe: "1m"
+strategy: "chronological_global"
+
+splits:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+# Защитные интервалы (в 1m-барах):
+# min_required_purge_bars = 11 (горизонт H=10 + 1 бар из-за семантики bar_open)
+purge_bars: 11
+embargo_bars: 5
+
+# Запрет на просмотр test до финальной фиксации параметров
+lock_test_until_final: true
