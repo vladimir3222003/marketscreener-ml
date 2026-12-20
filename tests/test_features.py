@@ -1,4 +1,7 @@
 import sys
+import json
+from pathlib import Path
+from src.config import ConfigError
 import joblib
 import numpy as np
 import pandas as pd
@@ -42,11 +45,47 @@ def test_future_and_scaling():
     np.testing.assert_array_equal(sa.scale_, sb.scale_)
 
 
-def test_forbidden_fields():
+@pytest.mark.parametrize("column", ["signal_barrier", "custom_label"])
+def test_forbidden_fields(column):
+    with pytest.raises(ConfigError, match=column):
+        build_offline(sample().assign(**{column: 1}))
+
+
+@pytest.mark.parametrize("rd", [False, True])
+def test_schema_and_causality(rd):
     df = sample()
-    other = df.assign(signal_barrier=np.nan, custom_label=2, label=0,
-                      diag_forward_return=np.inf, rd_value=-10)
-    pd.testing.assert_frame_equal(build_offline(df), build_offline(other))
+    raw = build_offline(df, include_rd=rd)
+    schema = Path("manifests") / ("feature-schema-rd.json" if rd else "feature-schema.json")
+    spec = json.loads(schema.read_text(encoding="utf-8"))
+    assert spec["featureColumns"] == INPUT and spec["lookbackSteps"] == 64
+    assert list(raw.columns[2:]) == spec["features"]
+    changed = df.assign(label=0, diag_forward_return=np.inf)
+    pd.testing.assert_frame_equal(raw, build_offline(changed, include_rd=rd))
+    changed.loc[110:, INPUT] *= 2
+    new = build_offline(changed, include_rd=rd)
+    pd.testing.assert_frame_equal(raw.iloc[:110], new.iloc[:110])
+    a, b = [fit_scaler(x.assign(split=df.split), include_rd=rd) for x in (raw, new)]
+    assert a.schema_version == spec["version"]
+    np.testing.assert_array_equal(a.mean_, b.mean_)
+    np.testing.assert_array_equal(a.scale_, b.scale_)
+    np.testing.assert_allclose(build_online(df[INPUT].tail(64), a),
+                               transform(raw, a)[spec["features"]].tail(1), atol=1e-12, rtol=0)
+
+
+@pytest.mark.parametrize("tf", ["1m", "5m", "15m", "1h", "4h"])
+def test_model_input(tf):
+    spec = json.loads(Path(f"manifests/model_{tf}_manifest.json").read_text(encoding="utf-8"))
+    n = spec.get("lookback_steps", 64)
+    ms = {"1m": 1, "5m": 5, "15m": 15, "1h": 60, "4h": 240}[tf] * 60000
+    df = sample().drop(index=80).reset_index(drop=True)
+    df["timestamp"] = df.index.to_numpy() * ms + (df.index >= 80) * ms
+    data = build_offline(df, include_rd=True, lookback_steps=n, bar_duration_ms=ms)
+    assert data.iloc[80:80+n-1, 2:].isna().all().all()
+    assert list(data.columns[2:]) == spec["feature_names"]
+    for end in (n, 80+n, len(df)):
+        x = build_online(df[INPUT].iloc[end-n:end], include_rd=True, lookback_steps=n)
+        assert list(x.columns) == spec["feature_names"]
+        np.testing.assert_allclose(x, data.iloc[end-1:end, 2:], atol=1e-12, rtol=0)
 
 
 def test_gap_and_symbols():

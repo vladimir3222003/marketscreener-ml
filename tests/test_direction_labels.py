@@ -2,6 +2,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
+
+from src.config import ConfigError
 
 from src.labels.direction_labels import (
     DirectionLabelConfig,
@@ -64,19 +67,14 @@ def test_all_three_classes_and_bitwise_reproducibility():
     assert set(res1.loc[res1["is_valid_label"], "label"].unique()) == {-1, 0, 1}
 
 
-def test_forbidden_columns_have_zero_effect():
-    df_clean = _make_bars(np.linspace(100.0, 105.0, 30).tolist())
-
-    df_with_forbidden = df_clean.copy()
-    df_with_forbidden["signal_barrier"] = ["BUY" if i % 2 == 0 else "SELL" for i in range(len(df_clean))]
-    df_with_forbidden["custom_label"] = ["1" for _ in range(len(df_clean))]
-
+def test_forbidden_columns_are_rejected():
+    df = _make_bars(np.linspace(100.0, 105.0, 30).tolist())
     cfg = DirectionLabelConfig(deadband_mode="fixed", fixed_deadband=0.002)
-    res_clean, manifest = generate_direction_labels(df_clean, cfg)
-    res_forb, _ = generate_direction_labels(df_with_forbidden, cfg)
-
-    pd.testing.assert_frame_equal(res_clean, res_forb)
+    _, manifest = generate_direction_labels(df, cfg)
     assert set(manifest["forbidden_columns"]) == {"signal_barrier", "custom_label"}
+    for column in ("signal_barrier", "custom_label"):
+        with pytest.raises(ConfigError, match=column):
+            generate_direction_labels(df.assign(**{column: "blocked"}), cfg)
 
 
 def test_unstable_whipsaw_becomes_neutral():

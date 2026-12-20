@@ -37,7 +37,9 @@ def main() -> None:
             err = np.max(np.abs(online.to_numpy() - offline.loc[[i], feature_names].to_numpy()))
             errors.append(float(err))
 
-        max_err = max(errors) if errors else 0.0
+        if not errors:
+            raise ValueError("No READY windows in probe period")
+        max_err = max(errors)
         print(
             f"[include_rd={use_rd}] features={len(feature_names)} rows={len(df)} "
             f"symbols={df.symbol.nunique()} ready={int(ready.sum())} "
