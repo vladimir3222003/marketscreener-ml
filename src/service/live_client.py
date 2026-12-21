@@ -24,11 +24,13 @@ def fetch_live_window_batch(
     username: str | None = None,
     password: str | None = None,
     timeout_sec: float = 10.0,
+    response_metadata: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], int]:
     """Запрашивает текущий батч окон [64][6] у внешнего API с Basic Auth.
 
     Возвращает (payload_dict, received_at_ms).
     Учётные данные берутся только из аргументов или ENV (MS_SOURCE_*).
+    В response_metadata можно передать словарь для исходного HTTP-body.
     """
     target_url = (url or os.getenv("MS_SOURCE_API_URL") or "").strip()
     user = (username or os.getenv("MS_SOURCE_USERNAME") or "").strip()
@@ -65,5 +67,8 @@ def fetch_live_window_batch(
         payload = json.loads(raw_bytes.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise LiveSourceError("SOURCE_INVALID_JSON", "Источник вернул некорректный JSON", 502) from exc
+
+    if response_metadata is not None:
+        response_metadata["body_bytes"] = raw_bytes
 
     return payload, received_at_ms

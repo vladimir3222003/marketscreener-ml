@@ -85,3 +85,12 @@ def load_direction_contract(config_path: str | Path = "configs/direction.yaml") 
         raise ConfigError(f"Поле include_rd в {config_path} должно быть bool, получено: {type(include_rd).__name__}")
     cfg["include_rd"] = include_rd
     return cfg
+
+
+def load_timeframe_bar_duration_ms(timeframe: str) -> int:
+    if timeframe == "1m":
+        return int(load_direction_contract()["bar_duration_ms"])
+    timeframes = load_yaml("configs/timeframes.yaml").get("timeframes", {})
+    if timeframe not in timeframes:
+        raise ConfigError(f"Неизвестный timeframe: {timeframe!r}")
+    return int(timeframes[timeframe]["bar_duration_ms"])

@@ -1,0 +1,64 @@
+{
+  "created_at_utc": "2026-12-21T15:18:13.007299+00:00",
+  "status": "passed",
+  "scope": "1m only",
+  "raw_prediction_rows": 1288902,
+  "old_new_keys_identical": true,
+  "independent_metric_checks": {
+    "no_rd_raw": {
+      "rows": 1288902,
+      "max_absolute_difference": {
+        "accuracy": 0.0,
+        "macro_f1": 5.551115123125783e-17,
+        "balanced_accuracy": 0.0
+      },
+      "confusion_matrices_match": true
+    },
+    "no_rd_smoothed": {
+      "rows": 1288902,
+      "max_absolute_difference": {
+        "accuracy": 0.0,
+        "macro_f1": 5.551115123125783e-17,
+        "balanced_accuracy": 0.0
+      },
+      "confusion_matrices_match": true
+    },
+    "rd_raw": {
+      "rows": 1288902,
+      "max_absolute_difference": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "balanced_accuracy": 0.0
+      },
+      "confusion_matrices_match": true
+    },
+    "rd_smoothed": {
+      "rows": 1288902,
+      "max_absolute_difference": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "balanced_accuracy": 0.0
+      },
+      "confusion_matrices_match": true
+    }
+  },
+  "confusion_matrices_match": true,
+  "bootstrap_rows": {
+    "no_rd": 22,
+    "rd": 22,
+    "rd_ablation": 44
+  },
+  "artifacts": {
+    "no_rd": {
+      "new_artifact_reload": true,
+      "new_n_features": 12,
+      "old_artifact_unchanged": true
+    },
+    "rd": {
+      "new_artifact_reload": true,
+      "new_n_features": 16,
+      "old_artifact_unchanged": true
+    }
+  },
+  "rd_point_in_time_verified": false
+}

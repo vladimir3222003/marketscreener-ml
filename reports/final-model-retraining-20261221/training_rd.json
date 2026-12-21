@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-21T15:15:36.912402+00:00",
+  "variant": "rd",
+  "status": "retrained_and_inferenced",
+  "timeframe": "1m",
+  "horizon_bars": 10,
+  "estimator": "sklearn.HistGradientBoostingClassifier",
+  "params": {
+    "learning_rate": 0.05,
+    "max_iter": 400,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 500,
+    "l2_regularization": 1.0
+  },
+  "actual_estimator_params": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 1.0,
+    "learning_rate": 0.05,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 400,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 500,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "class_weight": "balanced",
+  "seed": 42,
+  "feature_names": [
+    "ret_1",
+    "ret_5",
+    "ret_10",
+    "ret_30",
+    "ret_63",
+    "body",
+    "spread",
+    "volatility_10",
+    "volatility_30",
+    "position_64",
+    "log_volume",
+    "volume_change_5",
+    "rd_value",
+    "rd_diff_1",
+    "rd_diff_5",
+    "rd_mean_10"
+  ],
+  "train_selection": {
+    "eligible_ready_labelled_rows": 5469709,
+    "max_train_rows": 2000000,
+    "stride": 3,
+    "train_rows_used": 1823237,
+    "rule": "every stride-th READY-labelled train row in symbol/timestamp order, starting at zero",
+    "selected_key_sequence_sha256": "5e1ca09be863687f6deed13245e193e7e84f2038fb255e4a695dd6da4bfa901a"
+  },
+  "train_class_distribution": {
+    "SELL_HOLD": 241272,
+    "NEUTRAL": 1359672,
+    "BUY_HOLD": 222293
+  },
+  "fit_seconds": 226.85622644424438,
+  "n_iter": 400,
+  "hyperparameter_search": "none; original selected HGB candidate fixed before test metrics",
+  "validation_used_for_selection": false,
+  "test_used_for_selection": false,
+  "smoothing": {
+    "enter_threshold": 0.6,
+    "exit_threshold": 0.4,
+    "confirm_bars": 1,
+    "min_confidence": 0.0
+  },
+  "smoothing_selection": "fixed parameters inherited from original manifest; raw comparison is primary",
+  "old_artifact": {
+    "path": "artifacts/with_rd/model_1m_v1.joblib",
+    "sha256": "091ad94dc12921632bd62d8a61b9be03e54b4674d088e4c51a078e481d796b22"
+  },
+  "new_artifact": {
+    "path": "reports/final-model-retraining-20261221/models/rd/model_1m_v1.joblib",
+    "sha256": "bafc4629bef3268c728a2acc14f2585c4e513374d114b4438b14e5b13557d7fe"
+  },
+  "new_test_predictions": {
+    "path": "reports/final-model-retraining-20261221/data/rd_new_test_predictions.parquet",
+    "sha256": "a61cdc8487c01fdd0ff0aa52c56314fd45a471cb47007011fa902f9083d32fba"
+  },
+  "common_ready_labelled_test_rows": 1288902,
+  "reloaded_artifact_inference_completed": true,
+  "dataset": {
+    "path": "reports/final-model-retraining-20261221/data/direction_1m_current.parquet",
+    "sha256": "e91f2bb5e0505b78afa52d7b3eb85714bf248255688433d010cc660cacf63f00"
+  },
+  "git_commit": "e3c493e0ff41e309e87e50a8d6cc24ecf589fe7e",
+  "environment": {
+    "python": "3.13.0",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6"
+  }
+}

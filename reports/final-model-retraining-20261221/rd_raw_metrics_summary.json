@@ -1,0 +1,223 @@
+{
+  "created_at_utc": "2026-12-21T15:16:52.538161+00:00",
+  "variant": "rd",
+  "evaluation": "current labels + READY; identical test keys for old and new",
+  "n": 1288902,
+  "metrics": {
+    "old": {
+      "n": 1288902,
+      "accuracy": 0.3991374053263941,
+      "macro_f1": 0.3694165621418406,
+      "balanced_accuracy": 0.5048905012248316,
+      "per_class": {
+        "SELL_HOLD": {
+          "precision": 0.2238408814834248,
+          "recall": 0.5975259527788894,
+          "f1": 0.32567844329719997,
+          "support": 169924
+        },
+        "NEUTRAL": {
+          "precision": 0.8035230420296254,
+          "recall": 0.33353085627758466,
+          "f1": 0.4713931831127714,
+          "support": 960226
+        },
+        "BUY_HOLD": {
+          "precision": 0.21214626070749004,
+          "recall": 0.5836146946180205,
+          "f1": 0.31117806001555054,
+          "support": 158752
+        }
+      },
+      "confusion_matrix": [
+        [
+          101534,
+          40291,
+          28099
+        ],
+        [
+          323983,
+          320265,
+          315978
+        ],
+        [
+          28082,
+          38020,
+          92650
+        ]
+      ],
+      "pred_distribution": {
+        "SELL_HOLD": {
+          "count": 453599,
+          "share": 0.3519266786768893
+        },
+        "NEUTRAL": {
+          "count": 398576,
+          "share": 0.30923685431475784
+        },
+        "BUY_HOLD": {
+          "count": 436727,
+          "share": 0.33883646700835285
+        }
+      }
+    },
+    "new": {
+      "n": 1288902,
+      "accuracy": 0.3980162960411265,
+      "macro_f1": 0.3686782286617263,
+      "balanced_accuracy": 0.504612394343531,
+      "per_class": {
+        "SELL_HOLD": {
+          "precision": 0.2230855310845938,
+          "recall": 0.5995033073609378,
+          "f1": 0.3251697748836912,
+          "support": 169924
+        },
+        "NEUTRAL": {
+          "precision": 0.803284060659837,
+          "recall": 0.3318656233011812,
+          "f1": 0.46968671928544586,
+          "support": 960226
+        },
+        "BUY_HOLD": {
+          "precision": 0.21229827554143316,
+          "recall": 0.5824682523684741,
+          "f1": 0.31117819181604184,
+          "support": 158752
+        }
+      },
+      "confusion_matrix": [
+        [
+          101870,
+          40151,
+          27903
+        ],
+        [
+          326374,
+          318666,
+          315186
+        ],
+        [
+          28397,
+          37887,
+          92468
+        ]
+      ],
+      "pred_distribution": {
+        "SELL_HOLD": {
+          "count": 456641,
+          "share": 0.3542868270822762
+        },
+        "NEUTRAL": {
+          "count": 396704,
+          "share": 0.3077844552960582
+        },
+        "BUY_HOLD": {
+          "count": 435557,
+          "share": 0.3379287176216656
+        }
+      }
+    }
+  },
+  "delta_new_minus_old": {
+    "accuracy": -0.0011211092852675963,
+    "macro_f1": -0.0007383334801143171,
+    "balanced_accuracy": -0.00027810688130058825,
+    "f1_by_class": {
+      "SELL_HOLD": -0.0005086684135087727,
+      "NEUTRAL": -0.0017064638273255328,
+      "BUY_HOLD": 1.3180049129868365e-07
+    },
+    "recall_by_class": {
+      "SELL_HOLD": 0.001977354582048396,
+      "NEUTRAL": -0.0016652329764034746,
+      "BUY_HOLD": -0.0011464422495464088
+    }
+  },
+  "neutral_contribution_to_macro_f1_delta": {
+    "one_third_delta_f1_neutral": -0.0005688212757751776,
+    "share_of_total_macro_f1_delta": 0.7704124099683334,
+    "directional_f1_delta_mean": -0.000254268306508737
+  },
+  "stability_by_utc_day": {
+    "groups": 4,
+    "macro_f1": {
+      "improved": 1,
+      "worsened": 3,
+      "unchanged": 0,
+      "median_delta": -0.00043140166776403643,
+      "min_delta": -0.0021916493180056396,
+      "max_delta": 0.00029986481373861507
+    },
+    "balanced_accuracy": {
+      "improved": 2,
+      "worsened": 2,
+      "unchanged": 0,
+      "median_delta": -6.616546672971735e-05,
+      "min_delta": -0.00168595436125063,
+      "max_delta": 0.0006779370161015263
+    },
+    "recall_SELL_HOLD": {
+      "improved": 3,
+      "worsened": 1,
+      "unchanged": 0,
+      "median_delta": 0.0023186596564672146,
+      "min_delta": -2.8705112380511544e-05,
+      "max_delta": 0.0028360078462883465
+    },
+    "recall_BUY_HOLD": {
+      "improved": 1,
+      "worsened": 3,
+      "unchanged": 0,
+      "median_delta": -0.0016342310650500624,
+      "min_delta": -0.0032523850823937828,
+      "max_delta": 0.0017489541726738445
+    }
+  },
+  "stability_by_symbol": {
+    "groups": 238,
+    "macro_f1": {
+      "improved": 106,
+      "worsened": 132,
+      "unchanged": 0,
+      "median_delta": -0.0011186150952914864,
+      "min_delta": -0.012335327820232778,
+      "max_delta": 0.01705610063801305
+    },
+    "balanced_accuracy": {
+      "improved": 117,
+      "worsened": 121,
+      "unchanged": 0,
+      "median_delta": -3.106730041027572e-05,
+      "min_delta": -0.02154640564835497,
+      "max_delta": 0.032806507255192574
+    },
+    "recall_SELL_HOLD": {
+      "improved": 128,
+      "worsened": 95,
+      "unchanged": 15,
+      "median_delta": 0.0017428408760538638,
+      "min_delta": -0.02941176470588236,
+      "max_delta": 0.08396946564885499
+    },
+    "recall_BUY_HOLD": {
+      "improved": 103,
+      "worsened": 121,
+      "unchanged": 14,
+      "median_delta": -0.0013745710960291757,
+      "min_delta": -0.07723577235772361,
+      "max_delta": 0.05506607929515417
+    }
+  },
+  "bootstrap": {
+    "method": "paired moving-block bootstrap over global UTC hours; previous audit implementation",
+    "replicates": 2000,
+    "block_hours": [
+      1,
+      6
+    ],
+    "seed_base": 20261221,
+    "confidence_level": 0.95
+  },
+  "test_used_for_selection": false
+}

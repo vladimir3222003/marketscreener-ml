@@ -172,3 +172,110 @@ def test_multi_symbol_isolation_and_train_calibration(tmp_path: Path):
     cal = summarize_train_split_calibration(res, train_ratio=0.70, purge_minutes=10)
     assert cal["train_valid_rows"] > 0
     assert "q50" in cal["train_abs_fwd_return_quantiles"]
+
+
+def _reference_deadband(closes, cfg: DirectionLabelConfig) -> np.ndarray:
+    close = pd.Series(np.asarray(closes, dtype=float))
+    returns = close / close.shift(1) - 1
+    sigma = returns.rolling(
+        window=cfg.volatility_window_bars,
+        min_periods=cfg.volatility_min_periods,
+    ).std(ddof=1).to_numpy()
+    return np.maximum(
+        cfg.min_deadband,
+        cfg.volatility_multiplier * sigma * np.sqrt(cfg.horizon_bars),
+    )
+
+
+def test_adaptive_deadband_resets_after_gap():
+    cfg = DirectionLabelConfig(
+        deadband_mode="causal_volatility",
+        volatility_window_bars=60,
+        volatility_min_periods=20,
+    )
+    pre_len = 35
+    post_closes = 200 + np.arange(40) * 0.1 + np.sin(np.arange(40)) * 0.2
+    post_start = pre_len + 5
+    timestamps = (
+        np.r_[np.arange(pre_len), np.arange(post_start, post_start + len(post_closes))]
+        * STEP_MS
+        + BASE_TS
+    )
+    calm_pre = 100 + np.arange(pre_len) * 0.01
+    volatile_pre = calm_pre + np.where(np.arange(pre_len) % 2 == 0, -2.0, 2.0)
+
+    res_calm, manifest = generate_direction_labels(
+        _make_bars(np.r_[calm_pre, post_closes], timestamps=timestamps),
+        cfg,
+    )
+    res_volatile, _ = generate_direction_labels(
+        _make_bars(np.r_[volatile_pre, post_closes], timestamps=timestamps),
+        cfg,
+    )
+
+    post_calm = res_calm.iloc[pre_len:].reset_index(drop=True)
+    post_volatile = res_volatile.iloc[pre_len:].reset_index(drop=True)
+    pd.testing.assert_series_equal(
+        post_calm["deadband_used"],
+        post_volatile["deadband_used"],
+    )
+    assert (post_calm.loc[:19, "exclude_reason"] == "warmup_volatility_window").all()
+    assert not post_calm.loc[:19, "is_valid_label"].any()
+    assert bool(post_calm.loc[20, "is_valid_label"])
+    assert manifest["summary_stats"]["excluded_by_reason"]["warmup_volatility_window"] == 40
+
+    expected = _reference_deadband(post_closes, cfg)
+    np.testing.assert_allclose(
+        post_calm.loc[20:29, "deadband_used"].to_numpy(),
+        expected[20:30],
+        rtol=1e-12,
+        atol=0,
+    )
+
+
+def test_adaptive_deadband_continuous_series_matches_reference():
+    cfg = DirectionLabelConfig(
+        deadband_mode="causal_volatility",
+        volatility_window_bars=60,
+        volatility_min_periods=20,
+    )
+    closes = 100 + np.arange(90) * 0.05 + np.sin(np.arange(90) / 4) * 0.2
+    result, _ = generate_direction_labels(_make_bars(closes), cfg)
+
+    expected = _reference_deadband(closes, cfg)
+    ready_positions = np.arange(20, len(closes) - cfg.horizon_bars)
+    np.testing.assert_allclose(
+        result.loc[ready_positions, "deadband_used"].to_numpy(),
+        expected[ready_positions],
+        rtol=1e-12,
+        atol=0,
+    )
+
+
+def test_adaptive_deadband_symbols_are_isolated():
+    cfg = DirectionLabelConfig(
+        deadband_mode="causal_volatility",
+        volatility_window_bars=60,
+        volatility_min_periods=20,
+    )
+    df_a = _make_bars(
+        100 + np.arange(70) * 0.05 + np.sin(np.arange(70) / 3) * 0.3,
+        symbol="AAA",
+    )
+    timestamps = np.r_[np.arange(35), np.arange(40, 80)] * STEP_MS + BASE_TS
+    df_b = _make_bars(
+        200 + np.arange(75) * 0.03 + np.cos(np.arange(75) / 4) * 0.4,
+        symbol="BBB",
+        timestamps=timestamps,
+    )
+    expected_a, _ = generate_direction_labels(df_a, cfg)
+    expected_b, _ = generate_direction_labels(df_b, cfg)
+
+    combined = pd.concat([df_b, df_a], ignore_index=True).sample(frac=1, random_state=13)
+    actual, _ = generate_direction_labels(combined, cfg)
+
+    for symbol, expected in (("AAA", expected_a), ("BBB", expected_b)):
+        pd.testing.assert_frame_equal(
+            actual.loc[actual["symbol"] == symbol].reset_index(drop=True),
+            expected,
+        )

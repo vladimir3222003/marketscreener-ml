@@ -1,0 +1,523 @@
+{
+  "experiment": "final-model-retraining-20261221",
+  "created_at_utc": "2026-12-21T15:20:14.549907+00:00",
+  "git_commit": "e3c493e0ff41e309e87e50a8d6cc24ecf589fe7e",
+  "scope": {
+    "timeframes": [
+      "1m"
+    ],
+    "horizon_bars": 10
+  },
+  "dataset": {
+    "dataset": {
+      "path": "reports/final-model-retraining-20261221/data/direction_1m_current.parquet",
+      "sha256": "e91f2bb5e0505b78afa52d7b3eb85714bf248255688433d010cc660cacf63f00"
+    },
+    "raw_source": {
+      "path": "manifests/data-manifest.json",
+      "sha256": "c85384881ae2c9159f8ea282d3df43d9a9b7fdeddbd85ce4f47d47962b7751ec"
+    },
+    "raw_rows": 8184077,
+    "raw_files": 5698,
+    "rows": {
+      "train": 5552973,
+      "val": 1297139,
+      "test": 1326573
+    },
+    "labelled_rows": {
+      "train": 5519406,
+      "val": 1286605,
+      "test": 1309683
+    },
+    "ready_rows": {
+      "no_rd": {
+        "train": 5478959,
+        "val": 1275051,
+        "test": 1296092
+      },
+      "rd": {
+        "train": 5478959,
+        "val": 1275051,
+        "test": 1296092
+      }
+    },
+    "ready_labelled_rows": {
+      "no_rd": {
+        "train": 5469709,
+        "val": 1271695,
+        "test": 1288902
+      },
+      "rd": {
+        "train": 5469709,
+        "val": 1271695,
+        "test": 1288902
+      }
+    },
+    "class_distribution": {
+      "train": {
+        "SELL_HOLD": 731072,
+        "NEUTRAL": 4114671,
+        "BUY_HOLD": 673663
+      },
+      "val": {
+        "SELL_HOLD": 169576,
+        "NEUTRAL": 949238,
+        "BUY_HOLD": 167791
+      },
+      "test": {
+        "SELL_HOLD": 171753,
+        "NEUTRAL": 974810,
+        "BUY_HOLD": 163120
+      }
+    },
+    "ready_class_distribution": {
+      "no_rd": {
+        "train": {
+          "SELL_HOLD": 723724,
+          "NEUTRAL": 4079519,
+          "BUY_HOLD": 666466
+        },
+        "val": {
+          "SELL_HOLD": 167665,
+          "NEUTRAL": 938289,
+          "BUY_HOLD": 165741
+        },
+        "test": {
+          "SELL_HOLD": 169924,
+          "NEUTRAL": 960226,
+          "BUY_HOLD": 158752
+        }
+      },
+      "rd": {
+        "train": {
+          "SELL_HOLD": 723724,
+          "NEUTRAL": 4079519,
+          "BUY_HOLD": 666466
+        },
+        "val": {
+          "SELL_HOLD": 167665,
+          "NEUTRAL": 938289,
+          "BUY_HOLD": 165741
+        },
+        "test": {
+          "SELL_HOLD": 169924,
+          "NEUTRAL": 960226,
+          "BUY_HOLD": 158752
+        }
+      }
+    },
+    "period_utc": {
+      "train": [
+        "2026-10-01T00:00:00+00:00",
+        "2026-10-20T04:36:00+00:00"
+      ],
+      "val": [
+        "2026-10-20T04:53:00+00:00",
+        "2026-10-24T02:11:00+00:00"
+      ],
+      "test": [
+        "2026-10-24T02:28:00+00:00",
+        "2026-10-27T23:59:00+00:00"
+      ]
+    },
+    "excluded_rows_outside_splits": 7392,
+    "symbols": 243,
+    "symbols_by_split": {
+      "train": 233,
+      "val": 236,
+      "test": 238
+    },
+    "split": {
+      "train_ratio": 0.7,
+      "val_ratio": 0.15,
+      "test_ratio": 0.15,
+      "purge_bars": 11,
+      "embargo_bars": 5,
+      "boundaries_utc": {
+        "train_end": "2026-10-20T04:37:00+00:00",
+        "val_start": "2026-10-20T04:53:00+00:00",
+        "val_end": "2026-10-24T02:12:00+00:00",
+        "test_start": "2026-10-24T02:28:00+00:00"
+      },
+      "unique_timestamps": 37433,
+      "raw_csv_files_verified": 5698,
+      "raw_csv_sha256_mismatches": [],
+      "raw_csv_row_count_mismatches": [],
+      "raw_rows": 8184077
+    },
+    "reconstruction": "existing raw CSV only; production feature/label functions per full symbol history; global chronological split"
+  },
+  "training": {
+    "pipeline": "current DirectionModel with finite-feature READY and current labels",
+    "hyperparameter_search": false,
+    "test_used_for_selection": false,
+    "validation_used_for_selection": false,
+    "smoothing_search": false,
+    "max_train_rows": 2000000
+  },
+  "evaluation": {
+    "common_test_rows_no_rd": 1288902,
+    "common_test_rows_rd": 1288902,
+    "mask": "test AND feature READY AND current label present",
+    "primary_predictions": "raw",
+    "bootstrap": "paired moving blocks over global UTC hours, 2000 replicates, 1h and 6h blocks, 95% percentile CI",
+    "fixed_smoothing": {
+      "no_rd": {
+        "enter_threshold": 0.4,
+        "exit_threshold": 0.3,
+        "confirm_bars": 1,
+        "min_confidence": 0.0
+      },
+      "rd": {
+        "enter_threshold": 0.6,
+        "exit_threshold": 0.4,
+        "confirm_bars": 1,
+        "min_confidence": 0.0
+      }
+    }
+  },
+  "models": [
+    {
+      "variant": "no_rd",
+      "status": "retrained",
+      "old_artifact": {
+        "path": "artifacts/no_rd/model_1m_v1.joblib",
+        "sha256": "65eedce995c848598abfd1f6b28b806db0d89f230c276f7f2561d5298de83eda"
+      },
+      "old_manifest": {
+        "path": "manifests/no_rd/model_1m_manifest.json",
+        "sha256": "5f52fc6ce4f988352f9d771356fff7aabf93498ec23611a436981ef0c5097a31"
+      },
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 400,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 500,
+        "l2_regularization": 1.0
+      },
+      "class_weight": "balanced",
+      "seed": 42,
+      "new_artifact": {
+        "path": "reports/final-model-retraining-20261221/models/no_rd/model_1m_v1.joblib",
+        "sha256": "a31f0cfe9e7d7e7ed1381711491e064c6a43a1d80a7e206a8694ac6a532c6e0d"
+      },
+      "train_selection": {
+        "eligible_ready_labelled_rows": 5469709,
+        "max_train_rows": 2000000,
+        "stride": 3,
+        "train_rows_used": 1823237,
+        "rule": "every stride-th READY-labelled train row in symbol/timestamp order, starting at zero",
+        "selected_key_sequence_sha256": "5e1ca09be863687f6deed13245e193e7e84f2038fb255e4a695dd6da4bfa901a"
+      },
+      "fit_seconds": 178.83338594436646
+    },
+    {
+      "variant": "rd",
+      "status": "retrained",
+      "old_artifact": {
+        "path": "artifacts/with_rd/model_1m_v1.joblib",
+        "sha256": "091ad94dc12921632bd62d8a61b9be03e54b4674d088e4c51a078e481d796b22"
+      },
+      "old_manifest": {
+        "path": "manifests/with_rd/model_1m_manifest.json",
+        "sha256": "fb6181174c46482cec74fa20a4f6dbdb3a205b3f72c48a018870df1fa31ee799"
+      },
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 400,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 500,
+        "l2_regularization": 1.0
+      },
+      "class_weight": "balanced",
+      "seed": 42,
+      "new_artifact": {
+        "path": "reports/final-model-retraining-20261221/models/rd/model_1m_v1.joblib",
+        "sha256": "bafc4629bef3268c728a2acc14f2585c4e513374d114b4438b14e5b13557d7fe"
+      },
+      "train_selection": {
+        "eligible_ready_labelled_rows": 5469709,
+        "max_train_rows": 2000000,
+        "stride": 3,
+        "train_rows_used": 1823237,
+        "rule": "every stride-th READY-labelled train row in symbol/timestamp order, starting at zero",
+        "selected_key_sequence_sha256": "5e1ca09be863687f6deed13245e193e7e84f2038fb255e4a695dd6da4bfa901a"
+      },
+      "fit_seconds": 226.85622644424438
+    }
+  ],
+  "used_artifacts": [
+    {
+      "path": "configs/data.yaml",
+      "sha256": "a7dc100050fa5812b90f68db021c0fd2bb7dfdbd45489aa1713f7309cccdcc93"
+    },
+    {
+      "path": "configs/direction.yaml",
+      "sha256": "b40020c19cbc4d9d51753609b6b3a0fa77699a3222718887f81db24d10186c92"
+    },
+    {
+      "path": "configs/models_1m.yaml",
+      "sha256": "8881b79bc1f9d5fb4937922e7b89dd7c9ac7bd29ccd0e46554283268d7385de5"
+    },
+    {
+      "path": "configs/validation.yaml",
+      "sha256": "7f561928dba4e286b58fb27c097303806948ee0f03c929d72fccef731feb132f"
+    },
+    {
+      "path": "manifests/data-manifest.json",
+      "sha256": "c85384881ae2c9159f8ea282d3df43d9a9b7fdeddbd85ce4f47d47962b7751ec"
+    },
+    {
+      "path": "manifests/label-definition.json",
+      "sha256": "509f703f69273ff1c5ce4cfd217cc3fbddfa872ac97e0123ca204ae9d14beb70"
+    },
+    {
+      "path": "src/features/feature_builder.py",
+      "sha256": "dbdc5bf08d02783b0e894939a953d5b2c70e9949887c3649be433d7ba025ed88"
+    },
+    {
+      "path": "src/labels/direction_labels.py",
+      "sha256": "b89d1809c10dfd3c056cbeb14ebdafe5cbc0d0669050c87c7f02ef8a9b878ffb"
+    },
+    {
+      "path": "src/evaluation/temporal_split.py",
+      "sha256": "57e9c5600b0bd1ee3f518f03edb6ef6a726745c1d2dad82d9d530f29ebd43187"
+    },
+    {
+      "path": "src/models/contract.py",
+      "sha256": "d75bfe745df6c9bcd24e7f2348f1e644b613a2db489df1ef3c547ea15ee3519a"
+    },
+    {
+      "path": "src/models/tabular.py",
+      "sha256": "29504e2316415b78189b7ba01cfa4e38b07e0ecdb4488619d9077a778012b36f"
+    },
+    {
+      "path": "src/models/smoothing.py",
+      "sha256": "de6e717eb6ddf4e1162ed46a40a95bec297f0bd24409c714ffa0bc26402f04a4"
+    },
+    {
+      "path": "src/models/train.py",
+      "sha256": "38d38f46a5020cc50302daeb603ffef608631cdac01034715dfe5a47add56407"
+    },
+    {
+      "path": "reports/final-model-comparison-20261221/compare.py",
+      "sha256": "171bb04299d06dfab5c8ffa9f4a1eee0a298ad29afbcb259fce8d14cd55ce7b2"
+    },
+    {
+      "path": "reports/final-model-comparison-20261221/1m_predictions.parquet",
+      "sha256": "b6802dd6790d1d372f05927421761c9d6679b682a1174d09cd24ce9a7ff3ce89"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/data/direction_1m_current.parquet",
+      "sha256": "e91f2bb5e0505b78afa52d7b3eb85714bf248255688433d010cc660cacf63f00"
+    },
+    {
+      "path": "manifests/no_rd/model_1m_manifest.json",
+      "sha256": "5f52fc6ce4f988352f9d771356fff7aabf93498ec23611a436981ef0c5097a31"
+    },
+    {
+      "path": "manifests/feature-schema.json",
+      "sha256": "2164c6e20f3503214bf0f7dc5788285ffbf9c7da108417816463d0af67a5dc52"
+    },
+    {
+      "path": "artifacts/no_rd/model_1m_v1.joblib",
+      "sha256": "65eedce995c848598abfd1f6b28b806db0d89f230c276f7f2561d5298de83eda"
+    },
+    {
+      "path": "manifests/with_rd/model_1m_manifest.json",
+      "sha256": "fb6181174c46482cec74fa20a4f6dbdb3a205b3f72c48a018870df1fa31ee799"
+    },
+    {
+      "path": "manifests/feature-schema-rd.json",
+      "sha256": "58936d669c26aabe816df54af55a2ab30e72f310a163b68b9cc6f6b486e2d42c"
+    },
+    {
+      "path": "artifacts/with_rd/model_1m_v1.joblib",
+      "sha256": "091ad94dc12921632bd62d8a61b9be03e54b4674d088e4c51a078e481d796b22"
+    }
+  ],
+  "output_files": [
+    {
+      "path": "reports/final-model-retraining-20261221/data/direction_1m_current.parquet",
+      "sha256": "e91f2bb5e0505b78afa52d7b3eb85714bf248255688433d010cc660cacf63f00"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/data/no_rd_new_test_predictions.parquet",
+      "sha256": "d7bf54c8c2ed5c43c12df2ca8e41ec157cc1c4173f94c87fb6713440d4d44d17"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/data/no_rd_old_test_predictions.parquet",
+      "sha256": "dc74f761890bb9bd72e4ed9f3d80bee1b02c1f99a6a105978f6336ea8f495657"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/data/rd_new_test_predictions.parquet",
+      "sha256": "a61cdc8487c01fdd0ff0aa52c56314fd45a471cb47007011fa902f9083d32fba"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/data/rd_old_test_predictions.parquet",
+      "sha256": "14353578fbe83f8de789b87a1652299cc6bf662f1246490a10add3a0b0cef402"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/dataset_summary.json",
+      "sha256": "9dfca1ce0bea394757b2ab724da5e7a7a847be77574ac1fa28e30ee16e1c3cec"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/models/no_rd/model_1m_v1.joblib",
+      "sha256": "a31f0cfe9e7d7e7ed1381711491e064c6a43a1d80a7e206a8694ac6a532c6e0d"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/models/rd/model_1m_v1.joblib",
+      "sha256": "bafc4629bef3268c728a2acc14f2585c4e513374d114b4438b14e5b13557d7fe"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/preflight.json",
+      "sha256": "744fb719e6634eddc9d95069e52218ac96732c33f4b53ae8274f258ac70419a3"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/preflight_rd.json",
+      "sha256": "af78a40d74c934b61b45601f8137a07b501d8a2bcc2515c067398ca047c4663b"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/raw_confusion_matrices.csv",
+      "sha256": "bf9e7b923c32f01f6e1e79182e9affd4deafc17cb1e0d9718d605b6eafa93013"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/raw_metrics_by_day.csv",
+      "sha256": "e4505a429270cbd59c2779ca2dd29be0802bad11e61fa0de66f8eaab1865f3d6"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/raw_metrics_by_symbol.csv",
+      "sha256": "fdf2240d04d73d290a6ac03ae5223da4aaad9d296aa8876fd052982dcb82f54c"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/raw_metrics_overall.csv",
+      "sha256": "2d5d614bb4bff12615e3565fc4563e8bac5a4706a5572e38a6845d053a10b5af"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/raw_metrics_summary.json",
+      "sha256": "bfa3fa4b73582cdd10d05f4a80e05353e7000762554d165500c4bf9be10a932f"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/raw_paired_bootstrap.csv",
+      "sha256": "03512d2fcb4a3f0cc80c5fde1c19dc3a05e1e04357ae156d6e62c129bd8de1f4"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/raw_prediction_distribution.csv",
+      "sha256": "3cab0832e82ec0ba3967ffb67d7ea8c416794fc66924b1c7a24fc369c63e742c"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/raw_test_predictions.parquet",
+      "sha256": "1d9634f16576308401511c541df858dbef622de92dbec71a1af31226595f2f49"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_raw_confusion_matrices.csv",
+      "sha256": "3da1e48dff4d55f99460d0977ab62cbc105745187e2e1d3489d5e890614eabea"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_raw_metrics_by_day.csv",
+      "sha256": "f4bd83d125a6edeebdd8fdd94687677fb751e674f745ebda1ac94718941e1f05"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_raw_metrics_by_symbol.csv",
+      "sha256": "22e51687619942e767eda0b244b6edc2c8b0ddd625e64595272f96a4f55d23dd"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_raw_metrics_overall.csv",
+      "sha256": "77f806d56f177d08f191e16532750f90f7f048621524e7c5f6e1c262eb35db25"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_raw_metrics_summary.json",
+      "sha256": "98b446566e9cb30b4e43eca2dc1ebe9bebd67bbf72ecd1209e359a69a439616c"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_raw_paired_bootstrap.csv",
+      "sha256": "6962574f239f45bd1a5a4f73ccec5d7804c96341755986fd8d23b856cab697b9"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_raw_prediction_distribution.csv",
+      "sha256": "9f3eba8994a5ea8039219af130bc197bc0fd52b124331f826f8c502b156000aa"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_raw_test_predictions.parquet",
+      "sha256": "e709301c4ef1fd07a7eb21354ce687a1d600ea6a82c7168f5b4e3ec25324eee8"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_smoothing_confusion_matrices.csv",
+      "sha256": "5fbcc20a8c3020e2ea7ff88d491006add05e16590654e01dee07bc6f29c18141"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_smoothing_metrics.csv",
+      "sha256": "7bacccefbaec539e3617fe2e540671cfd2ef576fb1c29c094bc09fe08d595981"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_smoothing_prediction_distribution.csv",
+      "sha256": "95404d7cfa229632cc3cdaf1c2d159cb08c029f314ef51a8527e687019831d8d"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_smoothing_summary.json",
+      "sha256": "d7f05f42e2510c5d087b7c6191925cf4e3b85c3a2532a751cdf93e3cf00499a1"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_smoothing_test_predictions.parquet",
+      "sha256": "6dd49dc923ac6d1657b5f836a30bc2dca73da4379767ec9ed7b80f2757dd6d93"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_vs_no_rd_raw_metrics.csv",
+      "sha256": "080663e8fcdbc235d847841141e62fc40a6f9070ec0ced6d3d08f4b959392dc0"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_vs_no_rd_raw_paired_bootstrap.csv",
+      "sha256": "36e2d22a596e3897095954b1c30ce32d830f677e3418c64d8e6ba05ee2855960"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/rd_vs_no_rd_raw_summary.json",
+      "sha256": "3224a39ae03be16676989bfc9992d7832f744a5ad94f3851198a0a7ab3c8e465"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/report.md",
+      "sha256": "50ee9b1b8859f37f89ba6ed88538996602dfe8c5fc688bc6002ead67d2f29668"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/run_experiment.py",
+      "sha256": "f925086f1373595b51da2f8a5cd11dc304205eecdb667f35627575a540444f81"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/smoothing_confusion_matrices.csv",
+      "sha256": "71517676c741cab3c8f7babb5517f1f359e9082fb122fa7bbb1be74ead76a93d"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/smoothing_metrics.csv",
+      "sha256": "fd9d4199d07a03a8eceec23d485873101311e730a421b722148284b5a8e5da6e"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/smoothing_prediction_distribution.csv",
+      "sha256": "d4922c16e0f01103bedb418dadd19192b1d34e675635d25e0adfd7a21c1b0b47"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/smoothing_summary.json",
+      "sha256": "ee5b1a92732b06c6e01d2b3aaa66731dac205e1bc9f3e74de68d169da93da4ce"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/smoothing_test_predictions.parquet",
+      "sha256": "5a7bf9cd445aa30c2e1602bf0dfb0480b5cc8ab61dea231508e12d4d56c8fe74"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/training_no_rd.json",
+      "sha256": "aeabe004889a40311dd6769e3969520ef2f3802e166f86bc386db650559f6fdc"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/training_rd.json",
+      "sha256": "6a7f2e458a557ed7c349dd5eafa060d6882e038ccbec3ac53671ced752a627df"
+    },
+    {
+      "path": "reports/final-model-retraining-20261221/verification.json",
+      "sha256": "44bf5740e7a118b4e83779a924ed7d3a7fe2579ec2c829c28fa8bffd7a484c69"
+    }
+  ],
+  "limitations": [
+    "The test period was used in earlier research and is not independent confirmation of generalization.",
+    "RD point-in-time correctness is not established.",
+    "Bootstrap is conditional on fitted models and does not include training or model-selection variability.",
+    "Original models used Python 3.10.0; retraining environment is recorded in training summaries."
+  ]
+}

@@ -4,7 +4,7 @@
 Сводный отчёт T-10 (src/evaluation) может переиспользовать эти функции.
 
 Все функции ожидают строки, отсортированные по (symbol, timestamp).
-Отрезок (segment) = непрерывная минутная история одного инструмента;
+Отрезок (segment) = непрерывная история баров одного инструмента с шагом step_ms;
 переключения и серии через gap не считаются.
 """
 
@@ -19,7 +19,7 @@ from sklearn.metrics import (
     f1_score,
 )
 
-from src.models.contract import CLASS_NAMES, CLASSES, segment_ids
+from src.models.contract import CLASS_NAMES, CLASSES, MINUTE_MS, segment_ids
 
 
 def classification_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
@@ -162,16 +162,22 @@ def per_period_metrics(timestamps: np.ndarray, y_true: np.ndarray, y_pred: np.nd
 
 
 def evaluate_predictions(frame: pd.DataFrame, pred_column: str,
-                         short_run_bars: int = 3, period_freq: str = "D") -> dict:
+                         short_run_bars: int = 3, period_freq: str = "D",
+                         step_ms: int = MINUTE_MS) -> dict:
     """Полный набор метрик по строкам frame с известной меткой.
 
     frame: symbol, timestamp, label, <pred_column>; отсортирован по symbol, timestamp.
     Стабильность считается по строкам с меткой; пропуски меток рвут отрезки.
+    Новый отрезок начинается при смене symbol или шаге timestamp, отличном от step_ms.
     """
     part = frame.loc[frame["label"].notna()]
     y_true = part["label"].to_numpy(dtype=int)
     y_pred = part[pred_column].to_numpy(dtype=int)
-    segments = segment_ids(part["symbol"].to_numpy(), part["timestamp"].to_numpy(dtype="int64"))
+    segments = segment_ids(
+        part["symbol"].to_numpy(),
+        part["timestamp"].to_numpy(dtype="int64"),
+        step_ms=step_ms,
+    )
     return {
         "classification": classification_metrics(y_true, y_pred),
         "stability": stability_metrics(y_pred, segments, y_true, short_run_bars),

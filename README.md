@@ -100,11 +100,14 @@ python scripts/run_multitf.py --timeframes 5m 15m 1h 4h 1D
 
 ```bash
 # Вариант А: Запуск в Docker (http://localhost:5000, Swagger UI: http://localhost:5000/apidocs)
+# Live snapshots сохраняются в именованный volume marketscreener-ml-live-captures.
 docker compose up -d --build
 
 # Вариант Б: Локальный запуск Flask API (по умолчанию http://0.0.0, Swagger: /apidocs)
 python -m src.service.api
 ```
+
+В Docker snapshots записываются в `/app/state/live-captures` и сохраняются при пересоздании контейнера. Запуск сбора, проверка хранилища, backup и restore описаны в `RUNBOOK.md`, раздел «Постоянное хранение live snapshots». Там же описан периодический вызов `/predict/pull` через PowerShell и Windows Task Scheduler.
 
 Для исследования данных доступен ноутбук `notebooks/01_eda_market_data.ipynb` (использует локальные файлы из `data/processed/canonical/`).
 
@@ -129,7 +132,7 @@ src/
   models/            Бейзлайны, табличные модели (LogReg, HGB), сглаживание и метрики стабильности
   service/           Flask REST API (Swagger), валидация окон, движок инференса и live-клиент
 tests/               Модульные и интеграционные тесты (данные, валидация, API)
-docker-compose.yml   Конфигурация запуска контейнеров
+compose.yml          Конфигурация запуска контейнеров
 pyproject.toml       Метаданные пакета и CLI entrypoints (ms-api, cc-train, cc-features)
 requirements.txt     Зафиксированные зависимости Python
 ```

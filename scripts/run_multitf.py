@@ -19,7 +19,7 @@ from src.evaluation.temporal_split import assign_chronological_splits
 from src.features.feature_builder import INPUT, KEY, build_offline
 from src.labels.direction_labels import DirectionLabelConfig, generate_direction_labels
 from src.models.baselines import MajorityBaseline, StratifiedRandomBaseline, momentum_rule, momentum_scores
-from src.models.contract import CLASS_NAMES, segment_ids, validate_dataset
+from src.models.contract import CLASS_NAMES, feature_ready_mask, segment_ids, validate_dataset
 from src.models.smoothing import SmoothingParams, one_hot, smooth_probabilities
 from src.models.stability import evaluate_predictions, stability_metrics
 from src.models.tabular import DirectionModel
@@ -89,9 +89,15 @@ def run_timeframe(
     split = dataset["split"].to_numpy()
     labelled = dataset["label"].notna().to_numpy()
     masks = {s: split == s for s in ("train", "val", "test")}
+    ready = feature_ready_mask(dataset, feature_names)
+    ready_masks = {s: masks[s] & ready for s in masks}
+    split_summary["ready_counts"] = {s: int(ready_masks[s].sum()) for s in masks}
+    split_summary["ready_labelled_counts"] = {
+        s: int((ready_masks[s] & labelled).sum()) for s in masks
+    }
 
-    y_train = dataset.loc[masks["train"] & labelled, "label"].to_numpy(dtype=int)
-    val_frame = dataset.loc[masks["val"], ["symbol", "timestamp", "label"]].copy()
+    y_train = dataset.loc[ready_masks["train"] & labelled, "label"].to_numpy(dtype=int)
+    val_frame = dataset.loc[ready_masks["val"], ["symbol", "timestamp", "label"]].copy()
 
     # Бейзлайны
     majority = MajorityBaseline().fit(y_train)
@@ -105,20 +111,20 @@ def run_timeframe(
     rule_cfg = models_cfg["rule"]
     best_thr = max(
         rule_cfg["thresholds"],
-        key=lambda t: objective(val_frame, momentum_rule(scores[masks["val"]], t), switch_penalty)["macro_f1"],
+        key=lambda t: objective(val_frame, momentum_rule(scores[ready_masks["val"]], t), switch_penalty, step_ms=bar_ms)["macro_f1"],
     )
 
     # ML: LogReg + HistGradientBoosting
-    train_idx = np.flatnonzero(masks["train"] & labelled)
+    train_idx = np.flatnonzero(ready_masks["train"] & labelled)
     train_idx = train_idx[stride_sample(len(train_idx), int(models_cfg.get("max_train_rows", 2_000_000)))]
     X_train = dataset.loc[train_idx, feature_names]
     y_fit = dataset.loc[train_idx, "label"].to_numpy(dtype=int)
-    X_val = dataset.loc[masks["val"], feature_names]
+    X_val = dataset.loc[ready_masks["val"], feature_names]
 
     best_lr, best_lr_f1 = None, -1.0
     for params in models_cfg.get("ml", {}).get("logreg_candidates", [{"C": 1.0, "max_iter": 300}]):
         m = DirectionModel(feature_names, params, "balanced", seed, estimator_type="logreg").fit(X_train, y_fit)
-        f1 = objective(val_frame, m.predict_raw(X_val), switch_penalty)["macro_f1"]
+        f1 = objective(val_frame, m.predict_raw(X_val), switch_penalty, step_ms=bar_ms)["macro_f1"]
         if f1 > best_lr_f1:
             best_lr, best_lr_f1 = m, f1
 
@@ -128,42 +134,52 @@ def run_timeframe(
         adj_params = dict(params)
         adj_params["min_samples_leaf"] = min(int(adj_params["min_samples_leaf"]), max(20, len(X_train) // 50))
         m = DirectionModel(feature_names, adj_params, "balanced", seed, estimator_type="hgb").fit(X_train, y_fit)
-        f1 = objective(val_frame, m.predict_raw(X_val), switch_penalty)["macro_f1"]
+        f1 = objective(val_frame, m.predict_raw(X_val), switch_penalty, step_ms=bar_ms)["macro_f1"]
         if f1 > best_hgb_f1:
             best_hgb, best_hgb_f1 = m, f1
 
     # Подбор сглаживания на val для лучшего ML
-    val_proba = best_hgb.predict_proba(X_val)
+    val_proba = np.full((int(masks["val"].sum()), 3), np.nan, dtype="float64")
+    val_proba[ready[masks["val"]]] = best_hgb.predict_proba(X_val)
+    val_sequence = dataset.loc[masks["val"]]
     best_smooth, best_score = None, -1e9
     for sp in smoothing_grid(models_cfg["smoothing"]):
         out, _ = smooth_probabilities(
-            val_proba, val_frame["symbol"].to_numpy(), val_frame["timestamp"].to_numpy(dtype="int64"), sp, step_ms=bar_ms
+            val_proba, val_sequence["symbol"].to_numpy(),
+            val_sequence["timestamp"].to_numpy(dtype="int64"), sp, step_ms=bar_ms
         )
-        sc = objective(val_frame, out, switch_penalty)["score"]
+        sc = objective(val_frame, out[ready[masks["val"]]], switch_penalty, step_ms=bar_ms)["score"]
         if sc > best_score:
             best_smooth, best_score = sp, sc
     best_hgb.smoothing = best_smooth
 
     # Оценка на test
-    test_frame = dataset.loc[masks["test"], ["symbol", "timestamp", "label"]].copy()
-    test_proba = best_hgb.predict_proba(dataset.loc[masks["test"], feature_names])
+    test_frame = dataset.loc[ready_masks["test"], ["symbol", "timestamp", "label"]].copy()
+    test_proba = np.full((int(masks["test"].sum()), 3), np.nan, dtype="float64")
+    test_proba[ready[masks["test"]]] = best_hgb.predict_proba(
+        dataset.loc[ready_masks["test"], feature_names]
+    )
+    test_sequence = dataset.loc[masks["test"]]
     test_hgb_smooth, _ = smooth_probabilities(
-        test_proba, test_frame["symbol"].to_numpy(), test_frame["timestamp"].to_numpy(dtype="int64"), best_smooth, step_ms=bar_ms
+        test_proba, test_sequence["symbol"].to_numpy(),
+        test_sequence["timestamp"].to_numpy(dtype="int64"), best_smooth, step_ms=bar_ms
     )
 
     preds_test = {
-        "majority": majority.predict(masks["test"].sum()),
-        "stratified_random": stratified.predict(masks["test"].sum()),
-        "rule_momentum": momentum_rule(scores[masks["test"]], best_thr),
-        "logreg_raw": best_lr.predict_raw(dataset.loc[masks["test"], feature_names]),
-        "hgb_raw": best_hgb.predict_raw(dataset.loc[masks["test"], feature_names]),
-        "hgb_smoothed": test_hgb_smooth,
+        "majority": majority.predict(ready_masks["test"].sum()),
+        "stratified_random": stratified.predict(ready_masks["test"].sum()),
+        "rule_momentum": momentum_rule(scores[ready_masks["test"]], best_thr),
+        "logreg_raw": best_lr.predict_raw(dataset.loc[ready_masks["test"], feature_names]),
+        "hgb_raw": best_hgb.predict_raw(dataset.loc[ready_masks["test"], feature_names]),
+        "hgb_smoothed": test_hgb_smooth[ready[masks["test"]]],
     }
 
     test_headline = {}
     for name, pr in preds_test.items():
         test_frame["pred"] = pr
-        m = evaluate_predictions(test_frame, "pred", short_run_bars=short_run_bars)
+        m = evaluate_predictions(
+            test_frame, "pred", short_run_bars=short_run_bars, step_ms=bar_ms
+        )
         test_headline[name] = {
             "macro_f1": round(m["classification"]["macro_f1"], 4),
             "switches_per_1000": round(m["stability"]["switches_per_1000_bars"], 2),

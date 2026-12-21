@@ -1,0 +1,80 @@
+{
+  "timeframe": "1m",
+  "dataset_checks": {
+    "raw_files": 1181,
+    "label_mode": "current",
+    "raw_dates": [
+      "2026-10-23",
+      "2026-10-24",
+      "2026-10-25",
+      "2026-10-26",
+      "2026-10-27"
+    ],
+    "test_start_utc": "2026-10-24T02:28:00+00:00",
+    "test_end_utc": "2026-10-27T23:59:00+00:00",
+    "test_rows": 1326573,
+    "expected_test_rows": 1326573,
+    "row_count_matches": true,
+    "labelled_rows": 1309683,
+    "expected_labelled_rows": 1319343,
+    "class_counts": {
+      "SELL_HOLD": 171753,
+      "NEUTRAL": 974810,
+      "BUY_HOLD": 163120
+    },
+    "expected_class_counts": {
+      "SELL_HOLD": 173468,
+      "NEUTRAL": 981013,
+      "BUY_HOLD": 164862
+    },
+    "class_counts_match": false,
+    "symbols": 238,
+    "duplicate_keys": 0
+  },
+  "rows": 1326573,
+  "ready_rows": 1296092,
+  "current_labelled_rows": 1309683,
+  "historical_labelled_rows": 1319323,
+  "current_ready_labelled_rows": 1288902,
+  "historical_ready_labelled_rows": 1288902,
+  "labels_changed_on_common_keys": 302,
+  "probabilities_match_saved_current_and_legacy": true,
+  "rd_inference_exact_match": true,
+  "ready_match": true,
+  "smoothing_match": true,
+  "stored_old_macro_f1": {
+    "rd_raw": 0.3668816887494157,
+    "rd_smoothed": 0.4745629284448136,
+    "no_rd_raw": 0.2976894985721142,
+    "no_rd_smoothed": 0.3557040922414982
+  },
+  "recomputed_historical_all_macro_f1": {
+    "rd_raw": 0.3668879313335176,
+    "rd_smoothed": 0.47455831658281983,
+    "no_rd_raw": 0.29769493373383277,
+    "no_rd_smoothed": 0.355700042630523
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "blocks_hours": [
+      1,
+      6
+    ],
+    "seed": 20261221
+  },
+  "smoothing_params": {
+    "rd": {
+      "enter_threshold": 0.6,
+      "exit_threshold": 0.4,
+      "confirm_bars": 1,
+      "min_confidence": 0.0
+    },
+    "no_rd": {
+      "enter_threshold": 0.4,
+      "exit_threshold": 0.3,
+      "confirm_bars": 1,
+      "min_confidence": 0.0
+    }
+  },
+  "rd_point_in_time_verified": false
+}

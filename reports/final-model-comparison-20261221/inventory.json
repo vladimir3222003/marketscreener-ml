@@ -1,0 +1,644 @@
+{
+  "generated_at_utc": "2026-12-21T09:09:05.108525+00:00",
+  "raw_dataset": {
+    "manifest": "manifests/data-manifest.json",
+    "expected_files": 5698,
+    "actual_files": 5698,
+    "unexpected_files": [],
+    "missing_or_sha_mismatches": [],
+    "expected_rows": 8184077,
+    "symbols": 243,
+    "time_range": {
+      "start_timestamp": 1790812800000,
+      "end_timestamp": 1793145540000,
+      "start_timestamp_utc": "2026-10-01T00:00:00+00:00",
+      "end_timestamp_utc": "2026-10-27T23:59:00+00:00",
+      "unit": "Unix milliseconds",
+      "timezone": "UTC"
+    },
+    "rd_point_in_time_verified": false
+  },
+  "processed_snapshots": {
+    "data/processed/direction_1m_dataset.parquet": false,
+    "data/processed/canonical": false,
+    "data/labels/direction_1m.parquet": false
+  },
+  "models": [
+    {
+      "manifest": "manifests\\model_1m_manifest.json",
+      "manifest_sha256": "5ea60d458033b89a7a976fd874ea6f6b332e60788001fe952248529e30604084",
+      "artifact": "artifacts/model_1m_v1.joblib",
+      "artifact_sha256_expected": "a4cb66927a269a27bb88b286e7f3e23a709c8c7d86e18500c7fe35b7a72e7e2d",
+      "artifact_sha256_actual": "a4cb66927a269a27bb88b286e7f3e23a709c8c7d86e18500c7fe35b7a72e7e2d",
+      "artifact_matches": true,
+      "timeframe": "1m",
+      "feature_names": [
+        "ret_1",
+        "ret_5",
+        "ret_10",
+        "ret_30",
+        "ret_63",
+        "body",
+        "spread",
+        "volatility_10",
+        "volatility_30",
+        "position_64",
+        "log_volume",
+        "volume_change_5",
+        "rd_value",
+        "rd_diff_1",
+        "rd_diff_5",
+        "rd_mean_10"
+      ],
+      "smoothing": {
+        "enter_threshold": 0.6,
+        "exit_threshold": 0.4,
+        "confirm_bars": 1,
+        "min_confidence": 0.0
+      },
+      "dataset": {
+        "files": [
+          {
+            "path": "data/processed/direction_1m_dataset.parquet",
+            "sha256": "8695c7ba4b3256990a932bf80fd8a758154dc03704d3027453149422aada1ccf"
+          }
+        ],
+        "rows": {
+          "train": 5552973,
+          "val": 1297139,
+          "test": 1326573
+        },
+        "labelled_rows": {
+          "train": 5538466,
+          "val": 1293474,
+          "test": 1319343
+        },
+        "excluded_rows_outside_splits": 7392,
+        "class_distribution": {
+          "train": {
+            "SELL_HOLD": 734028,
+            "NEUTRAL": 4128596,
+            "BUY_HOLD": 675842
+          },
+          "val": {
+            "SELL_HOLD": 171615,
+            "NEUTRAL": 953587,
+            "BUY_HOLD": 168272
+          },
+          "test": {
+            "SELL_HOLD": 173468,
+            "NEUTRAL": 981013,
+            "BUY_HOLD": 164862
+          }
+        },
+        "period_utc": {
+          "train": [
+            "2026-10-01T00:00:00+00:00",
+            "2026-10-20T04:36:00+00:00"
+          ],
+          "val": [
+            "2026-10-20T04:53:00+00:00",
+            "2026-10-24T02:11:00+00:00"
+          ],
+          "test": [
+            "2026-10-24T02:28:00+00:00",
+            "2026-10-27T23:59:00+00:00"
+          ]
+        },
+        "symbols": 243
+      },
+      "split_summary": null,
+      "test_evaluated": true,
+      "test_headline": null
+    },
+    {
+      "manifest": "manifests\\with_rd\\model_1m_manifest.json",
+      "manifest_sha256": "fb6181174c46482cec74fa20a4f6dbdb3a205b3f72c48a018870df1fa31ee799",
+      "artifact": "artifacts/with_rd/model_1m_v1.joblib",
+      "artifact_sha256_expected": "091ad94dc12921632bd62d8a61b9be03e54b4674d088e4c51a078e481d796b22",
+      "artifact_sha256_actual": "091ad94dc12921632bd62d8a61b9be03e54b4674d088e4c51a078e481d796b22",
+      "artifact_matches": true,
+      "timeframe": "1m",
+      "feature_names": [
+        "ret_1",
+        "ret_5",
+        "ret_10",
+        "ret_30",
+        "ret_63",
+        "body",
+        "spread",
+        "volatility_10",
+        "volatility_30",
+        "position_64",
+        "log_volume",
+        "volume_change_5",
+        "rd_value",
+        "rd_diff_1",
+        "rd_diff_5",
+        "rd_mean_10"
+      ],
+      "smoothing": {
+        "enter_threshold": 0.6,
+        "exit_threshold": 0.4,
+        "confirm_bars": 1,
+        "min_confidence": 0.0
+      },
+      "dataset": {
+        "files": [
+          {
+            "path": "data/processed/direction_1m_dataset.parquet",
+            "sha256": "8695c7ba4b3256990a932bf80fd8a758154dc03704d3027453149422aada1ccf"
+          }
+        ],
+        "rows": {
+          "train": 5552973,
+          "val": 1297139,
+          "test": 1326573
+        },
+        "labelled_rows": {
+          "train": 5538466,
+          "val": 1293474,
+          "test": 1319343
+        },
+        "excluded_rows_outside_splits": 7392,
+        "class_distribution": {
+          "train": {
+            "SELL_HOLD": 734028,
+            "NEUTRAL": 4128596,
+            "BUY_HOLD": 675842
+          },
+          "val": {
+            "SELL_HOLD": 171615,
+            "NEUTRAL": 953587,
+            "BUY_HOLD": 168272
+          },
+          "test": {
+            "SELL_HOLD": 173468,
+            "NEUTRAL": 981013,
+            "BUY_HOLD": 164862
+          }
+        },
+        "period_utc": {
+          "train": [
+            "2026-10-01T00:00:00+00:00",
+            "2026-10-20T04:36:00+00:00"
+          ],
+          "val": [
+            "2026-10-20T04:53:00+00:00",
+            "2026-10-24T02:11:00+00:00"
+          ],
+          "test": [
+            "2026-10-24T02:28:00+00:00",
+            "2026-10-27T23:59:00+00:00"
+          ]
+        },
+        "symbols": 243
+      },
+      "split_summary": null,
+      "test_evaluated": false,
+      "test_headline": null
+    },
+    {
+      "manifest": "manifests\\no_rd\\model_1m_manifest.json",
+      "manifest_sha256": "5f52fc6ce4f988352f9d771356fff7aabf93498ec23611a436981ef0c5097a31",
+      "artifact": "artifacts/no_rd/model_1m_v1.joblib",
+      "artifact_sha256_expected": "65eedce995c848598abfd1f6b28b806db0d89f230c276f7f2561d5298de83eda",
+      "artifact_sha256_actual": "65eedce995c848598abfd1f6b28b806db0d89f230c276f7f2561d5298de83eda",
+      "artifact_matches": true,
+      "timeframe": "1m",
+      "feature_names": [
+        "ret_1",
+        "ret_5",
+        "ret_10",
+        "ret_30",
+        "ret_63",
+        "body",
+        "spread",
+        "volatility_10",
+        "volatility_30",
+        "position_64",
+        "log_volume",
+        "volume_change_5"
+      ],
+      "smoothing": {
+        "enter_threshold": 0.4,
+        "exit_threshold": 0.3,
+        "confirm_bars": 1,
+        "min_confidence": 0.0
+      },
+      "dataset": {
+        "files": [
+          {
+            "path": "data/processed/direction_1m_dataset.parquet",
+            "sha256": "8695c7ba4b3256990a932bf80fd8a758154dc03704d3027453149422aada1ccf"
+          }
+        ],
+        "rows": {
+          "train": 5552973,
+          "val": 1297139,
+          "test": 1326573
+        },
+        "labelled_rows": {
+          "train": 5538466,
+          "val": 1293474,
+          "test": 1319343
+        },
+        "excluded_rows_outside_splits": 7392,
+        "class_distribution": {
+          "train": {
+            "SELL_HOLD": 734028,
+            "NEUTRAL": 4128596,
+            "BUY_HOLD": 675842
+          },
+          "val": {
+            "SELL_HOLD": 171615,
+            "NEUTRAL": 953587,
+            "BUY_HOLD": 168272
+          },
+          "test": {
+            "SELL_HOLD": 173468,
+            "NEUTRAL": 981013,
+            "BUY_HOLD": 164862
+          }
+        },
+        "period_utc": {
+          "train": [
+            "2026-10-01T00:00:00+00:00",
+            "2026-10-20T04:36:00+00:00"
+          ],
+          "val": [
+            "2026-10-20T04:53:00+00:00",
+            "2026-10-24T02:11:00+00:00"
+          ],
+          "test": [
+            "2026-10-24T02:28:00+00:00",
+            "2026-10-27T23:59:00+00:00"
+          ]
+        },
+        "symbols": 243
+      },
+      "split_summary": null,
+      "test_evaluated": true,
+      "test_headline": null
+    },
+    {
+      "manifest": "manifests\\model_5m_manifest.json",
+      "manifest_sha256": "8e07391086f74643ffeb7c0c7550bb2091c0b8046872ebabd726e66af1e8e1f8",
+      "artifact": "artifacts/model_5m_v1.joblib",
+      "artifact_sha256_expected": "418b1956e7c75df5524764203983c37e17fa7c39be8887f50320bf06d5617c1f",
+      "artifact_sha256_actual": "418b1956e7c75df5524764203983c37e17fa7c39be8887f50320bf06d5617c1f",
+      "artifact_matches": true,
+      "timeframe": "5m",
+      "feature_names": [
+        "ret_1",
+        "ret_5",
+        "ret_10",
+        "ret_30",
+        "ret_63",
+        "body",
+        "spread",
+        "volatility_10",
+        "volatility_30",
+        "position_64",
+        "log_volume",
+        "volume_change_5",
+        "rd_value",
+        "rd_diff_1",
+        "rd_diff_5",
+        "rd_mean_10"
+      ],
+      "smoothing": {
+        "enter_threshold": 0.5,
+        "exit_threshold": 0.4,
+        "confirm_bars": 1,
+        "min_confidence": 0.0
+      },
+      "dataset": null,
+      "split_summary": {
+        "train_ratio": 0.7,
+        "val_ratio": 0.15,
+        "test_ratio": 0.15,
+        "purge_bars": 7,
+        "embargo_bars": 3,
+        "boundaries_utc": {
+          "train_end": "2026-10-20T04:10:00+00:00",
+          "val_start": "2026-10-20T05:00:00+00:00",
+          "val_end": "2026-10-24T01:45:00+00:00",
+          "test_start": "2026-10-24T02:35:00+00:00"
+        },
+        "counts": {
+          "train": 1109370,
+          "test": 265058,
+          "val": 257896,
+          "purge": 4620
+        }
+      },
+      "test_evaluated": null,
+      "test_headline": {
+        "majority": {
+          "macro_f1": 0.2835,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": null
+        },
+        "stratified_random": {
+          "macro_f1": 0.3355,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8669951438389232
+        },
+        "rule_momentum": {
+          "macro_f1": 0.3326,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8763552161445155
+        },
+        "logreg_raw": {
+          "macro_f1": 0.3452,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8045686828277672
+        },
+        "hgb_raw": {
+          "macro_f1": 0.3444,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.7987522319530652
+        },
+        "hgb_smoothed": {
+          "macro_f1": 0.4398,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.7336133511148779
+        }
+      }
+    },
+    {
+      "manifest": "manifests\\model_15m_manifest.json",
+      "manifest_sha256": "1a7e05532266600058b119b2b831fb0b52a982b3406eb8eedaf78f4c8060f873",
+      "artifact": "artifacts/model_15m_v1.joblib",
+      "artifact_sha256_expected": "c9554c8a614159b309f677853fe95448e0f0e380410983fbb37b03f71dfbcf01",
+      "artifact_sha256_actual": "c9554c8a614159b309f677853fe95448e0f0e380410983fbb37b03f71dfbcf01",
+      "artifact_matches": true,
+      "timeframe": "15m",
+      "feature_names": [
+        "ret_1",
+        "ret_5",
+        "ret_10",
+        "ret_30",
+        "ret_63",
+        "body",
+        "spread",
+        "volatility_10",
+        "volatility_30",
+        "position_64",
+        "log_volume",
+        "volume_change_5",
+        "rd_value",
+        "rd_diff_1",
+        "rd_diff_5",
+        "rd_mean_10"
+      ],
+      "smoothing": {
+        "enter_threshold": 0.5,
+        "exit_threshold": 0.4,
+        "confirm_bars": 1,
+        "min_confidence": 0.0
+      },
+      "dataset": null,
+      "split_summary": {
+        "train_ratio": 0.7,
+        "val_ratio": 0.15,
+        "test_ratio": 0.15,
+        "purge_bars": 5,
+        "embargo_bars": 2,
+        "boundaries_utc": {
+          "train_end": "2026-10-20T03:30:00+00:00",
+          "val_start": "2026-10-20T05:15:00+00:00",
+          "val_end": "2026-10-24T01:00:00+00:00",
+          "test_start": "2026-10-24T02:45:00+00:00"
+        },
+        "counts": {
+          "train": 369228,
+          "test": 88220,
+          "val": 85026,
+          "purge": 3234
+        }
+      },
+      "test_evaluated": null,
+      "test_headline": {
+        "majority": {
+          "macro_f1": 0.2768,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": null
+        },
+        "stratified_random": {
+          "macro_f1": 0.3333,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.854630715123095
+        },
+        "rule_momentum": {
+          "macro_f1": 0.3429,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8479781757381089
+        },
+        "logreg_raw": {
+          "macro_f1": 0.3464,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8048772163347497
+        },
+        "hgb_raw": {
+          "macro_f1": 0.3694,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.7886420637764242
+        },
+        "hgb_smoothed": {
+          "macro_f1": 0.413,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.7311434922203013
+        }
+      }
+    },
+    {
+      "manifest": "manifests\\model_1h_manifest.json",
+      "manifest_sha256": "10973266b82af600c424773c7aafe42c57f900fadb86d1573dcbb5b7ec349a3b",
+      "artifact": "artifacts/model_1h_v1.joblib",
+      "artifact_sha256_expected": "16eeb558da4dbc6f94e23565e8a602cf97b58ca59f3aba47d9ae8bde5e2684c3",
+      "artifact_sha256_actual": "16eeb558da4dbc6f94e23565e8a602cf97b58ca59f3aba47d9ae8bde5e2684c3",
+      "artifact_matches": true,
+      "timeframe": "1h",
+      "feature_names": [
+        "ret_l0",
+        "ret_l1",
+        "ret_l2",
+        "ret_l3",
+        "ret_l4",
+        "body",
+        "spread",
+        "volatility_short",
+        "volatility_long",
+        "position_range",
+        "log_volume",
+        "volume_change_5",
+        "rd_value",
+        "rd_diff_1",
+        "rd_diff_5",
+        "rd_mean_10"
+      ],
+      "smoothing": {
+        "enter_threshold": 0.5,
+        "exit_threshold": 0.3,
+        "confirm_bars": 1,
+        "min_confidence": 0.0
+      },
+      "dataset": null,
+      "split_summary": {
+        "train_ratio": 0.7,
+        "val_ratio": 0.15,
+        "test_ratio": 0.15,
+        "purge_bars": 5,
+        "embargo_bars": 2,
+        "boundaries_utc": {
+          "train_end": "2026-10-19T23:00:00+00:00",
+          "val_start": "2026-10-20T06:00:00+00:00",
+          "val_end": "2026-10-23T21:00:00+00:00",
+          "test_start": "2026-10-24T04:00:00+00:00"
+        },
+        "counts": {
+          "train": 91272,
+          "test": 21760,
+          "val": 20146,
+          "purge": 3227
+        }
+      },
+      "test_evaluated": null,
+      "test_headline": {
+        "majority": {
+          "macro_f1": 0.2802,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": null
+        },
+        "stratified_random": {
+          "macro_f1": 0.3324,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8638893305771983
+        },
+        "rule_momentum": {
+          "macro_f1": 0.3312,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8689048760991207
+        },
+        "logreg_raw": {
+          "macro_f1": 0.3098,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8479052823315119
+        },
+        "hgb_raw": {
+          "macro_f1": 0.3366,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.834618317376938
+        },
+        "hgb_smoothed": {
+          "macro_f1": 0.3559,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8287306815302762
+        }
+      }
+    },
+    {
+      "manifest": "manifests\\model_4h_manifest.json",
+      "manifest_sha256": "295fa368c765738fca8024ab3f0f02f16ac704fbf7662adce04822e611f80611",
+      "artifact": "artifacts/model_4h_v1.joblib",
+      "artifact_sha256_expected": "eb0e4f3ea3436f8807be47075757c12c814bc1e21ba52b5680a6d4f6569adbda",
+      "artifact_sha256_actual": "eb0e4f3ea3436f8807be47075757c12c814bc1e21ba52b5680a6d4f6569adbda",
+      "artifact_matches": true,
+      "timeframe": "4h",
+      "feature_names": [
+        "ret_l0",
+        "ret_l1",
+        "ret_l2",
+        "ret_l3",
+        "ret_l4",
+        "body",
+        "spread",
+        "volatility_short",
+        "volatility_long",
+        "position_range",
+        "log_volume",
+        "volume_change_5",
+        "rd_value",
+        "rd_diff_1",
+        "rd_diff_5",
+        "rd_mean_10"
+      ],
+      "smoothing": {
+        "enter_threshold": 0.4,
+        "exit_threshold": 0.2,
+        "confirm_bars": 2,
+        "min_confidence": 0.45
+      },
+      "dataset": null,
+      "split_summary": {
+        "train_ratio": 0.7,
+        "val_ratio": 0.15,
+        "test_ratio": 0.15,
+        "purge_bars": 4,
+        "embargo_bars": 1,
+        "boundaries_utc": {
+          "train_end": "2026-10-19T12:00:00+00:00",
+          "val_start": "2026-10-20T08:00:00+00:00",
+          "val_end": "2026-10-23T08:00:00+00:00",
+          "test_start": "2026-10-24T04:00:00+00:00"
+        },
+        "counts": {
+          "train": 22191,
+          "test": 5440,
+          "val": 4161,
+          "purge": 2300
+        }
+      },
+      "test_evaluated": null,
+      "test_headline": {
+        "majority": {
+          "macro_f1": 0.2814,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": null
+        },
+        "stratified_random": {
+          "macro_f1": 0.3415,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8537151702786377
+        },
+        "rule_momentum": {
+          "macro_f1": 0.3014,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.9191063174114021
+        },
+        "logreg_raw": {
+          "macro_f1": 0.289,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8473777253977608
+        },
+        "hgb_raw": {
+          "macro_f1": 0.3308,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8490893321769297
+        },
+        "hgb_smoothed": {
+          "macro_f1": 0.3243,
+          "switches_per_1000": 0.0,
+          "false_entry_rate": 0.8664169787765293
+        }
+      }
+    }
+  ],
+  "stored_metrics": {
+    "reports/model_1m_metrics.json": "096efc29e9089e446f5f2881b20bb2cd1cd08dd6a0c5babc05cc94f2757cc81f",
+    "reports/no_rd/model_1m_metrics.json": "11140a6f3a25ab9b79101147b76ea312be20e76800ed747b45c69c90d1779cf3",
+    "reports/with_rd/model_1m_metrics.json": "f7a96fd8d19f5fdcc7659b5d838f801a001e0a8ec71e78ad93c6cb27b487867b",
+    "reports/multitf_summary.json": "bebb9fec225d67360e98bf953722fce4ea5e872e8be7dbed51e2cf99033cd622",
+    "reports/smoothing-diagnostic-20261220/test_predictions.parquet": "59f39b188d2ea9a55ea7f3e342d063b68d11a98090e8ef99f5e46a6b820c2c7d",
+    "reports/smoothing-diagnostic-20261220-legacy/test_predictions.parquet": "3c8878a936f184e46596135eb9f9964d01592c277dd4d9730c715b9a3846ee53"
+  },
+  "comparison_design": {
+    "training": "not run; saved models only",
+    "historical_pipeline": "historical labels, all-labelled evaluation, all-row probabilities and actual timeframe step; HEAD's first minute segment assignment was overwritten before use",
+    "current_pipeline": "current gap-aware labels, finite-feature READY, actual timeframe step and READY reset",
+    "paired_bridge": "same artifact, raw probabilities, keys and label version on the same READY rows",
+    "bootstrap": "paired moving block bootstrap over global UTC hours; 1h and 6h blocks; 95% percentile intervals"
+  }
+}

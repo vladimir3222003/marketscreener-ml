@@ -1,0 +1,99 @@
+{
+  "sources": {
+    "input_dir": "C:\\Users\\HP\\Projects\\marketscreener-ml\\reports\\smoothing-diagnostic-20261220",
+    "manifest": "C:\\Users\\HP\\Projects\\marketscreener-ml\\manifests\\model_1m_manifest.json",
+    "baselines_report": "C:\\Users\\HP\\Projects\\marketscreener-ml\\reports\\baselines_1m.json",
+    "raw_dir": "C:\\Users\\HP\\Projects\\marketscreener-ml\\data\\raw\\marketscreener"
+  },
+  "smoothing": {
+    "enter_threshold": 0.6,
+    "exit_threshold": 0.4,
+    "confirm_bars": 1,
+    "min_confidence": 0.0
+  },
+  "episode_definition": "same true BUY/SELL class inside one symbol and one contiguous READY/label segment",
+  "confidence_aggregation": "unweighted mean across episodes; episode max/mean are retrospective",
+  "entry_condition": "p_true >= enter and p_true > p_opposite and p_true >= p_neutral and max_proba >= min_confidence",
+  "episodes": 109299,
+  "smoothed_missed_with_full_entry_eligible_bar": 0,
+  "raw_only_confidence": {
+    "episodes": 37942,
+    "first_true_proba_mean": 0.4294765969021746,
+    "max_true_proba_mean": 0.4841842876380915,
+    "mean_true_proba_mean": 0.4232397401451526,
+    "max_true_minus_opposite_mean": 0.30149226654124817,
+    "max_true_minus_best_other_mean": 0.15172924276147748,
+    "enter_threshold_bar_share_mean": 0.0,
+    "entry_eligible_bar_share_mean": 0.0,
+    "threshold_reached_episode_share": 0.0,
+    "entry_eligible_episode_share": 0.0,
+    "max_below_enter_episode_share": 1.0,
+    "threshold_blocked_episode_share": 0.0
+  },
+  "smoothed_only_confidence": {
+    "episodes": 68,
+    "first_true_proba_mean": 0.4228640449605049,
+    "max_true_proba_mean": 0.4233329291639696,
+    "mean_true_proba_mean": 0.404441833301662,
+    "max_true_minus_opposite_mean": 0.29847666338004825,
+    "max_true_minus_best_other_mean": -0.027811206805699394,
+    "enter_threshold_bar_share_mean": 0.0,
+    "entry_eligible_bar_share_mean": 0.0,
+    "threshold_reached_episode_share": 0.0,
+    "entry_eligible_episode_share": 0.0,
+    "max_below_enter_episode_share": 1.0,
+    "threshold_blocked_episode_share": 0.0
+  },
+  "neither_confidence": {
+    "episodes": 25777,
+    "first_true_proba_mean": 0.26142238811596447,
+    "max_true_proba_mean": 0.27639330652847566,
+    "mean_true_proba_mean": 0.2600499360814676,
+    "max_true_minus_opposite_mean": -0.0580644534468036,
+    "max_true_minus_best_other_mean": -0.15434752894094073,
+    "enter_threshold_bar_share_mean": 0.0,
+    "entry_eligible_bar_share_mean": 0.0,
+    "threshold_reached_episode_share": 0.0,
+    "entry_eligible_episode_share": 0.0,
+    "max_below_enter_episode_share": 1.0,
+    "threshold_blocked_episode_share": 0.0
+  },
+  "smoothed_missed_confidence": {
+    "episodes": 63719,
+    "first_true_proba_mean": 0.36149164202400413,
+    "max_true_proba_mean": 0.40012414670583313,
+    "mean_true_proba_mean": 0.35722264038919893,
+    "max_true_minus_opposite_mean": 0.15603653793389383,
+    "max_true_minus_best_other_mean": 0.02790838957524991,
+    "enter_threshold_bar_share_mean": 0.0,
+    "entry_eligible_bar_share_mean": 0.0,
+    "threshold_reached_episode_share": 0.0,
+    "entry_eligible_episode_share": 0.0,
+    "max_below_enter_episode_share": 1.0,
+    "threshold_blocked_episode_share": 0.0
+  },
+  "rd": {
+    "artifact_sha256": "a4cb66927a269a27bb88b286e7f3e23a709c8c7d86e18500c7fe35b7a72e7e2d",
+    "feature_names_match_manifest": true,
+    "uses_rd_value": true,
+    "rd_features": [
+      "rd_value",
+      "rd_diff_1",
+      "rd_diff_5",
+      "rd_mean_10"
+    ],
+    "feature_schema_version": "1.1.0",
+    "point_in_time_caveat": "Исторические CSV до 2026-12-16 могут содержать пересчитанный RD; требуется сравнение моделей с RD и без RD."
+  },
+  "baseline_provenance": {
+    "majority": "always NEUTRAL on the same evaluated rows",
+    "momentum": "existing scores; threshold from reports/baselines_1m.json; no retuning",
+    "momentum_threshold": 1.0,
+    "stratified_random": "historical train priors and seed 42; predictions regenerated on current rows",
+    "train_priors": {
+      "-1": 0.13253272657085916,
+      "0": 0.745440343950834,
+      "1": 0.1220269294783068
+    }
+  }
+}

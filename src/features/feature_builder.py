@@ -90,7 +90,6 @@ def build_offline(
     lookback_steps: int = 64,
 ):
     """Возвращает только ключи и сырые признаки. Первые (lookback_steps - 1) строк сегмента — NaN."""
-    validate_ml_columns(frame.columns)
     data = frame[KEY + INPUT].sort_values(KEY).reset_index(drop=True)
     if data.empty or data[KEY].isna().any().any() or data.duplicated(KEY).any():
         raise ValueError("Missing or duplicate keys")

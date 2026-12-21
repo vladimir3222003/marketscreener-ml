@@ -91,6 +91,26 @@ def test_nan_proba_resets_and_outputs_neutral():
     assert out.tolist() == [0, 0, 0, 1]
 
 
+def test_nan_warmup_after_gap_does_not_inherit_state():
+    proba = np.tile([0.0, 0.0, 1.0], (140, 1))
+    timestamps = np.arange(140) * MIN
+    gap_start = 70
+    timestamps[gap_start:] += 5 * MIN
+    proba[gap_start:gap_start + 63] = np.nan
+
+    out, _ = smooth_probabilities(
+        proba,
+        np.array(["A"] * 140),
+        timestamps,
+        SmoothingParams(0.5, 0.5, 2, 0.0),
+    )
+
+    assert out[gap_start - 1] == 1
+    assert (out[gap_start:gap_start + 63] == 0).all()
+    assert out[gap_start + 63] == 0
+    assert out[gap_start + 64] == 1
+
+
 def test_invalid_params_rejected():
     with pytest.raises(ValueError):
         SmoothingParams(0.4, 0.5, 1, 0.0)

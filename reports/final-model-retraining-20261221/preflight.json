@@ -1,0 +1,57 @@
+{
+  "created_at_utc": "2026-12-21T14:57:52.628260+00:00",
+  "variant": "no_rd",
+  "status": "passed_before_training",
+  "test_rows": 1326573,
+  "ready_rows": 1296092,
+  "common_ready_labelled_test_rows": 1288902,
+  "test_period_utc": [
+    "2026-10-24T02:28:00+00:00",
+    "2026-10-27T23:59:00+00:00"
+  ],
+  "old_model": {
+    "path": "artifacts/no_rd/model_1m_v1.joblib",
+    "sha256": "65eedce995c848598abfd1f6b28b806db0d89f230c276f7f2561d5298de83eda"
+  },
+  "old_manifest": {
+    "path": "manifests/no_rd/model_1m_manifest.json",
+    "sha256": "5f52fc6ce4f988352f9d771356fff7aabf93498ec23611a436981ef0c5097a31"
+  },
+  "feature_schema": {
+    "path": "manifests/feature-schema.json",
+    "sha256": "2164c6e20f3503214bf0f7dc5788285ffbf9c7da108417816463d0af67a5dc52"
+  },
+  "feature_names": [
+    "ret_1",
+    "ret_5",
+    "ret_10",
+    "ret_30",
+    "ret_63",
+    "body",
+    "spread",
+    "volatility_10",
+    "volatility_30",
+    "position_64",
+    "log_volume",
+    "volume_change_5"
+  ],
+  "fixed_training_params": {
+    "learning_rate": 0.05,
+    "max_iter": 400,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 500,
+    "l2_regularization": 1.0
+  },
+  "class_weight": "balanced",
+  "seed": 42,
+  "horizon_bars": 10,
+  "old_inference_exactly_matches_previous_audit": true,
+  "current_labels_exactly_match_previous_audit": true,
+  "ready_exactly_matches_previous_audit": true,
+  "new_candidate_has_identical_feature_contract": true,
+  "evaluation_mask": "split == test AND all model features finite AND current label present",
+  "old_test_predictions": {
+    "path": "reports/final-model-retraining-20261221/data/no_rd_old_test_predictions.parquet",
+    "sha256": "dc74f761890bb9bd72e4ed9f3d80bee1b02c1f99a6a105978f6336ea8f495657"
+  }
+}

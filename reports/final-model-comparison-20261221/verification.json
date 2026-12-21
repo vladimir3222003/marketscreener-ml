@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "raw_csv": {
+    "expected_files": 5698,
+    "actual_files": 5698,
+    "sha256_mismatches": 0,
+    "rows": 8184077
+  },
+  "model_artifacts": {
+    "sha256_match_manifest_for_all_models": true,
+    "root_rd_and_with_rd_estimators_identical": true,
+    "comparison": "baseline predictions, predictor counts and every tree node array"
+  },
+  "one_minute": {
+    "current_legacy_keys_identical": true,
+    "current_legacy_probabilities_identical": true,
+    "rd_reinference_exact_match": true,
+    "ready_mask_match": true,
+    "label_changes_on_common_keys": 302,
+    "label_changes_on_ready": 0,
+    "historical_ready_and_current_ready_metric_deltas": {
+      "macro_f1": 0.0,
+      "balanced_accuracy": 0.0
+    },
+    "historical_and_ready_smoother_mismatches_all_rows": 0,
+    "historical_and_ready_smoother_mismatches_ready_rows": 0,
+    "independent_sklearn_metrics_checked_for": [
+      "rd_raw",
+      "no_rd_raw",
+      "rd_step_ready_smoothed",
+      "no_rd_step_ready_smoothed"
+    ]
+  },
+  "higher_timeframes": {
+    "historical_reproduction_matches_stored_rounded_macro_f1": true,
+    "label_changes_all_and_ready": {
+      "5m": [148, 0],
+      "15m": [1, 0],
+      "1h": [0, 0],
+      "4h": [0, 0]
+    },
+    "historical_and_ready_smoother_mismatches_all_rows": {
+      "5m": 0,
+      "15m": 0,
+      "1h": 0,
+      "4h": 0
+    },
+    "independent_sklearn_max_absolute_difference": {
+      "macro_f1": 5.551115123125783e-17,
+      "balanced_accuracy": 5.551115123125783e-17
+    },
+    "confusion_matrices_match": true
+  },
+  "output_integrity": {
+    "json_files_read": 3,
+    "csv_files_read": 8,
+    "prediction_rows": {
+      "1m": 1326573,
+      "multitf": 380478
+    },
+    "report_bytes_at_verification": 40485,
+    "report_lines_at_verification": 510
+  },
+  "training": "not run",
+  "rd_point_in_time_verified": false
+}

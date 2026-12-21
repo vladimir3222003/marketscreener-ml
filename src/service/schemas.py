@@ -160,3 +160,15 @@ def parse_batch_payload(
         raise ValidationRejectError("INVALID_ITEMS", "Поле 'items' должно быть списком")
 
     return tf, payload.get("generatedAt"), lookback, items
+
+
+def normalize_batch_item(item: Any, timeframe: str) -> dict[str, Any]:
+    return {
+        "symbol": item.get("symbol") if isinstance(item, dict) else None,
+        "tf": timeframe,
+        "windowEndTimestamp": item.get("windowEndTimestamp") if isinstance(item, dict) else None,
+        "schema_version": item.get("schema_version") if isinstance(item, dict) else None,
+        "window": (item.get("features") if item.get("features") is not None else item.get("window"))
+        if isinstance(item, dict)
+        else None,
+    }

@@ -66,7 +66,7 @@ class ServiceApiIntegrationTests(unittest.TestCase):
             "symbol": "1000PEPE",
             "tf": "1m",
             "windowEndTimestamp": window_end_ts,
-            "schema_version": api_module.ENGINE.feature_schema_version,
+            "schema_version": api_module.ENGINES["1m"].feature_schema_version,
             "window": _make_valid_window(64),
         }
 

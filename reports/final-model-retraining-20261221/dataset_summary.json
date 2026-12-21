@@ -1,0 +1,159 @@
+{
+  "created_at_utc": "2026-12-21T14:51:05.880658+00:00",
+  "timeframe": "1m",
+  "horizon_bars": 10,
+  "label_mode": "current",
+  "feature_build": "build_offline(include_rd=True, bar_duration_ms=60000, lookback_steps=64)",
+  "split": {
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "purge_bars": 11,
+    "embargo_bars": 5,
+    "boundaries_utc": {
+      "train_end": "2026-10-20T04:37:00+00:00",
+      "val_start": "2026-10-20T04:53:00+00:00",
+      "val_end": "2026-10-24T02:12:00+00:00",
+      "test_start": "2026-10-24T02:28:00+00:00"
+    },
+    "unique_timestamps": 37433,
+    "raw_csv_files_verified": 5698,
+    "raw_csv_sha256_mismatches": [],
+    "raw_csv_row_count_mismatches": [],
+    "raw_rows": 8184077
+  },
+  "raw_source": {
+    "path": "manifests/data-manifest.json",
+    "sha256": "c85384881ae2c9159f8ea282d3df43d9a9b7fdeddbd85ce4f47d47962b7751ec"
+  },
+  "raw_rows": 8184077,
+  "raw_files": 5698,
+  "rows": {
+    "train": 5552973,
+    "val": 1297139,
+    "test": 1326573
+  },
+  "labelled_rows": {
+    "train": 5519406,
+    "val": 1286605,
+    "test": 1309683
+  },
+  "excluded_rows_outside_splits": 7392,
+  "class_distribution": {
+    "train": {
+      "SELL_HOLD": 731072,
+      "NEUTRAL": 4114671,
+      "BUY_HOLD": 673663
+    },
+    "val": {
+      "SELL_HOLD": 169576,
+      "NEUTRAL": 949238,
+      "BUY_HOLD": 167791
+    },
+    "test": {
+      "SELL_HOLD": 171753,
+      "NEUTRAL": 974810,
+      "BUY_HOLD": 163120
+    }
+  },
+  "ready_rows": {
+    "no_rd": {
+      "train": 5478959,
+      "val": 1275051,
+      "test": 1296092
+    },
+    "rd": {
+      "train": 5478959,
+      "val": 1275051,
+      "test": 1296092
+    }
+  },
+  "ready_labelled_rows": {
+    "no_rd": {
+      "train": 5469709,
+      "val": 1271695,
+      "test": 1288902
+    },
+    "rd": {
+      "train": 5469709,
+      "val": 1271695,
+      "test": 1288902
+    }
+  },
+  "ready_class_distribution": {
+    "no_rd": {
+      "train": {
+        "SELL_HOLD": 723724,
+        "NEUTRAL": 4079519,
+        "BUY_HOLD": 666466
+      },
+      "val": {
+        "SELL_HOLD": 167665,
+        "NEUTRAL": 938289,
+        "BUY_HOLD": 165741
+      },
+      "test": {
+        "SELL_HOLD": 169924,
+        "NEUTRAL": 960226,
+        "BUY_HOLD": 158752
+      }
+    },
+    "rd": {
+      "train": {
+        "SELL_HOLD": 723724,
+        "NEUTRAL": 4079519,
+        "BUY_HOLD": 666466
+      },
+      "val": {
+        "SELL_HOLD": 167665,
+        "NEUTRAL": 938289,
+        "BUY_HOLD": 165741
+      },
+      "test": {
+        "SELL_HOLD": 169924,
+        "NEUTRAL": 960226,
+        "BUY_HOLD": 158752
+      }
+    }
+  },
+  "period_utc": {
+    "train": [
+      "2026-10-01T00:00:00+00:00",
+      "2026-10-20T04:36:00+00:00"
+    ],
+    "val": [
+      "2026-10-20T04:53:00+00:00",
+      "2026-10-24T02:11:00+00:00"
+    ],
+    "test": [
+      "2026-10-24T02:28:00+00:00",
+      "2026-10-27T23:59:00+00:00"
+    ]
+  },
+  "symbols": 243,
+  "symbols_by_split": {
+    "train": 233,
+    "val": 236,
+    "test": 238
+  },
+  "train_selection": {
+    "no_rd": {
+      "eligible_ready_labelled_rows": 5469709,
+      "max_train_rows": 2000000,
+      "stride": 3,
+      "train_rows_used": 1823237,
+      "rule": "every stride-th READY-labelled train row in symbol/timestamp order, starting at zero"
+    },
+    "rd": {
+      "eligible_ready_labelled_rows": 5469709,
+      "max_train_rows": 2000000,
+      "stride": 3,
+      "train_rows_used": 1823237,
+      "rule": "every stride-th READY-labelled train row in symbol/timestamp order, starting at zero"
+    }
+  },
+  "dataset": {
+    "path": "reports/final-model-retraining-20261221/data/direction_1m_current.parquet",
+    "sha256": "e91f2bb5e0505b78afa52d7b3eb85714bf248255688433d010cc660cacf63f00"
+  }
+}

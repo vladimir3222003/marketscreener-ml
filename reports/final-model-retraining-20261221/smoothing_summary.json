@@ -1,0 +1,264 @@
+{
+  "created_at_utc": "2026-12-21T15:07:34.637120+00:00",
+  "variant": "no_rd",
+  "params": {
+    "enter_threshold": 0.4,
+    "exit_threshold": 0.3,
+    "confirm_bars": 1,
+    "min_confidence": 0.0
+  },
+  "params_source": "manifests/no_rd/model_1m_manifest.json",
+  "params_selected_on_test": false,
+  "raw_comparison_completed_before_smoothing": true,
+  "n": 1288902,
+  "metrics": {
+    "old_raw": {
+      "n": 1288902,
+      "accuracy": 0.3466997490887593,
+      "macro_f1": 0.2978220836226498,
+      "balanced_accuracy": 0.37437431823878864,
+      "per_class": {
+        "SELL_HOLD": {
+          "precision": 0.15753510133574458,
+          "recall": 0.4234481297521245,
+          "f1": 0.2296381047212821,
+          "support": 169924
+        },
+        "NEUTRAL": {
+          "precision": 0.7834667235093059,
+          "recall": 0.3291850043635561,
+          "f1": 0.4635871051765114,
+          "support": 960226
+        },
+        "BUY_HOLD": {
+          "precision": 0.13719617448098903,
+          "recall": 0.37048982060068536,
+          "f1": 0.20024104097015588,
+          "support": 158752
+        }
+      },
+      "confusion_matrix": [
+        [
+          71954,
+          43867,
+          54103
+        ],
+        [
+          328353,
+          316092,
+          315781
+        ],
+        [
+          56442,
+          43494,
+          58816
+        ]
+      ],
+      "pred_distribution": {
+        "SELL_HOLD": {
+          "count": 456749,
+          "share": 0.35437061933335506
+        },
+        "NEUTRAL": {
+          "count": 403453,
+          "share": 0.31302069513430814
+        },
+        "BUY_HOLD": {
+          "count": 428700,
+          "share": 0.3326086855323368
+        }
+      }
+    },
+    "new_raw": {
+      "n": 1288902,
+      "accuracy": 0.34424184305711375,
+      "macro_f1": 0.2965339247689702,
+      "balanced_accuracy": 0.374089376374132,
+      "per_class": {
+        "SELL_HOLD": {
+          "precision": 0.15743060993648308,
+          "recall": 0.42591982297968506,
+          "f1": 0.2298886354829078,
+          "support": 169924
+        },
+        "NEUTRAL": {
+          "precision": 0.7841781874039938,
+          "recall": 0.32536715314936276,
+          "f1": 0.4599105869260245,
+          "support": 960226
+        },
+        "BUY_HOLD": {
+          "precision": 0.13671797014648188,
+          "recall": 0.3709811529933481,
+          "f1": 0.19980255189797833,
+          "support": 158752
+        }
+      },
+      "confusion_matrix": [
+        [
+          72374,
+          43316,
+          54234
+        ],
+        [
+          330158,
+          312426,
+          317642
+        ],
+        [
+          57188,
+          42670,
+          58894
+        ]
+      ],
+      "pred_distribution": {
+        "SELL_HOLD": {
+          "count": 459720,
+          "share": 0.3566756820921994
+        },
+        "NEUTRAL": {
+          "count": 398412,
+          "share": 0.3091096142297863
+        },
+        "BUY_HOLD": {
+          "count": 430770,
+          "share": 0.3342147036780143
+        }
+      }
+    },
+    "old_smoothed": {
+      "n": 1288902,
+      "accuracy": 0.583188636529387,
+      "macro_f1": 0.35654312484139067,
+      "balanced_accuracy": 0.3588568155943717,
+      "per_class": {
+        "SELL_HOLD": {
+          "precision": 0.16729767215204108,
+          "recall": 0.21011746427814787,
+          "f1": 0.1862784995043564,
+          "support": 169924
+        },
+        "NEUTRAL": {
+          "precision": 0.7537771087089413,
+          "recall": 0.721692601533389,
+          "f1": 0.7373860117685866,
+          "support": 960226
+        },
+        "BUY_HOLD": {
+          "precision": 0.14718955755386467,
+          "recall": 0.1447603809715783,
+          "f1": 0.145964863251229,
+          "support": 158752
+        }
+      },
+      "confusion_matrix": [
+        [
+          35704,
+          116803,
+          17417
+        ],
+        [
+          151504,
+          692988,
+          115734
+        ],
+        [
+          26208,
+          109563,
+          22981
+        ]
+      ],
+      "pred_distribution": {
+        "SELL_HOLD": {
+          "count": 213416,
+          "share": 0.16557969496517191
+        },
+        "NEUTRAL": {
+          "count": 919354,
+          "share": 0.7132846407252064
+        },
+        "BUY_HOLD": {
+          "count": 156132,
+          "share": 0.12113566430962168
+        }
+      }
+    },
+    "new_smoothed": {
+      "n": 1288902,
+      "accuracy": 0.578502477302386,
+      "macro_f1": 0.3568397437555085,
+      "balanced_accuracy": 0.3595194665714785,
+      "per_class": {
+        "SELL_HOLD": {
+          "precision": 0.16758959405214188,
+          "recall": 0.2110531767142958,
+          "f1": 0.18682684017639228,
+          "support": 169924
+        },
+        "NEUTRAL": {
+          "precision": 0.7537817713889775,
+          "recall": 0.7137496797628892,
+          "f1": 0.7332197173937232,
+          "support": 960226
+        },
+        "BUY_HOLD": {
+          "precision": 0.14732706015849928,
+          "recall": 0.15375554323725055,
+          "f1": 0.15047267369641004,
+          "support": 158752
+        }
+      },
+      "confusion_matrix": [
+        [
+          35863,
+          115886,
+          18175
+        ],
+        [
+          151770,
+          685361,
+          123095
+        ],
+        [
+          26360,
+          107983,
+          24409
+        ]
+      ],
+      "pred_distribution": {
+        "SELL_HOLD": {
+          "count": 213993,
+          "share": 0.1660273628251023
+        },
+        "NEUTRAL": {
+          "count": 909230,
+          "share": 0.7054298930407432
+        },
+        "BUY_HOLD": {
+          "count": 165679,
+          "share": 0.1285427441341545
+        }
+      }
+    }
+  },
+  "smoothed_minus_raw": {
+    "old": {
+      "macro_f1": 0.05872104121874089,
+      "balanced_accuracy": -0.015517502644416925,
+      "recall_SELL": -0.2133306654739766,
+      "recall_BUY": -0.22572943962910705
+    },
+    "new": {
+      "macro_f1": 0.06030581898653825,
+      "balanced_accuracy": -0.014569909802653491,
+      "recall_SELL": -0.21486664626538926,
+      "recall_BUY": -0.21722560975609756
+    }
+  },
+  "new_minus_old_smoothed": {
+    "macro_f1": 0.0002966189141178077,
+    "balanced_accuracy": 0.0006626509771067712,
+    "recall_SELL": 0.0009357124361479285,
+    "recall_BUY": 0.008995162265672235
+  }
+}

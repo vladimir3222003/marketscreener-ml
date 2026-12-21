@@ -1,0 +1,8 @@
+{
+  "threshold_bars": 76060,
+  "entry_eligible_bars": 76060,
+  "threshold_blocked_by_neutral_bars": 0,
+  "episodes_with_any_blocked_bar": 0,
+  "missed_with_threshold": 0,
+  "detected_without_any_full_entry_bar": 4075
+}

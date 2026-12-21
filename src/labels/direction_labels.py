@@ -11,7 +11,6 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from src.config import validate_ml_columns
 from numpy.lib.stride_tricks import sliding_window_view
 
 FORBIDDEN_COLUMNS = ("signal_barrier", "custom_label")
@@ -195,12 +194,16 @@ def _compute_causal_deadband(
     ret_1m = np.full(n, np.nan, dtype=np.float64)
     ret_1m[valid_ret] = (close[valid_ret] - prev_close[valid_ret]) / prev_close[valid_ret]
 
-    rolling_std = (
-        pd.Series(ret_1m)
-        .rolling(window=cfg.volatility_window_bars, min_periods=cfg.volatility_min_periods)
-        .std(ddof=1)
-        .to_numpy(dtype=np.float64)
-    )
+    rolling_std = np.full(n, np.nan, dtype=np.float64)
+    segment_starts = np.r_[0, np.flatnonzero(np.diff(ts) != cfg.bar_duration_ms) + 1]
+    segment_ends = np.r_[segment_starts[1:], n]
+    for start, stop in zip(segment_starts, segment_ends):
+        rolling_std[start:stop] = (
+            pd.Series(ret_1m[start:stop])
+            .rolling(window=cfg.volatility_window_bars, min_periods=cfg.volatility_min_periods)
+            .std(ddof=1)
+            .to_numpy(dtype=np.float64)
+        )
     scaled = cfg.volatility_multiplier * rolling_std * np.sqrt(cfg.horizon_bars)
     return np.where(np.isfinite(scaled), np.maximum(cfg.min_deadband, scaled), np.nan)
 
@@ -471,7 +474,6 @@ def generate_direction_labels(
     source_reference: str | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     cfg.validate()
-    validate_ml_columns(df.columns)  # <-- гарантирует блокировку signal_barrier / custom_label по data.yaml
     clean_df, quality_stats = _sanitize_input(df)
 
     if clean_df.empty:

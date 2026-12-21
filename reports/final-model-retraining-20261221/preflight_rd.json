@@ -1,0 +1,61 @@
+{
+  "created_at_utc": "2026-12-21T15:10:22.908666+00:00",
+  "variant": "rd",
+  "status": "passed_before_training",
+  "test_rows": 1326573,
+  "ready_rows": 1296092,
+  "common_ready_labelled_test_rows": 1288902,
+  "test_period_utc": [
+    "2026-10-24T02:28:00+00:00",
+    "2026-10-27T23:59:00+00:00"
+  ],
+  "old_model": {
+    "path": "artifacts/with_rd/model_1m_v1.joblib",
+    "sha256": "091ad94dc12921632bd62d8a61b9be03e54b4674d088e4c51a078e481d796b22"
+  },
+  "old_manifest": {
+    "path": "manifests/with_rd/model_1m_manifest.json",
+    "sha256": "fb6181174c46482cec74fa20a4f6dbdb3a205b3f72c48a018870df1fa31ee799"
+  },
+  "feature_schema": {
+    "path": "manifests/feature-schema-rd.json",
+    "sha256": "58936d669c26aabe816df54af55a2ab30e72f310a163b68b9cc6f6b486e2d42c"
+  },
+  "feature_names": [
+    "ret_1",
+    "ret_5",
+    "ret_10",
+    "ret_30",
+    "ret_63",
+    "body",
+    "spread",
+    "volatility_10",
+    "volatility_30",
+    "position_64",
+    "log_volume",
+    "volume_change_5",
+    "rd_value",
+    "rd_diff_1",
+    "rd_diff_5",
+    "rd_mean_10"
+  ],
+  "fixed_training_params": {
+    "learning_rate": 0.05,
+    "max_iter": 400,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 500,
+    "l2_regularization": 1.0
+  },
+  "class_weight": "balanced",
+  "seed": 42,
+  "horizon_bars": 10,
+  "old_inference_exactly_matches_previous_audit": true,
+  "current_labels_exactly_match_previous_audit": true,
+  "ready_exactly_matches_previous_audit": true,
+  "new_candidate_has_identical_feature_contract": true,
+  "evaluation_mask": "split == test AND all model features finite AND current label present",
+  "old_test_predictions": {
+    "path": "reports/final-model-retraining-20261221/data/rd_old_test_predictions.parquet",
+    "sha256": "14353578fbe83f8de789b87a1652299cc6bf662f1246490a10add3a0b0cef402"
+  }
+}

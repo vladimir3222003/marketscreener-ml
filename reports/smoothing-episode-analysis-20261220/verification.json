@@ -1,0 +1,150 @@
+{
+  "input_files": {
+    "predictions": "C:\\Users\\HP\\Projects\\marketscreener-ml\\reports\\smoothing-diagnostic-20261220\\test_predictions.parquet",
+    "episodes": "C:\\Users\\HP\\Projects\\marketscreener-ml\\reports\\smoothing-diagnostic-20261220\\directional_episodes.parquet",
+    "actual_metrics_filename": "metrics_comparison.csv",
+    "user_mentioned_metrics_csv_exists": false
+  },
+  "evaluated_rows": 1288902,
+  "probability_columns_present": true,
+  "raw_argmax_replay_match": true,
+  "smoothing_replay_match": true,
+  "episodes_exact_match": true,
+  "episodes": 109299,
+  "variants": {
+    "raw": {
+      "metrics": {
+        "n": 1288902,
+        "accuracy": 0.3991374053263941,
+        "macro_precision": 0.41317006140684676,
+        "macro_recall": 0.5048905012248316,
+        "macro_f1": 0.3694165621418406,
+        "weighted_f1": 0.43244925822914865,
+        "balanced_accuracy": 0.5048905012248316,
+        "per_class": {
+          "SELL_HOLD": {
+            "precision": 0.2238408814834248,
+            "recall": 0.5975259527788894,
+            "f1": 0.3256784432971999,
+            "support": 169924
+          },
+          "NEUTRAL": {
+            "precision": 0.8035230420296254,
+            "recall": 0.33353085627758466,
+            "f1": 0.4713931831127714,
+            "support": 960226
+          },
+          "BUY_HOLD": {
+            "precision": 0.21214626070749004,
+            "recall": 0.5836146946180205,
+            "f1": 0.3111780600155505,
+            "support": 158752
+          }
+        },
+        "confusion_matrix": [
+          [
+            101534,
+            40291,
+            28099
+          ],
+          [
+            323983,
+            320265,
+            315978
+          ],
+          [
+            28082,
+            38020,
+            92650
+          ]
+        ]
+      },
+      "stability": {
+        "n": 1288902,
+        "switches": 617988,
+        "switches_per_1000_ready": 479.46857092315787,
+        "mean_run_length": 2.0832187125731565,
+        "median_run_length": 1.0,
+        "mean_run_SELL_HOLD": 2.2307087040124323,
+        "median_run_SELL_HOLD": 1.0,
+        "mean_run_NEUTRAL": 1.9005149723440777,
+        "median_run_NEUTRAL": 1.0,
+        "mean_run_BUY_HOLD": 2.123704071113186,
+        "median_run_BUY_HOLD": 1.0
+      },
+      "macro_f1_matches_previous": true,
+      "balanced_accuracy_matches_previous": true,
+      "per_class_matches_previous": true,
+      "switches_match_previous": true
+    },
+    "smoothed": {
+      "metrics": {
+        "n": 1288902,
+        "accuracy": 0.6678692406404831,
+        "macro_precision": 0.47990573648159973,
+        "macro_recall": 0.47531333760221744,
+        "macro_f1": 0.4775285823082689,
+        "weighted_f1": 0.6658175770842774,
+        "balanced_accuracy": 0.47531333760221744,
+        "per_class": {
+          "SELL_HOLD": {
+            "precision": 0.3322029108379257,
+            "recall": 0.31821873308067133,
+            "f1": 0.3250604908399585,
+            "support": 169924
+          },
+          "NEUTRAL": {
+            "precision": 0.7777984727137269,
+            "recall": 0.7871646883129596,
+            "f1": 0.7824535523792517,
+            "support": 960226
+          },
+          "BUY_HOLD": {
+            "precision": 0.3297158258931464,
+            "recall": 0.32055659141302156,
+            "f1": 0.3250717037055964,
+            "support": 158752
+          }
+        },
+        "confusion_matrix": [
+          [
+            54073,
+            112193,
+            3658
+          ],
+          [
+            104575,
+            755856,
+            99795
+          ],
+          [
+            4123,
+            103740,
+            50889
+          ]
+        ]
+      },
+      "stability": {
+        "n": 1288902,
+        "switches": 217650,
+        "switches_per_1000_ready": 168.8646615491325,
+        "mean_run_length": 5.902403729467094,
+        "median_run_length": 4.0,
+        "mean_run_SELL_HOLD": 2.8548802946593,
+        "median_run_SELL_HOLD": 2.0,
+        "mean_run_NEUTRAL": 9.137907040160982,
+        "median_run_NEUTRAL": 7.0,
+        "mean_run_BUY_HOLD": 2.805861072227171,
+        "median_run_BUY_HOLD": 2.0
+      },
+      "macro_f1_matches_previous": true,
+      "balanced_accuracy_matches_previous": true,
+      "per_class_matches_previous": true,
+      "switches_match_previous": true
+    }
+  },
+  "previous_report_examples": {
+    "raw_SELL_F1": 0.3256784432971999,
+    "smoothed_true_BUY_pred_SELL": 4123
+  }
+}

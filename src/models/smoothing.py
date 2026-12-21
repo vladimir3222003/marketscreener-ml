@@ -114,7 +114,6 @@ def smooth_probabilities(proba: np.ndarray, symbols: np.ndarray, timestamps: np.
     n = len(proba)
     out = np.zeros(n, dtype=np.int8)
     low = np.zeros(n, dtype=bool)
-    segments = segment_ids(np.asarray(symbols), np.asarray(timestamps, dtype="int64"))
     valid = np.isfinite(proba).all(axis=1)
 
     segments = segment_ids(np.asarray(symbols), np.asarray(timestamps, dtype="int64"), step_ms=step_ms)

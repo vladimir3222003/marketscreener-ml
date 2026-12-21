@@ -5,6 +5,7 @@ import sqlite3
 import sys
 import time
 import uuid
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,9 +20,11 @@ from src.service.inference import DirectionInferenceEngine
 from src.service.live_client import LiveSourceError, fetch_live_window_batch
 from src.service.schemas import (
     ValidationRejectError,
+    normalize_batch_item,
     parse_batch_payload,
     parse_predict_request,
 )
+from src.service.snapshots import SnapshotWriteError, capture_live_snapshot
 
 
 class JsonFormatter(logging.Formatter):
@@ -61,7 +64,7 @@ ENGINES: dict[str, DirectionInferenceEngine] = {}
 def init_state_db() -> None:
     db_path = Path(STATE_DB_PATH)
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(db_path) as conn:
+    with closing(sqlite3.connect(db_path)) as conn, conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS processed_windows (
                 idempotency_key TEXT PRIMARY KEY,
@@ -295,7 +298,7 @@ def predict():
 
     idem_key = f"{req.symbol}:{req.tf}:{req.window_end_timestamp}" if req.window_end_timestamp is not None else None
     if idem_key is not None and Path(STATE_DB_PATH).exists():
-        with sqlite3.connect(STATE_DB_PATH) as conn:
+        with closing(sqlite3.connect(STATE_DB_PATH)) as conn, conn:
             cur = conn.execute(
                 "SELECT response_json FROM processed_windows WHERE idempotency_key = ?",
                 (idem_key,),
@@ -325,7 +328,7 @@ def predict():
     response_payload["latency_ms"] = latency_ms
     if idem_key is not None:
         init_state_db()
-        with sqlite3.connect(STATE_DB_PATH) as conn:
+        with closing(sqlite3.connect(STATE_DB_PATH)) as conn, conn:
             conn.execute(
                 "INSERT OR IGNORE INTO processed_windows (idempotency_key, created_at, response_json) VALUES (?, ?, ?)",
                 (idem_key, response_payload["generatedAt"], json.dumps(response_payload)),
@@ -415,15 +418,7 @@ def _process_batch(data: dict, received_at_ms: int, trace_id: str, start_time: f
             )
             continue
 
-        normalized_item = {
-            "symbol": sym,
-            "tf": tf,
-            "windowEndTimestamp": raw_ts,
-            "schema_version": item.get("schema_version") if isinstance(item, dict) else None,
-            "window": (item.get("features") if item.get("features") is not None else item.get("window"))
-            if isinstance(item, dict)
-            else None,
-        }
+        normalized_item = normalize_batch_item(item, tf)
 
         try:
             req = parse_predict_request(
@@ -552,20 +547,38 @@ def predict_pull():
         return reject_response(trace_id, "MODEL_NOT_LOADED", "Model engines are not initialized", http_status=503)
     body = request.get_json(silent=True) or {}
     override_url = body.get("url") if isinstance(body, dict) else None
+    response_metadata = {}
     try:
-        data, received_at_ms = fetch_live_window_batch(url=override_url)
+        data, received_at_ms = fetch_live_window_batch(
+            url=override_url,
+            response_metadata=response_metadata,
+        )
     except LiveSourceError as err:
         return reject_response(trace_id, err.code, err.message, http_status=err.http_status)
 
     log_dir = os.getenv("MS_LIVE_CAPTURE_DIR")
     if log_dir:
-        out_dir = Path(log_dir)
-        out_dir.mkdir(parents=True, exist_ok=True)
-        capture_file = out_dir / f"snapshot_{received_at_ms}_{trace_id}.json"
-        capture_file.write_text(
-            json.dumps({"received_at_ms": received_at_ms, "payload": data}, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
+        try:
+            capture_live_snapshot(
+                data,
+                received_at_ms,
+                trace_id,
+                ENGINES,
+                log_dir,
+                response_metadata,
+            )
+        except SnapshotWriteError:
+            logger.error(
+                "Live snapshot write failed; inference stopped",
+                exc_info=True,
+                extra={"extra_data": {"trace_id": trace_id}},
+            )
+            return reject_response(
+                trace_id,
+                "SNAPSHOT_WRITE_ERROR",
+                "Не удалось сохранить обязательный live-снимок; inference остановлен",
+                http_status=503,
+            )
 
     return _process_batch(data, received_at_ms, trace_id, start_time)
 

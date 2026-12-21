@@ -36,6 +36,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.config import load_timeframe_bar_duration_ms  # noqa: E402
 from src.models.baselines import (  # noqa: E402
     MajorityBaseline,
     StratifiedRandomBaseline,
@@ -44,6 +45,8 @@ from src.models.baselines import (  # noqa: E402
 )
 from src.models.contract import (  # noqa: E402
     CLASS_NAMES,
+    MINUTE_MS,
+    feature_ready_mask,
     infer_feature_names,
     segment_ids,
     validate_dataset,
@@ -97,13 +100,14 @@ def file_info(path: Path | None) -> dict | None:
 # подбор
 # ---------------------------------------------------------------------------
 
-def objective(frame: pd.DataFrame, pred: np.ndarray, switch_penalty: float) -> dict:
+def objective(frame: pd.DataFrame, pred: np.ndarray, switch_penalty: float,
+              step_ms: int = MINUTE_MS) -> dict:
     """Быстрая оценка кандидата на строках frame с меткой."""
     labelled = frame["label"].notna().to_numpy()
     y = frame.loc[labelled, "label"].to_numpy(dtype=int)
     p = np.asarray(pred)[labelled].astype(int)
     seg = segment_ids(frame.loc[labelled, "symbol"].to_numpy(),
-                      frame.loc[labelled, "timestamp"].to_numpy(dtype="int64"))
+                      frame.loc[labelled, "timestamp"].to_numpy(dtype="int64"), step_ms=step_ms)
     stab = stability_metrics(p, seg, y)
     macro = float(f1_score(y, p, labels=[-1, 0, 1], average="macro", zero_division=0))
     ratio = stab["switch_ratio_vs_labels"]
@@ -153,6 +157,7 @@ def run(dataset: Path, config_path: Path, feature_schema: Path | None,
     cfg = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     seed = int(cfg.get("seed", 42))
     tf = cfg.get("timeframe", "1m")
+    bar_ms = load_timeframe_bar_duration_ms(str(tf))
     version = cfg["model_version"]
     switch_penalty = float(cfg.get("switch_penalty", 0.0))
     short_run_bars = int(cfg.get("short_run_bars", 3))
@@ -168,17 +173,30 @@ def run(dataset: Path, config_path: Path, feature_schema: Path | None,
     split = data["split"].to_numpy()
     labelled = data["label"].notna().to_numpy()
     masks = {s: split == s for s in ("train", "val", "test")}
+    ready = feature_ready_mask(data, feature_names)
+    ready_masks = {s: masks[s] & ready for s in masks}
     eval_splits = ["val"] + (["test"] if evaluate_test else [])
 
     def part(s: str) -> pd.DataFrame:
-        return data.loc[masks[s], ["symbol", "timestamp", "label"]].copy()
+        return data.loc[ready_masks[s], ["symbol", "timestamp", "label"]].copy()
+
+    def proba_sequence(model: DirectionModel, s: str) -> np.ndarray:
+        proba = np.full((int(masks[s].sum()), 3), np.nan, dtype="float64")
+        proba[ready[masks[s]]] = model.predict_proba(data.loc[ready_masks[s], feature_names])
+        return proba
 
     summary = {
         "rows": {s: int(masks[s].sum()) for s in masks},
         "labelled_rows": {s: int((masks[s] & labelled).sum()) for s in masks},
+        "ready_rows": {s: int(ready_masks[s].sum()) for s in masks},
+        "ready_labelled_rows": {s: int((ready_masks[s] & labelled).sum()) for s in masks},
         "excluded_rows_outside_splits": int((~np.isin(split, list(masks))).sum()),
         "class_distribution": {
             s: {CLASS_NAMES[c]: int(((data["label"] == c) & masks[s]).sum()) for c in (-1, 0, 1)}
+            for s in masks
+        },
+        "ready_class_distribution": {
+            s: {CLASS_NAMES[c]: int(((data["label"] == c) & ready_masks[s]).sum()) for c in (-1, 0, 1)}
             for s in masks
         },
         "period_utc": {
@@ -189,15 +207,15 @@ def run(dataset: Path, config_path: Path, feature_schema: Path | None,
         "symbols": int(data["symbol"].nunique()),
     }
 
-    y_train = data.loc[masks["train"] & labelled, "label"].to_numpy(dtype=int)
+    y_train = data.loc[ready_masks["train"] & labelled, "label"].to_numpy(dtype=int)
     predictions: dict[str, dict[str, np.ndarray]] = {s: {} for s in eval_splits}
 
     # 1. no-skill
     majority = MajorityBaseline().fit(y_train)
     stratified = StratifiedRandomBaseline(seed).fit(y_train)
     for s in eval_splits:
-        predictions[s]["majority"] = majority.predict(masks[s].sum())
-        predictions[s]["stratified_random"] = stratified.predict(masks[s].sum())
+        predictions[s]["majority"] = majority.predict(ready_masks[s].sum())
+        predictions[s]["stratified_random"] = stratified.predict(ready_masks[s].sum())
 
     # 2. rule-based momentum: порог и confirm_bars по val
     rule_cfg = cfg["rule"]
@@ -205,36 +223,37 @@ def run(dataset: Path, config_path: Path, feature_schema: Path | None,
     val_frame = part("val")
     rule_search = []
     for thr in rule_cfg["thresholds"]:
-        res = objective(val_frame, momentum_rule(scores[masks["val"]], thr), switch_penalty)
+        res = objective(val_frame, momentum_rule(scores[ready_masks["val"]], thr), switch_penalty, step_ms=bar_ms)
         rule_search.append({"threshold": thr, **res})
     best_thr = max(rule_search, key=lambda r: r["macro_f1"])["threshold"]
 
-    def rule_smoothed(mask: np.ndarray, confirm: int) -> np.ndarray:
+    def rule_smoothed(s: str, confirm: int) -> np.ndarray:
+        mask = masks[s]
         hard = momentum_rule(scores[mask], best_thr).astype("float64")
-        hard[~np.isfinite(scores[mask])] = np.nan  # warmup: нет ответа, состояние сбрасывается
+        hard[~np.isfinite(scores[mask]) | ~ready[mask]] = np.nan
         out, _ = smooth_probabilities(one_hot(hard), data.loc[mask, "symbol"].to_numpy(),
                                       data.loc[mask, "timestamp"].to_numpy(dtype="int64"),
-                                      SmoothingParams(0.5, 0.5, confirm, 0.0))
-        return out
+                                      SmoothingParams(0.5, 0.5, confirm, 0.0), step_ms=bar_ms)
+        return out[ready[mask]]
 
     rule_smooth_search = []
     for confirm in rule_cfg["confirm_bars"]:
-        res = objective(val_frame, rule_smoothed(masks["val"], int(confirm)), switch_penalty)
+        res = objective(val_frame, rule_smoothed("val", int(confirm)), switch_penalty, step_ms=bar_ms)
         rule_smooth_search.append({"confirm_bars": int(confirm), **res})
     best_rule_confirm = max(rule_smooth_search, key=lambda r: r["score"])["confirm_bars"]
     for s in eval_splits:
-        predictions[s]["rule_momentum"] = momentum_rule(scores[masks[s]], best_thr)
-        predictions[s]["rule_momentum_smoothed"] = rule_smoothed(masks[s], best_rule_confirm)
+        predictions[s]["rule_momentum"] = momentum_rule(scores[ready_masks[s]], best_thr)
+        predictions[s]["rule_momentum_smoothed"] = rule_smoothed(s, best_rule_confirm)
     log(f"rule threshold={best_thr} confirm_bars={best_rule_confirm}")
 
     if not baselines_only:
         # 3. ML: кандидаты на train (stride-подвыборка), выбор по macro F1 на val
         ml_cfg = cfg["ml"]
-        train_idx = np.flatnonzero(masks["train"] & labelled)
+        train_idx = np.flatnonzero(ready_masks["train"] & labelled)
         train_idx = train_idx[stride_sample(len(train_idx), int(cfg.get("max_train_rows", 2_000_000)))]
         X_train = data.loc[train_idx, feature_names]
         y_fit = data.loc[train_idx, "label"].to_numpy(dtype=int)
-        X_val = data.loc[masks["val"], feature_names]
+        X_val = data.loc[ready_masks["val"], feature_names]
 
        # 3a. Линейный ML baseline: LogisticRegression
         logreg_search, best_logreg = [], None
@@ -244,30 +263,31 @@ def run(dataset: Path, config_path: Path, feature_schema: Path | None,
             )
             t0 = time.time()
             lr_model.fit(X_train, y_fit)
-            res = objective(val_frame, lr_model.predict_raw(X_val), switch_penalty)
+            res = objective(val_frame, lr_model.predict_raw(X_val), switch_penalty, step_ms=bar_ms)
             logreg_search.append({"estimator": "logreg", "params": params, **res, "fit_seconds": round(time.time() - t0, 2)})
             log(f"logreg candidate {params} val_macro_f1={res['macro_f1']:.4f}")
             if best_logreg is None or res["macro_f1"] > best_logreg[1]:
                 best_logreg = (lr_model, res["macro_f1"])
         lr_model = best_logreg[0]
 
-        lr_val_proba = lr_model.predict_proba(X_val)
+        lr_val_proba = proba_sequence(lr_model, "val")
+        val_sequence = data.loc[masks["val"]]
         best_lr_smooth = None
         for params in smoothing_grid(cfg["smoothing"]):
-            out, _ = smooth_probabilities(lr_val_proba, val_frame["symbol"].to_numpy(),
-                                          val_frame["timestamp"].to_numpy(dtype="int64"), params)
-            res = objective(val_frame, out, switch_penalty)
+            out, _ = smooth_probabilities(lr_val_proba, val_sequence["symbol"].to_numpy(),
+                                          val_sequence["timestamp"].to_numpy(dtype="int64"), params, step_ms=bar_ms)
+            res = objective(val_frame, out[ready[masks["val"]]], switch_penalty, step_ms=bar_ms)
             if best_lr_smooth is None or res["score"] > best_lr_smooth[1]:
                 best_lr_smooth = (params, res["score"])
         lr_model.smoothing = best_lr_smooth[0]
         for s in eval_splits:
-            frame_s = part(s)
-            proba = lr_val_proba if s == "val" else lr_model.predict_proba(data.loc[masks[s], feature_names])
-            predictions[s]["logreg_raw"] = lr_model.predict_raw(data.loc[masks[s], feature_names])
-            smoothed, _ = smooth_probabilities(proba, frame_s["symbol"].to_numpy(),
-                                               frame_s["timestamp"].to_numpy(dtype="int64"),
-                                               lr_model.smoothing)
-            predictions[s]["logreg_smoothed"] = smoothed
+            proba = lr_val_proba if s == "val" else proba_sequence(lr_model, s)
+            sequence_s = data.loc[masks[s]]
+            predictions[s]["logreg_raw"] = lr_model.predict_raw(data.loc[ready_masks[s], feature_names])
+            smoothed, _ = smooth_probabilities(proba, sequence_s["symbol"].to_numpy(),
+                                               sequence_s["timestamp"].to_numpy(dtype="int64"),
+                                               lr_model.smoothing, step_ms=bar_ms)
+            predictions[s]["logreg_smoothed"] = smoothed[ready[masks[s]]]
 
         # 3b. Основной нелинейный кандидат: HistGradientBoosting
         ml_search, best = [], None
@@ -277,7 +297,7 @@ def run(dataset: Path, config_path: Path, feature_schema: Path | None,
             )
             t0 = time.time()
             model.fit(X_train, y_fit)
-            res = objective(val_frame, model.predict_raw(X_val), switch_penalty)
+            res = objective(val_frame, model.predict_raw(X_val), switch_penalty, step_ms=bar_ms)
             ml_search.append({"estimator": "hgb", "params": params, **res, "fit_seconds": round(time.time() - t0, 2)})
             log(f"hgb candidate {params} val_macro_f1={res['macro_f1']:.4f}")
             if best is None or res["macro_f1"] > best[1]:
@@ -285,13 +305,12 @@ def run(dataset: Path, config_path: Path, feature_schema: Path | None,
         model = best[0]
 
         # 4. сглаживание по val
-        val_proba = model.predict_proba(X_val)
-        val_symbols = val_frame["symbol"].to_numpy()
-        val_ts = val_frame["timestamp"].to_numpy(dtype="int64")
+        val_proba = proba_sequence(model, "val")
         smooth_search, best_smooth = [], None
         for params in smoothing_grid(cfg["smoothing"]):
-            out, _ = smooth_probabilities(val_proba, val_symbols, val_ts, params)
-            res = objective(val_frame, out, switch_penalty)
+            out, _ = smooth_probabilities(val_proba, val_sequence["symbol"].to_numpy(),
+                                          val_sequence["timestamp"].to_numpy(dtype="int64"), params, step_ms=bar_ms)
+            res = objective(val_frame, out[ready[masks["val"]]], switch_penalty, step_ms=bar_ms)
             smooth_search.append({**params.to_dict(), **res})
             if best_smooth is None or res["score"] > best_smooth[1]:
                 best_smooth = (params, res["score"])
@@ -299,14 +318,15 @@ def run(dataset: Path, config_path: Path, feature_schema: Path | None,
         log(f"smoothing={model.smoothing.to_dict()}")
 
         for s in eval_splits:
-            frame_s = part(s)
-            proba = val_proba if s == "val" else model.predict_proba(data.loc[masks[s], feature_names])
-            predictions[s]["ml_raw"] = np.asarray((-1, 0, 1), dtype=np.int8)[proba.argmax(axis=1)]
-            smoothed, low = smooth_probabilities(proba, frame_s["symbol"].to_numpy(),
-                                                 frame_s["timestamp"].to_numpy(dtype="int64"),
-                                                 model.smoothing)
-            predictions[s]["ml_smoothed"] = smoothed
-            predictions[s]["_low_confidence_share"] = np.array([low.mean()])
+            proba = val_proba if s == "val" else proba_sequence(model, s)
+            sequence_s = data.loc[masks[s]]
+            ready_proba = proba[ready[masks[s]]]
+            predictions[s]["ml_raw"] = np.asarray((-1, 0, 1), dtype=np.int8)[ready_proba.argmax(axis=1)]
+            smoothed, low = smooth_probabilities(proba, sequence_s["symbol"].to_numpy(),
+                                                 sequence_s["timestamp"].to_numpy(dtype="int64"),
+                                                 model.smoothing, step_ms=bar_ms)
+            predictions[s]["ml_smoothed"] = smoothed[ready[masks[s]]]
+            predictions[s]["_low_confidence_share"] = np.array([low[ready[masks[s]]].mean()])
 
     # 5. метрики
     metrics: dict[str, dict] = {}
@@ -317,7 +337,9 @@ def run(dataset: Path, config_path: Path, feature_schema: Path | None,
             if name.startswith("_"):
                 continue
             frame_s["pred"] = pred
-            metrics[s][name] = evaluate_predictions(frame_s, "pred", short_run_bars)
+            metrics[s][name] = evaluate_predictions(
+                frame_s, "pred", short_run_bars, step_ms=bar_ms
+            )
         if "ml_smoothed" in metrics[s]:
             metrics[s]["ml_smoothed"]["low_confidence_share"] = float(
                 predictions[s]["_low_confidence_share"][0])

@@ -63,6 +63,12 @@ def infer_feature_names(data: pd.DataFrame) -> list[str]:
     return names
 
 
+def feature_ready_mask(data: pd.DataFrame, feature_names: Sequence[str]) -> np.ndarray:
+    """Возвращает READY по конечности фактического feature vector модели."""
+    matrix = data.loc[:, list(feature_names)].to_numpy(dtype="float64", na_value=np.nan)
+    return np.isfinite(matrix).all(axis=1)
+
+
 def validate_dataset(data: pd.DataFrame, feature_names: Sequence[str]) -> pd.DataFrame:
     """Проверяет контракт и возвращает копию, отсортированную по symbol, timestamp."""
     missing = [c for c in (*REQUIRED_COLUMNS, *feature_names) if c not in data.columns]

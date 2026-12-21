@@ -16,6 +16,7 @@ services:
       MS_API_PORT: 5000
       MS_MANIFESTS_DIR: /app/manifests
       MS_STATE_DB_PATH: /app/state/idempotency.sqlite
+      MS_LIVE_CAPTURE_DIR: /app/state/live-captures
       MS_LOG_LEVEL: ${MS_LOG_LEVEL:-INFO}
     env_file:
       - path: .env
@@ -32,6 +33,7 @@ services:
       - ./artifacts:/app/artifacts:ro
       - ./manifests:/app/manifests:ro
       - ./state:/app/state
+      - live-captures:/app/state/live-captures
     networks:
       - ms-ml-network
 
@@ -79,3 +81,7 @@ services:
 networks:
   ms-ml-network:
     driver: bridge
+
+volumes:
+  live-captures:
+    name: marketscreener-ml-live-captures
